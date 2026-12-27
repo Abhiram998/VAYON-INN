@@ -1,18 +1,37 @@
+import type { Metadata } from "next";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import RoomCard from "@/components/ui/RoomCard";
-import { rooms } from "@/data/rooms";
+import { rooms, TOTAL_PHYSICAL_ROOMS, TOTAL_ROOM_CATEGORIES } from "@/data/rooms";
+import { getCanonicalUrl, hotelConfig } from "@/data/hotel";
+
+export const metadata: Metadata = {
+  title: "Rooms & Suites",
+  description: `Explore ${TOTAL_ROOM_CATEGORIES} room categories at ${hotelConfig.name} ${hotelConfig.brand} in ${hotelConfig.location.locality}, ${hotelConfig.location.city}: Executive Room (2 rooms) and Signature Suite (6 rooms).`,
+  alternates: {
+    canonical: getCanonicalUrl("/rooms"),
+  },
+  openGraph: {
+    title: `Rooms & Suites | ${hotelConfig.name}`,
+    description: `${TOTAL_PHYSICAL_ROOMS} total rooms across Executive Room and Signature Suite categories in ${hotelConfig.location.locality}, ${hotelConfig.location.city}.`,
+    type: "website",
+    url: getCanonicalUrl("/rooms"),
+  },
+};
 
 export default function RoomsPage() {
   return (
     <div className="w-full flex-grow flex flex-col pt-8 md:pt-16 pb-section-gap">
-      {/* Page Header & Booking Widget */}
+      {/* Page Header & Stay Planning Bar */}
       <section className="w-full max-w-[var(--spacing-container-max)] mx-auto px-margin-mobile md:px-margin-desktop mb-16 md:mb-section-gap">
-        <ScrollReveal className="mb-12 md:mb-24">
+        <ScrollReveal className="mb-12 md:mb-20">
+          <span className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] block mb-4">
+            {hotelConfig.name} · {hotelConfig.brand}
+          </span>
           <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4">
-            Our Suites & Rooms
+            Rooms &amp; Suites
           </h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl font-light">
-            Discover a sanctuary of modern minimalism and immaculate service. Each space is designed to provide unparalleled comfort and quiet luxury.
+            {TOTAL_PHYSICAL_ROOMS} total rooms across {TOTAL_ROOM_CATEGORIES} categories in {hotelConfig.location.locality}, {hotelConfig.location.city}. Room counts indicate physical inventory, not live availability.
           </p>
         </ScrollReveal>
 
@@ -75,21 +94,17 @@ export default function RoomsPage() {
             </div>
           </div>
           <p className="mt-4 text-xs text-on-surface-variant">
-            Online reservations are not yet available. You can explore room details below.
+            Online reservations are not yet available. You can explore room categories below or email{" "}
+            <a href={`mailto:${hotelConfig.email}`} className="underline hover:text-brand-gold transition-colors">
+              {hotelConfig.email}
+            </a>
+            .
           </p>
         </ScrollReveal>
       </section>
 
       {/* Room Listing Section */}
       <section className="w-full max-w-[var(--spacing-container-max)] mx-auto px-margin-mobile md:px-margin-desktop mb-section-gap">
-        {/* Filters */}
-        <ScrollReveal className="flex flex-wrap gap-6 mb-12 border-b border-outline-variant/30 pb-4">
-          <span className="font-label-caps text-label-caps uppercase text-on-surface-variant py-2 mr-2 hidden sm:inline-block tracking-widest">Filters:</span>
-          <button className="font-body-md text-body-md text-brand-gold border-b border-brand-gold pb-1">All Rooms</button>
-          <button className="font-body-md text-body-md text-on-surface-variant hover:text-brand-gold transition-colors pb-1">Executive Rooms</button>
-          <button className="font-body-md text-body-md text-on-surface-variant hover:text-brand-gold transition-colors pb-1">Signature Suites</button>
-        </ScrollReveal>
-
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
           {rooms.map((room, index) => (
             <ScrollReveal key={room.id} delay={index * 150} className="w-full">

@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import { allDiscoverItems, getDiscoverItemBySlug } from "@/data/discover";
-import { hotelConfig } from "@/data/hotel";
+import { getCanonicalUrl, hotelConfig } from "@/data/hotel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { serializeJsonLd } from "@/lib/jsonld";
 
@@ -30,9 +30,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: destination.name,
     description: destination.description,
+    alternates: {
+      canonical: getCanonicalUrl(`/discover/${destination.slug}`),
+    },
     openGraph: {
       title: `${destination.name} | ${hotelConfig.name}`,
       description: destination.description,
+      url: getCanonicalUrl(`/discover/${destination.slug}`),
       images: [
         {
           url: destination.image,
@@ -59,19 +63,21 @@ export default async function DestinationDetailsPage({ params }: Props) {
     notFound();
   }
 
-  // Schema.org JSON-LD for SEO
+  const isVerified = destination.locationVerificationStatus === "verified";
+
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": destination.category === "transit" ? "Place" : "TouristAttraction",
     name: destination.name,
     description: destination.description,
-    image: destination.image,
+    url: getCanonicalUrl(`/discover/${destination.slug}`),
   };
 
   const categoryLabel = CATEGORY_LABELS[destination.category];
-  const distanceLabel = destination.distance
-    ? `${destination.distance}${destination.travelTime ? ` · ${destination.travelTime}` : ""}`
-    : "Distance pending verification";
+  const distanceLabel =
+    isVerified && destination.distance
+      ? `${destination.distance}${destination.travelTime ? ` · ${destination.travelTime}` : ""}`
+      : "Distance from Vennala pending update";
 
   return (
     <>
@@ -90,15 +96,24 @@ export default async function DestinationDetailsPage({ params }: Props) {
             className="object-cover"
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
         </section>
 
         {/* Content Section */}
         <div className="max-w-[var(--spacing-container-max)] mx-auto px-margin-mobile md:px-margin-desktop -mt-32 relative z-10 pb-16 md:pb-24">
           <ScrollReveal className="bg-surface p-8 md:p-12 lg:p-16 border border-outline-variant/30 shadow-sm max-w-4xl">
             {/* Back Link */}
-            <Link href="/discover" className="inline-flex items-center text-brand-gold font-label-caps text-label-caps tracking-widest uppercase mb-10 hover:text-brand-gold/80 transition-colors duration-300 group">
-              <span className="material-symbols-outlined mr-2 text-[18px] group-hover:-translate-x-1 transition-transform duration-300" style={{ fontVariationSettings: "'FILL' 0" }}>arrow_back</span>
+            <Link
+              href="/discover"
+              className="inline-flex items-center text-brand-gold font-label-caps text-label-caps tracking-widest uppercase mb-10 hover:text-brand-gold/80 transition-colors duration-300 group"
+            >
+              <span
+                className="material-symbols-outlined mr-2 text-[18px] group-hover:-translate-x-1 transition-transform duration-300"
+                style={{ fontVariationSettings: "'FILL' 0" }}
+                aria-hidden="true"
+              >
+                arrow_back
+              </span>
               Back to Discover
             </Link>
 
@@ -113,16 +128,34 @@ export default async function DestinationDetailsPage({ params }: Props) {
             {/* Meta Row */}
             <div className="flex flex-wrap items-center gap-6 text-on-surface-variant font-body-md text-body-md mb-10 gold-divider pb-8">
               <span className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-xl text-brand-gold/50" style={{ fontVariationSettings: "'FILL' 0" }}>location_on</span>
+                <span
+                  className="material-symbols-outlined text-xl text-brand-gold/50"
+                  style={{ fontVariationSettings: "'FILL' 0" }}
+                  aria-hidden="true"
+                >
+                  location_on
+                </span>
                 {distanceLabel}
               </span>
               <span className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-xl text-brand-gold/50" style={{ fontVariationSettings: "'FILL' 0" }}>category</span>
+                <span
+                  className="material-symbols-outlined text-xl text-brand-gold/50"
+                  style={{ fontVariationSettings: "'FILL' 0" }}
+                  aria-hidden="true"
+                >
+                  category
+                </span>
                 {categoryLabel}
               </span>
-              {destination.hours && (
+              {isVerified && destination.hours && (
                 <span className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-xl text-brand-gold/50" style={{ fontVariationSettings: "'FILL' 0" }}>schedule</span>
+                  <span
+                    className="material-symbols-outlined text-xl text-brand-gold/50"
+                    style={{ fontVariationSettings: "'FILL' 0" }}
+                    aria-hidden="true"
+                  >
+                    schedule
+                  </span>
                   {destination.hours}
                 </span>
               )}
@@ -130,28 +163,33 @@ export default async function DestinationDetailsPage({ params }: Props) {
 
             {/* Description */}
             <ScrollReveal>
-              <h2 className="font-headline-md text-headline-md text-primary mb-6">About {destination.name}</h2>
-              <p className="font-body-lg text-body-lg text-on-surface-variant font-light leading-relaxed mb-6">
-                {destination.description}
-              </p>
+              <h2 className="font-headline-md text-headline-md text-primary mb-6">
+                About {destination.name}
+              </h2>
               <p className="font-body-lg text-body-lg text-on-surface-variant font-light leading-relaxed">
-                Our concierge team has curated this destination as one of the finest experiences available to our guests. Whether you seek relaxation, adventure, or cultural enrichment, this location promises an unforgettable journey just moments from {hotelConfig.name}.
+                {destination.description}
               </p>
             </ScrollReveal>
 
-            {/* Concierge CTA */}
+            {/* Directions CTA */}
             <ScrollReveal className="mt-12">
               <div className="gold-divider pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                 <div>
-                  <h3 className="font-headline-md text-xl md:text-2xl text-primary mb-2">Need assistance?</h3>
-                  <p className="font-body-md text-body-md text-on-surface-variant font-light">Our concierge can arrange transportation and tickets.</p>
+                  <h3 className="font-headline-md text-xl md:text-2xl text-primary mb-2">
+                    Plan Your Route
+                  </h3>
+                  <p className="font-body-md text-body-md text-on-surface-variant font-light">
+                    Open Google Maps for current directions and visitor details from {hotelConfig.location.locality}, {hotelConfig.location.city}.
+                  </p>
                 </div>
-                <Link
-                  href="/contact"
+                <a
+                  href={destination.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="border border-brand-gold/40 text-brand-gold font-label-caps text-label-caps uppercase px-8 py-4 hover:bg-brand-gold/10 transition-colors duration-300 tracking-widest w-full sm:w-auto text-center shrink-0 whitespace-nowrap"
                 >
-                  Contact Concierge
-                </Link>
+                  Get Directions
+                </a>
               </div>
             </ScrollReveal>
           </ScrollReveal>

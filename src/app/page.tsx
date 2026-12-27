@@ -1,190 +1,249 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import BookingWidget from "@/components/ui/BookingWidget";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import RoomCard from "@/components/ui/RoomCard";
 import CarouselScrollWrapper from "@/components/ui/CarouselScrollWrapper";
-import { rooms } from "@/data/rooms";
-import { hotelConfig } from "@/data/hotel";
+import { rooms, TOTAL_PHYSICAL_ROOMS, TOTAL_ROOM_CATEGORIES } from "@/data/rooms";
+import { getCanonicalUrl, hotelConfig } from "@/data/hotel";
 import { topPlaces } from "@/data/discover";
 
+export const metadata: Metadata = {
+  title: `${hotelConfig.name} | ${hotelConfig.brand}`,
+  description: `${hotelConfig.name} ${hotelConfig.brand} in ${hotelConfig.location.locality}, ${hotelConfig.location.city}, ${hotelConfig.location.region}. Explore ${TOTAL_ROOM_CATEGORIES} room categories totaling ${TOTAL_PHYSICAL_ROOMS} rooms.`,
+  alternates: {
+    canonical: getCanonicalUrl("/"),
+  },
+};
+
 export default function Home() {
-  // Duplicate featured rooms so the carousel has enough items to scroll on desktop
-  const featuredRooms = [...rooms.filter((room) => room.featured), ...rooms.filter((room) => room.featured)].slice(0, 6);
-  // Increase to 6 destinations so the carousel has enough items to scroll
   const featuredDestinations = topPlaces.slice(0, 6);
 
   return (
     <>
-      {/* 1. Full-screen wallpaper-style Hero */}
-      <section className="relative w-full min-h-[calc(100svh-96px)] lg:h-[85vh] lg:min-h-[600px] flex flex-col justify-center py-14 lg:py-0 lg:pt-16">
-        {/* Next.js Optimized Image with lazy loading disabled for LCP */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          <Image
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUs1AwI8kzQi0_JYswSLR8RisRVWsNFrMjpeFVlRAn8oBeMnPjTsHKfiK7jiuHkLjC_10kM-YmcQXpn4WdJCZjHD93GnNymULeqBY9JpVZvYKXO4vtNBzSLW62ZVvZ2z7h20cL71cQ9Eg20zR2jQBEU-N0Z4jq49a9QTWK-ddZERbsQ4tByNK5TKXTZp75BOgQkwgE7ugUdrOpLOdLvBQWyh5oX9CG-bDSx-tfVMRizY3QR4ZNX0Mk"
-            alt="Vayon Inn Luxury Entrance"
-            fill
-            priority
-            className="object-cover object-center"
-            sizes="100vw"
-            quality={90}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-primary/40 via-transparent to-primary/60 mix-blend-multiply"></div>
+      {/* 1. Branded Atmospheric Hero */}
+      <section className="relative w-full min-h-[calc(100svh-96px)] lg:h-[85vh] lg:min-h-[600px] flex flex-col justify-center py-14 lg:py-0 lg:pt-16 bg-charcoal">
+        <div
+          className="absolute inset-0 z-0 overflow-hidden pointer-events-none"
+          aria-hidden="true"
+        >
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(197,160,89,0.22)_0%,_rgba(26,26,26,0.96)_58%,_#111111_100%)]" />
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-gold/30 to-transparent" />
         </div>
 
         <div className="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto flex flex-col items-center lg:mt-[-8vh]">
+          <span className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.25em] mb-5">
+            {hotelConfig.brand} · {hotelConfig.location.locality}, {hotelConfig.location.city}
+          </span>
           <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary mb-6 drop-shadow-2xl leading-tight">
-            Your Stay, Beautifully Elevated
+            {hotelConfig.name}
           </h1>
-          <p className="font-body-lg text-body-lg text-on-primary/90 mb-10 max-w-2xl font-light tracking-wide text-base md:text-body-lg">
-            Experience quiet luxury and immaculate service in the heart of the city.
+          <p className="font-body-lg text-body-lg text-on-primary/85 mb-10 max-w-2xl font-light tracking-wide text-base md:text-body-lg">
+            A calm hospitality address in {hotelConfig.location.locality}, {hotelConfig.location.city}, {hotelConfig.location.region} — featuring {TOTAL_PHYSICAL_ROOMS} rooms across {TOTAL_ROOM_CATEGORIES} distinct categories.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
             <Link
               href="/rooms"
-              className="bg-brand-gold text-white px-10 py-4 font-label-caps text-label-caps uppercase tracking-widest hover:bg-on-surface-variant transition-colors backdrop-blur-sm shadow-2xl text-center"
+              className="bg-brand-gold text-white px-10 py-4 font-label-caps text-label-caps uppercase tracking-widest hover:bg-on-surface-variant transition-colors shadow-2xl text-center"
             >
               Explore Rooms
             </Link>
             <Link
               href="/discover"
-              className="bg-transparent border border-on-primary text-on-primary px-10 py-4 font-label-caps text-label-caps uppercase tracking-widest hover:bg-on-primary hover:text-primary transition-colors backdrop-blur-sm text-center"
+              className="bg-transparent border border-on-primary text-on-primary px-10 py-4 font-label-caps text-label-caps uppercase tracking-widest hover:bg-on-primary hover:text-primary transition-colors text-center"
             >
               Discover Kochi
             </Link>
           </div>
         </div>
 
-        {/* 3. Stay Planning Widget (in-flow on mobile, floating on md+) */}
+        {/* 2. Stay Planning Widget (in-flow on mobile/tablet, floating on lg+) */}
         <div id="booking" className="w-full">
           <BookingWidget />
         </div>
       </section>
 
       {/* Spacer for Overlapping Widget (desktop only) */}
-      <div className="hidden lg:block lg:h-32"></div>
+      <div className="hidden lg:block lg:h-32" />
 
-      {/* 4. About / Hotel Introduction */}
+      {/* 3. Hotel Introduction */}
       <ScrollReveal className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
-          <div className="md:col-span-5 md:col-start-2 relative z-10 mb-10 md:mb-0">
-            <h2 className="font-label-caps text-label-caps text-brand-gold/70 uppercase tracking-[0.2em] mb-6">
-              The Philosophy
+          <div className="md:col-span-8 md:col-start-3 text-center">
+            <h2 className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-6">
+              {hotelConfig.brand}
             </h2>
             <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8">
-              A Sanctuary of Refined Elegance
+              Hospitality in {hotelConfig.location.locality}, {hotelConfig.location.city}
             </h3>
-            <p className="font-body-lg text-body-lg text-on-surface-variant font-light leading-relaxed">
-              Nestled in the vibrant heart of the metropolis, {hotelConfig.name} offers an unparalleled escape. Every detail is meticulously curated to provide an atmosphere of poised tranquility. Discover spaces that inspire and restore.
+            <p className="font-body-lg text-body-lg text-on-surface-variant font-light leading-relaxed max-w-2xl mx-auto">
+              {hotelConfig.name} welcomes guests in {hotelConfig.location.locality}, {hotelConfig.location.city}, {hotelConfig.location.region}. Full property photography, room specifications, and online booking details are being prepared and will be published once confirmed.
             </p>
           </div>
         </div>
       </ScrollReveal>
 
-      {/* 5. Featured Rooms */}
+      {/* 4. Confirmed Room Categories */}
       <ScrollReveal className="w-full min-w-0 py-16 md:py-24 bg-surface-container-lowest overflow-x-clip gold-divider">
         <div className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto mb-16 flex flex-col items-center text-center">
           <h2 className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-4">
             Accommodations
           </h2>
-          <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">
-            Rooms & Suites
+          <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">
+            Rooms &amp; Suites
           </h3>
+          <p className="font-body-md text-body-md text-on-surface-variant font-light max-w-xl">
+            {TOTAL_PHYSICAL_ROOMS} total physical rooms across Executive Room and Signature Suite categories. Physical room count does not represent live availability.
+          </p>
         </div>
 
-        <div className="w-full min-w-0 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto pb-8 relative">
-          <div className="mt-12">
-            <CarouselScrollWrapper>
-              {featuredRooms.map((room, idx) => (
-                <div key={`${room.id}-${idx}`} className="snap-start shrink-0 w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333333%-1.333333rem)]">
-                  <RoomCard room={room} variant="minimal" />
-                </div>
-              ))}
-            </CarouselScrollWrapper>
+        <div className="w-full min-w-0 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto pb-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+            {rooms.map((room) => (
+              <RoomCard key={room.id} room={room} variant="minimal" />
+            ))}
           </div>
-        </div>
-      </ScrollReveal>
-
-      {/* 6. Hotel Amenities / Experience */}
-      <ScrollReveal className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto text-center gold-divider">
-        <h2 className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-4">
-          Curated Moments
-        </h2>
-        <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-20 max-w-2xl mx-auto">
-          Elevate Your Senses
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-gutter lg:gap-gutter">
-          <div className="flex flex-col items-center">
-            <div className="w-20 h-20 rounded-full border border-outline-variant flex items-center justify-center mb-6 text-brand-gold/50 bg-surface transition-colors hover:bg-surface-container">
-              <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 0" }}>spa</span>
-            </div>
-            <h4 className="font-headline-md text-xl md:text-2xl text-on-surface mb-4">Serenity Spa</h4>
-            <p className="font-body-md text-body-md text-on-surface-variant font-light max-w-xs">
-              Bespoke treatments designed to rejuvenate mind, body, and spirit in a tranquil setting.
-            </p>
-          </div>
-          <div className="flex flex-col items-center">
-            <div className="w-20 h-20 rounded-full border border-outline-variant flex items-center justify-center mb-6 text-brand-gold/50 bg-surface transition-colors hover:bg-surface-container">
-              <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 0" }}>restaurant</span>
-            </div>
-            <h4 className="font-headline-md text-xl md:text-2xl text-on-surface mb-4">Fine Dining</h4>
-            <p className="font-body-md text-body-md text-on-surface-variant font-light max-w-xs">
-              Culinary excellence featuring locally sourced ingredients prepared by Michelin-starred chefs.
-            </p>
-          </div>
-          <div className="flex flex-col items-center">
-            <div className="w-20 h-20 rounded-full border border-outline-variant flex items-center justify-center mb-6 text-brand-gold/50 bg-surface transition-colors hover:bg-surface-container">
-              <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 0" }}>fitness_center</span>
-            </div>
-            <h4 className="font-headline-md text-xl md:text-2xl text-on-surface mb-4">Wellness Center</h4>
-            <p className="font-body-md text-body-md text-on-surface-variant font-light max-w-xs">
-              State-of-the-art equipment and personalized fitness programs.
-            </p>
-          </div>
-        </div>
-      </ScrollReveal>
-
-      {/* 7. Gallery Preview */}
-      <ScrollReveal className="py-16 md:py-24 bg-surface-container">
-        <div className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-4">Gallery</h2>
-            <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Visual Journey</h3>
-          </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {/* Using neutral fallback for unavailable upstream image */}
-            <div className="relative aspect-square bg-surface-container-high border border-outline-variant/30 flex items-center justify-center">
-              <span className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant/70">
-                Photo pending
-              </span>
-            </div>
-            <div className="relative aspect-square md:col-span-2 md:row-span-2">
-              <Image src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp2I_QSm66eVX2Z7ec8C0XHHvmYhTCy06-_KdF4BJMXUWpxxtqfEtALqXrH2BBjCZiijjgOFcSH9YeXgE8iiZpa_PvslCeK_gIi81-kiubz3TaiibP3kEJmSjvVnBW5E-mtoaE84gBkiSIOTUp3LIuOClp7GsaSLquSGwPin6cwey-RcCH9YCdZIkjuvY7dNch_3pUE601zPtT4REa9lpgfahqAU7XOKDxk_jkrMW4vdQxNMWFS1-S" alt="Gallery preview 2" fill className="object-cover" />
-            </div>
-            <div className="relative aspect-square bg-surface-container-high border border-outline-variant/30 flex items-center justify-center">
-              <span className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant/70">
-                Photo pending
-              </span>
-            </div>
-            <div className="relative aspect-square">
-              <Image src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr7c3w8r-eQhQsUMbAho58ov7W6ot3ZjpmcqV0Ifyr3wwqZj3377zJdlXsm39SJMT8KTuu9HfXRe20XtA-IXyYw2nW8cIJg4dugbHUN7VbzJvsG8XfG_c6Q92bj0m_a2gEooFB10O8B-y8QfZhhvMO0jIdJKS9-E3XKQhN3s7yzDfgvnDRLV9a4OWaN1kVqPuhA1ENhuLuPvQb8QgnWju2wq40y7iAsIV38aYf6iSk0NenhuKh4VSD" alt="Gallery preview 4" fill className="object-cover" />
-            </div>
-            <div className="relative aspect-square">
-              <Image src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI6Ul8f4_zbvd61FxWmwCDcaUeUB8BpaIQ1OI-7ZCmINboYJQfI_6FXy57AH4Atgvra4iBQpdXXkPFgP-8iGkvac4WcjUse2hzd-RXQM4JpKn6yT6zBDKaVBQNVuPGSkUwEtja_PbppalTQE77QzlMhw23HceGzbFSPDi10Caa1RPFDeKvN9Ot24Y5D82y_N_nGq85qCIQbEvtRdct0XNexzs9KlAiIdnqazaw87HbkiA20maUHtuR" alt="Gallery preview 5" fill className="object-cover" />
-            </div>
-          </div>
-          <div className="mt-8 text-center">
-            <Link href="/gallery" className="inline-block bg-transparent border border-brand-gold/40 text-brand-gold px-8 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:bg-brand-gold/10 transition-colors">
-              View Full Gallery
+          <div className="mt-12 text-center">
+            <Link
+              href="/rooms"
+              className="inline-block bg-transparent border border-brand-gold/40 text-brand-gold px-8 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:bg-brand-gold/10 transition-colors"
+            >
+              View All Rooms
             </Link>
           </div>
         </div>
       </ScrollReveal>
 
-      {/* 8. Nearby Destinations */}
+      {/* 5. Confirmed Property Snapshot */}
+      <ScrollReveal className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto text-center gold-divider">
+        <h2 className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-4">
+          Overview
+        </h2>
+        <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-16 max-w-2xl mx-auto">
+          Property Details
+        </h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-gutter">
+          <div className="flex flex-col items-center">
+            <div className="w-20 h-20 rounded-full border border-outline-variant flex items-center justify-center mb-6 text-brand-gold bg-surface">
+              <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">
+                location_on
+              </span>
+            </div>
+            <h4 className="font-headline-md text-xl md:text-2xl text-on-surface mb-4">
+              {hotelConfig.location.locality}, {hotelConfig.location.city}
+            </h4>
+            <p className="font-body-md text-body-md text-on-surface-variant font-light max-w-xs">
+              {hotelConfig.location.region}, {hotelConfig.location.country} — PIN {hotelConfig.location.postalCode}.
+            </p>
+          </div>
+          <div className="flex flex-col items-center">
+            <div className="w-20 h-20 rounded-full border border-outline-variant flex items-center justify-center mb-6 text-brand-gold bg-surface">
+              <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">
+                hotel
+              </span>
+            </div>
+            <h4 className="font-headline-md text-xl md:text-2xl text-on-surface mb-4">
+              {TOTAL_PHYSICAL_ROOMS} Rooms, {TOTAL_ROOM_CATEGORIES} Categories
+            </h4>
+            <p className="font-body-md text-body-md text-on-surface-variant font-light max-w-xs">
+              2 Executive Rooms and 6 Signature Suites. Full room specifications will be published once confirmed.
+            </p>
+          </div>
+          <div className="flex flex-col items-center">
+            <div className="w-20 h-20 rounded-full border border-outline-variant flex items-center justify-center mb-6 text-brand-gold bg-surface">
+              <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">
+                mail
+              </span>
+            </div>
+            <h4 className="font-headline-md text-xl md:text-2xl text-on-surface mb-4">
+              Direct Enquiries
+            </h4>
+            <p className="font-body-md text-body-md text-on-surface-variant font-light max-w-xs">
+              Reach {hotelConfig.name} at{" "}
+              <a
+                href={`mailto:${hotelConfig.email}`}
+                className="underline hover:text-brand-gold transition-colors whitespace-nowrap"
+              >
+                {hotelConfig.email}
+              </a>
+              .
+            </p>
+          </div>
+        </div>
+      </ScrollReveal>
+
+      {/* 6. Gallery Preview (Neutral Pending Frames) */}
+      <ScrollReveal className="py-16 md:py-24 bg-surface-container">
+        <div className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-4">
+              Gallery
+            </h2>
+            <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-3">
+              Property Photography
+            </h3>
+            <p className="font-body-md text-body-md text-on-surface-variant font-light max-w-xl mx-auto">
+              Verified photographs of {hotelConfig.name} will be added here once supplied.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="relative aspect-square bg-surface-container-high border border-outline-variant/30 flex items-center justify-center p-4 text-center">
+              <span className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant/80">
+                Photography Coming Soon
+              </span>
+            </div>
+            <div className="relative aspect-square md:col-span-2 md:row-span-2 bg-surface-container-high border border-outline-variant/30 flex flex-col items-center justify-center p-6 text-center">
+              <span
+                className="material-symbols-outlined text-4xl text-brand-gold/50 mb-3"
+                style={{ fontVariationSettings: "'FILL' 0" }}
+                aria-hidden="true"
+              >
+                photo_camera
+              </span>
+              <span className="font-label-caps text-xs uppercase tracking-[0.2em] text-on-surface-variant">
+                Verified Property Photography Coming Soon
+              </span>
+            </div>
+            <div className="relative aspect-square bg-surface-container-high border border-outline-variant/30 flex items-center justify-center p-4 text-center">
+              <span className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant/80">
+                Photography Coming Soon
+              </span>
+            </div>
+            <div className="relative aspect-square bg-surface-container-high border border-outline-variant/30 flex items-center justify-center p-4 text-center">
+              <span className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant/80">
+                Photography Coming Soon
+              </span>
+            </div>
+            <div className="relative aspect-square bg-surface-container-high border border-outline-variant/30 flex items-center justify-center p-4 text-center">
+              <span className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant/80">
+                Photography Coming Soon
+              </span>
+            </div>
+          </div>
+          <div className="mt-8 text-center">
+            <Link
+              href="/gallery"
+              className="inline-block bg-transparent border border-brand-gold/40 text-brand-gold px-8 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:bg-brand-gold/10 transition-colors"
+            >
+              View Gallery
+            </Link>
+          </div>
+        </div>
+      </ScrollReveal>
+
+      {/* 7. Explore Kochi */}
       <ScrollReveal className="w-full min-w-0 py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto gold-divider">
-        <h2 className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-4">Discover</h2>
-        <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-12">Nearby Attractions</h3>
+        <h2 className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-4">
+          Discover
+        </h2>
+        <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-4">
+          Explore Kochi
+        </h3>
+        <p className="font-body-md text-body-md text-on-surface-variant font-light max-w-2xl mb-12">
+          Selected landmarks and experiences across Kochi. Updated road distances from {hotelConfig.location.locality} are being verified.
+        </p>
         <div className="mt-8 w-full min-w-0">
           <CarouselScrollWrapper>
             {featuredDestinations.map((dest) => (
@@ -205,9 +264,16 @@ export default function Home() {
                   <p className="font-body-md text-sm text-on-surface-variant mb-2 line-clamp-2">
                     {dest.description}
                   </p>
-                  <p className="font-label-caps text-label-caps text-brand-gold/70 uppercase tracking-widest">
-                    {dest.distance} · {dest.travelTime}
-                  </p>
+                  {dest.locationVerificationStatus === "verified" && dest.distance ? (
+                    <p className="font-label-caps text-label-caps text-brand-gold/70 uppercase tracking-widest">
+                      {dest.distance}
+                      {dest.travelTime ? ` · ${dest.travelTime}` : ""}
+                    </p>
+                  ) : (
+                    <p className="font-label-caps text-label-caps text-brand-gold/70 uppercase tracking-widest">
+                      Explore details
+                    </p>
+                  )}
                 </Link>
               </div>
             ))}
@@ -222,6 +288,7 @@ export default function Home() {
             <span
               className="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform"
               style={{ fontVariationSettings: "'FILL' 0" }}
+              aria-hidden="true"
             >
               arrow_right_alt
             </span>
@@ -229,52 +296,104 @@ export default function Home() {
         </div>
       </ScrollReveal>
 
-      {/* 9. Location / Google Maps placeholder */}
+      {/* 8. Location / Map Pin */}
       <ScrollReveal className="py-16 md:py-24 bg-surface-container-lowest">
         <div className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div>
-            <h2 className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-4">Location</h2>
-            <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">Find Us</h3>
+            <h2 className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-4">
+              Location
+            </h2>
+            <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-6">
+              Find Us
+            </h3>
+            <p className="font-body-md text-body-md text-on-surface-variant mb-6">
+              {hotelConfig.location.displayLocation}
+            </p>
+            {hotelConfig.phone && (
+              <p className="font-body-md text-body-md text-on-surface-variant mb-2">
+                <span className="font-semibold">Phone:</span>{" "}
+                <a href={`tel:${hotelConfig.phone}`} className="hover:text-brand-gold transition-colors">
+                  {hotelConfig.phone}
+                </a>
+              </p>
+            )}
             <p className="font-body-md text-body-md text-on-surface-variant mb-8">
-              {hotelConfig.address || "123 Hotel Address Placeholder, City, Country"}
+              <span className="font-semibold">Email:</span>{" "}
+              <a
+                href={`mailto:${hotelConfig.email}`}
+                className="underline hover:text-brand-gold transition-colors whitespace-nowrap"
+              >
+                {hotelConfig.email}
+              </a>
             </p>
-            <p className="font-body-md text-body-md text-on-surface-variant mb-2">
-              <span className="font-semibold">Phone:</span> {hotelConfig.phone || "Phone Placeholder"}
-            </p>
-            <p className="font-body-md text-body-md text-on-surface-variant mb-8">
-              <span className="font-semibold">Email:</span> {hotelConfig.email || "Email Placeholder"}
-            </p>
-            <Link href="/contact" className="inline-flex items-center text-brand-gold font-label-caps text-label-caps uppercase tracking-widest border-b border-brand-gold pb-1 hover:text-brand-gold/80 hover:border-brand-gold/80 transition-colors group">
-              Get Directions
-              <span className="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform" style={{ fontVariationSettings: "'FILL' 0" }}>arrow_right_alt</span>
-            </Link>
+            <div className="flex flex-wrap gap-6 items-center">
+              <a
+                href={hotelConfig.location.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center text-brand-gold font-label-caps text-label-caps uppercase tracking-widest border-b border-brand-gold pb-1 hover:text-brand-gold/80 hover:border-brand-gold/80 transition-colors group"
+              >
+                Open in Google Maps
+                <span
+                  className="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform"
+                  style={{ fontVariationSettings: "'FILL' 0" }}
+                  aria-hidden="true"
+                >
+                  open_in_new
+                </span>
+              </a>
+              <Link
+                href="/contact"
+                className="inline-flex items-center text-on-surface-variant font-label-caps text-label-caps uppercase tracking-widest hover:text-brand-gold transition-colors"
+              >
+                Contact Details
+              </Link>
+            </div>
           </div>
-          <div className="w-full aspect-square md:aspect-video bg-surface-dim flex items-center justify-center relative border border-outline-variant">
-            <span className="text-on-surface-variant font-label-caps tracking-widest uppercase">Map Placeholder</span>
+          <div className="w-full aspect-square md:aspect-video bg-surface-container border border-outline-variant/40 flex flex-col items-center justify-center p-8 text-center rounded-sm">
+            <span
+              className="material-symbols-outlined text-4xl text-brand-gold mb-4"
+              style={{ fontVariationSettings: "'FILL' 0" }}
+              aria-hidden="true"
+            >
+              location_on
+            </span>
+            <p className="font-headline-md text-xl text-primary mb-2">
+              {hotelConfig.location.locality}, {hotelConfig.location.city}
+            </p>
+            <p className="font-body-md text-xs text-on-surface-variant mb-6">
+              Reference pin: {hotelConfig.location.coordinates.latitude}, {hotelConfig.location.coordinates.longitude}
+            </p>
+            <a
+              href={hotelConfig.location.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-brand-gold/40 text-brand-gold font-label-caps text-label-caps uppercase tracking-widest px-6 py-3 hover:bg-brand-gold/10 transition-colors"
+            >
+              View Map Pin
+            </a>
           </div>
         </div>
       </ScrollReveal>
 
-      {/* 10. Final Booking CTA */}
-      <ScrollReveal className="relative py-32 flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-surface-container-high">
-          <Image
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwF6-tJ8I03DY5SRDfPVWgxx3ef313BHxIOOFptTttUmBaKSWujgDlHFPKWMHv5ISfy5lbIKUjkj_fP1Is9XSyFR9pgLoW45Cv50a1eH0jj4GoZdeayQA3SfTswtoM8zr07_ZK8MxACAeiDF9kJqAYjk9baWH1CKyZWikP0dczNnO1Uj-RlTTx71H6stxofkpQWXsJg250R4PBGXis-OZhkENWHB3OIf2O8e1Zn-ZOKoToSiB6yscM"
-            alt="Soft blurred abstract background for booking call to action"
-            fill
-            className="object-cover opacity-30 mix-blend-luminosity"
-            sizes="100vw"
-          />
-        </div>
+      {/* 9. Final CTA */}
+      <ScrollReveal className="relative py-28 flex items-center justify-center overflow-hidden bg-charcoal">
+        <div
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(197,160,89,0.18)_0%,_rgba(26,26,26,0.96)_70%)] pointer-events-none"
+          aria-hidden="true"
+        />
         <div className="relative z-10 text-center px-margin-mobile">
-          <h2 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-8">
-            Make Your Stay Memorable
+          <p className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-4">
+            {hotelConfig.name} · {hotelConfig.brand}
+          </p>
+          <h2 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary mb-8">
+            Explore Our Rooms
           </h2>
           <Link
             href="/rooms"
             className="inline-block bg-brand-gold text-white px-12 py-5 font-label-caps text-label-caps uppercase tracking-widest hover:bg-on-surface-variant transition-colors shadow-xl"
           >
-            Explore Our Rooms
+            View Rooms &amp; Suites
           </Link>
         </div>
       </ScrollReveal>

@@ -11,6 +11,7 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
     <div className="space-y-0">
       {items.map((item, index) => {
         const isEven = index % 2 === 0;
+        const isVerified = item.locationVerificationStatus === "verified";
 
         return (
           <ScrollReveal
@@ -60,38 +61,44 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
                   {item.description}
                 </p>
 
-                {/* Specs */}
+                {/* Specs (suppress outdated unverified Edappally distances/hours) */}
                 <div className="space-y-4 mb-10">
                   <div className="flex items-center gap-3">
                     <span
                       className="material-symbols-outlined text-lg text-brand-gold/50"
                       style={{ fontVariationSettings: "'FILL' 0" }}
+                      aria-hidden="true"
                     >
                       {item.icon || "directions_car"}
                     </span>
                     <span className="font-body-md text-body-md text-on-surface-variant font-light">
-                      {item.distance ?? "Distance pending verification"}
-                      {item.travelTime ? ` · ${item.travelTime}` : ""}
+                      {isVerified && item.distance
+                        ? `${item.distance}${item.travelTime ? ` · ${item.travelTime}` : ""}`
+                        : "Distance and travel time from Vennala pending update"}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="material-symbols-outlined text-lg text-brand-gold/50"
-                      style={{ fontVariationSettings: "'FILL' 0" }}
-                    >
-                      schedule
-                    </span>
-                    <span className="font-body-md text-body-md text-on-surface-variant font-light">
-                      {item.hours ?? "Hours pending verification"}
-                    </span>
-                  </div>
-
-                  {item.bestTime && (
+                  {isVerified && item.hours && (
                     <div className="flex items-center gap-3">
                       <span
                         className="material-symbols-outlined text-lg text-brand-gold/50"
                         style={{ fontVariationSettings: "'FILL' 0" }}
+                        aria-hidden="true"
+                      >
+                        schedule
+                      </span>
+                      <span className="font-body-md text-body-md text-on-surface-variant font-light">
+                        {item.hours}
+                      </span>
+                    </div>
+                  )}
+
+                  {isVerified && item.bestTime && (
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="material-symbols-outlined text-lg text-brand-gold/50"
+                        style={{ fontVariationSettings: "'FILL' 0" }}
+                        aria-hidden="true"
                       >
                         wb_twilight
                       </span>
@@ -113,6 +120,7 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
                   <span
                     className="material-symbols-outlined ml-2 text-[18px] group-hover:translate-x-1 transition-transform duration-300"
                     style={{ fontVariationSettings: "'FILL' 0" }}
+                    aria-hidden="true"
                   >
                     arrow_forward
                   </span>

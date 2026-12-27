@@ -1,28 +1,33 @@
 import { roomsRepository } from "@/repositories/rooms.repository";
-import type { PublicRoom, Room } from "@/types/room";
+import type { PublicRoom, Room, RoomCategorySummary } from "@/types/room";
 
 function toPublicRoom(room: Room): PublicRoom {
-  const { isVerified, ...publicFields } = room;
-  void isVerified;
+  const { isSpecificationsVerified, ...publicFields } = room;
+  void isSpecificationsVerified;
   return publicFields;
 }
 
 export class RoomsService {
   /**
-   * Returns only client-verified rooms stripped of internal status flags.
+   * Returns only rooms whose specifications, rates, and details are verified.
    */
   async getVerifiedPublicRooms(): Promise<PublicRoom[]> {
     const allRooms = await roomsRepository.getAllRooms();
-    return allRooms.filter((room) => room.isVerified).map(toPublicRoom);
+    return allRooms.filter((room) => room.isSpecificationsVerified).map(toPublicRoom);
   }
 
   /**
-   * Retrieves a specific verified room by id or slug.
+   * Returns confirmed room category names and physical inventory counts
+   * without implying pricing, bookability, or live availability.
    */
+  async getConfirmedCategorySummaries(): Promise<RoomCategorySummary[]> {
+    return roomsRepository.getCategorySummaries();
+  }
+
   async getVerifiedRoomDetails(idOrSlug: string): Promise<PublicRoom | null> {
     const byId = await roomsRepository.getRoomById(idOrSlug);
     const room = byId ?? (await roomsRepository.getRoomBySlug(idOrSlug));
-    if (!room || !room.isVerified) {
+    if (!room || !room.isSpecificationsVerified) {
       return null;
     }
     return toPublicRoom(room);

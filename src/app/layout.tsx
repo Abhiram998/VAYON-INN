@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Playfair_Display, Montserrat } from "next/font/google";
 import TopNavBar from "@/components/layout/TopNavBar";
 import Footer from "@/components/layout/Footer";
+import { hotelConfig, isIndexingAllowed } from "@/data/hotel";
+import { serializeJsonLd } from "@/lib/jsonld";
 import "./globals.css";
 
 const playfairDisplay = Playfair_Display({
@@ -16,18 +18,36 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
+const siteDescription = `${hotelConfig.name} ${hotelConfig.brand} in ${hotelConfig.location.locality}, ${hotelConfig.location.city}, ${hotelConfig.location.region}. Featuring ${hotelConfig.roomSummary.totalPhysicalRooms} rooms across Executive Room and Signature Suite categories.`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(hotelConfig.siteUrl),
   title: {
-    template: "%s | VAYON INN",
-    default: "VAYON INN | By Nine9 Hotels",
+    template: `%s | ${hotelConfig.name}`,
+    default: `${hotelConfig.name} | ${hotelConfig.brand}`,
   },
-  description: "Experience quiet luxury and immaculate service in the heart of the city at Vayon Inn.",
+  description: siteDescription,
   openGraph: {
-    title: "VAYON INN",
-    description: "Experience quiet luxury and immaculate service.",
+    title: `${hotelConfig.name} | ${hotelConfig.brand}`,
+    description: siteDescription,
     type: "website",
-    siteName: "VAYON INN",
+    siteName: hotelConfig.name,
+    locale: "en_IN",
+    url: hotelConfig.siteUrl,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${hotelConfig.name} | ${hotelConfig.brand}`,
+    description: siteDescription,
+  },
+  ...(isIndexingAllowed()
+    ? {}
+    : {
+        robots: {
+          index: false,
+          follow: false,
+        },
+      }),
 };
 
 export default function RootLayout({
@@ -35,6 +55,29 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const hotelJsonLd: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Hotel",
+    name: hotelConfig.name,
+    url: hotelConfig.siteUrl,
+    email: hotelConfig.email,
+    hasMap: hotelConfig.location.googleMapsUrl,
+    numberOfRooms: hotelConfig.roomSummary.totalPhysicalRooms,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: hotelConfig.location.locality,
+      addressRegion: hotelConfig.location.region,
+      postalCode: hotelConfig.location.postalCode,
+      addressCountry: hotelConfig.location.countryCode,
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: hotelConfig.location.coordinates.latitude,
+      longitude: hotelConfig.location.coordinates.longitude,
+    },
+    ...(hotelConfig.phone ? { telephone: hotelConfig.phone } : {}),
+  };
+
   return (
     <html lang="en" className={`scroll-smooth ${playfairDisplay.variable} ${montserrat.variable}`}>
       <head>
@@ -44,6 +87,10 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased min-h-screen flex flex-col selection:bg-secondary-container selection:text-on-secondary-container">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(hotelJsonLd) }}
+        />
         <TopNavBar />
         <main className="flex-grow flex flex-col pt-[96px] md:pt-[112px]">
           {children}

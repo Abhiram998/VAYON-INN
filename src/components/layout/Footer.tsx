@@ -14,6 +14,9 @@ export default function Footer() {
               {hotelConfig.brand}
             </span>
           </Link>
+          <p className="font-body-md text-sm text-white/60 font-light leading-relaxed mb-3">
+            {hotelConfig.location.displayLocation}
+          </p>
           <p className="font-body-md text-body-md text-white/40 font-light leading-relaxed">
             © {new Date().getFullYear()} {hotelConfig.name}. All rights reserved.
           </p>
@@ -49,50 +52,80 @@ export default function Footer() {
           </Link>
         </div>
 
-        <div className="flex flex-col space-y-6">
+        <div className="flex flex-col space-y-5">
           <p className="font-label-caps text-label-caps text-brand-gold uppercase tracking-widest mb-0">
             Connect
           </p>
-          <div className="flex space-x-4">
-            <a
-              href={`mailto:${hotelConfig.email || "contact@vayoninn.com"}`}
-              className="text-white/50 hover:text-brand-gold transition-colors duration-300"
-              aria-label="Email Us"
+          <a
+            href={`mailto:${hotelConfig.email}`}
+            className="inline-flex items-center gap-3 text-white/70 hover:text-brand-gold transition-colors duration-300 font-body-md text-sm whitespace-nowrap"
+            aria-label={`Email ${hotelConfig.name} at ${hotelConfig.email}`}
+          >
+            <span
+              className="material-symbols-outlined text-lg shrink-0"
+              style={{ fontVariationSettings: "'FILL' 0" }}
+              aria-hidden="true"
             >
-              <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 0" }}>
-                mail
-              </span>
-            </a>
+              mail
+            </span>
+            <span>{hotelConfig.email}</span>
+          </a>
+
+          {hotelConfig.phone && (
             <a
-              href={`tel:${hotelConfig.phone || "+1234567890"}`}
-              className="text-white/50 hover:text-brand-gold transition-colors duration-300"
-              aria-label="Call Us"
+              href={`tel:${hotelConfig.phone}`}
+              className="inline-flex items-center gap-3 text-white/70 hover:text-brand-gold transition-colors duration-300 font-body-md text-sm"
+              aria-label={`Call ${hotelConfig.name}`}
             >
-              <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 0" }}>
+              <span
+                className="material-symbols-outlined text-lg shrink-0"
+                style={{ fontVariationSettings: "'FILL' 0" }}
+                aria-hidden="true"
+              >
                 call
               </span>
+              <span>{hotelConfig.phone}</span>
             </a>
-          </div>
-          {/* VIP Newsletter Input */}
-          <div className="space-y-3">
-            <p className="font-body-md text-sm text-white/40 font-light">Stay informed with exclusive offers.</p>
-            <div className="flex">
-              <input
-                type="email"
-                placeholder="Your email"
-                className="flex-grow bg-transparent border-0 border-b border-brand-gold/30 text-white/80 placeholder-white/30 py-2 px-0 text-sm focus:border-brand-gold focus:ring-0 outline-none transition-colors duration-500 font-body-md"
-              />
-              <button
-                type="button"
-                className="ml-3 text-brand-gold hover:text-brand-gold-light transition-colors duration-300 shrink-0"
-                aria-label="Subscribe"
+          )}
+
+          {hotelConfig.whatsapp && (
+            <a
+              href={`https://wa.me/${hotelConfig.whatsapp.replace(/[^\d]/g, "")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 text-white/70 hover:text-brand-gold transition-colors duration-300 font-body-md text-sm"
+              aria-label={`Message ${hotelConfig.name} on WhatsApp`}
+            >
+              <span
+                className="material-symbols-outlined text-lg shrink-0"
+                style={{ fontVariationSettings: "'FILL' 0" }}
+                aria-hidden="true"
               >
-                <span className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'FILL' 0" }}>
-                  arrow_forward
-                </span>
-              </button>
-            </div>
-          </div>
+                chat
+              </span>
+              <span>WhatsApp</span>
+            </a>
+          )}
+
+          <a
+            href={hotelConfig.location.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-3 text-white/70 hover:text-brand-gold transition-colors duration-300 font-body-md text-sm"
+          >
+            <span
+              className="material-symbols-outlined text-lg shrink-0"
+              style={{ fontVariationSettings: "'FILL' 0" }}
+              aria-hidden="true"
+            >
+              location_on
+            </span>
+            <span>Open Map Pin</span>
+          </a>
+
+          <p className="font-body-md text-xs text-white/40 font-light pt-2 border-t border-white/10">
+            Online reservations and email updates are coming soon.
+          </p>
         </div>
       </div>
     </footer>

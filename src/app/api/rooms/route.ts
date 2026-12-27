@@ -1,16 +1,26 @@
 import { NextResponse } from "next/server";
 import { roomsService } from "@/services/rooms.service";
+import { hotelConfig } from "@/data/hotel";
+import { TOTAL_PHYSICAL_ROOMS, TOTAL_ROOM_CATEGORIES } from "@/data/rooms";
 
 export async function GET() {
   try {
-    const verifiedRooms = await roomsService.getVerifiedPublicRooms();
+    const [verifiedRooms, categories] = await Promise.all([
+      roomsService.getVerifiedPublicRooms(),
+      roomsService.getConfirmedCategorySummaries(),
+    ]);
 
     if (verifiedRooms.length === 0) {
       return NextResponse.json(
         {
           status: "unavailable",
           code: "ROOM_CATALOG_UNVERIFIED",
-          message: "Verified room catalog data is not yet available.",
+          message:
+            "Confirmed room categories and physical inventory are listed below; verified specifications, pricing, and live booking availability are not yet available.",
+          bookingStatus: hotelConfig.booking.status,
+          totalCategories: TOTAL_ROOM_CATEGORIES,
+          totalPhysicalRooms: TOTAL_PHYSICAL_ROOMS,
+          categories,
           rooms: [],
         },
         {
@@ -25,6 +35,10 @@ export async function GET() {
     return NextResponse.json(
       {
         status: "ok",
+        bookingStatus: hotelConfig.booking.status,
+        totalCategories: TOTAL_ROOM_CATEGORIES,
+        totalPhysicalRooms: TOTAL_PHYSICAL_ROOMS,
+        categories,
         rooms: verifiedRooms,
       },
       {

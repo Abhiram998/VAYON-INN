@@ -1,8 +1,10 @@
 /**
  * Discover — Destinations, Activities & Transit data for VAYON INN.
  *
- * Reference location: Ponekkara / Edappally, Ernakulam, Kochi 682024
- * Google Maps: https://maps.app.goo.gl/cbpxp9pXVwPYf5tM7?g_st=aw
+ * Legacy reference location (Ponekkara / Edappally) replaced in Stage 2.
+ * Current hotel locality: Vennala, Kochi, Kerala, India — 682028
+ * See src/data/hotel.ts for the single source of truth.
+ * Destination entries below remain pending Stage 3 verification and migration.
  *
  * IMPORTANT:
  * - Distances and travel times are manually curated approximations, NOT live API results.
