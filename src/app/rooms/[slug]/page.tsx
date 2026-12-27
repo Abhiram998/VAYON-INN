@@ -1,8 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { mockRooms, hotelConfig } from "@/lib/mockData";
+import { rooms, getRoomBySlug } from "@/data/rooms";
+import { hotelConfig } from "@/data/hotel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import RoomCard from "@/components/ui/RoomCard";
 import { serializeJsonLd } from "@/lib/jsonld";
@@ -13,7 +13,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const room = mockRooms.find((r) => r.slug === slug);
+  const room = getRoomBySlug(slug);
 
   if (!room) {
     return {
@@ -40,41 +40,53 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export function generateStaticParams() {
-  return mockRooms.map((room) => ({
+  return rooms.map((room) => ({
     slug: room.slug,
   }));
 }
 
 export default async function RoomDetailsPage({ params }: Props) {
   const { slug } = await params;
-  const room = mockRooms.find((r) => r.slug === slug);
+  const room = getRoomBySlug(slug);
 
   if (!room) {
     notFound();
   }
 
-  const similarRooms = mockRooms.filter((r) => r.id !== room.id).slice(0, 2);
+  const similarRooms = rooms.filter((r) => r.id !== room.id).slice(0, 2);
 
-  // Schema.org JSON-LD for SEO
-  const jsonLd = {
+  // Schema.org JSON-LD for SEO (omit unverified nullable properties rather than inventing defaults)
+  const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "HotelRoom",
-    "name": room.name,
-    "description": room.description,
-    "image": room.images.main.url,
-    "occupancy": {
-      "@type": "QuantitativeValue",
-      "value": room.maxGuests || 2
-    },
-    "bed": {
-      "@type": "BedDetails",
-      "typeOfBed": room.bedType || "Standard"
-    },
-    "floorSize": {
-      "@type": "QuantitativeValue",
-      "value": room.size || 0,
-      "unitCode": "SQM"
-    }
+    name: room.name,
+    description: room.description,
+    image: room.images.main.url,
+    ...(room.maxGuests !== null
+      ? {
+          occupancy: {
+            "@type": "QuantitativeValue",
+            value: room.maxGuests,
+          },
+        }
+      : {}),
+    ...(room.bedType !== null
+      ? {
+          bed: {
+            "@type": "BedDetails",
+            typeOfBed: room.bedType,
+          },
+        }
+      : {}),
+    ...(room.size !== null
+      ? {
+          floorSize: {
+            "@type": "QuantitativeValue",
+            value: room.size,
+            unitCode: "SQM",
+          },
+        }
+      : {}),
   };
 
   return (

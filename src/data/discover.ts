@@ -11,20 +11,8 @@
  *   under /public/images/discover/[slug].jpg before production.
  */
 
-export interface DiscoverItem {
-  id: string;
-  name: string;
-  category: 'place' | 'activity' | 'transit';
-  description: string;
-  distance: string;
-  travelTime: string;
-  hours: string;
-  bestTime?: string;
-  image: string;
-  mapUrl: string;
-  icon?: string;
-  slug?: string;
-}
+import type { DiscoverItem } from "@/types/discover";
+export type { DiscoverItem };
 
 // ---------------------------------------------------------------------------
 // Helper to build Google Maps search URLs
@@ -48,7 +36,8 @@ export const topPlaces: DiscoverItem[] = [
     bestTime: 'Morning or late afternoon',
     image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Fort Kochi'),
-    slug: 'fort-kochi'
+    slug: 'fort-kochi',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'p2',
@@ -61,7 +50,8 @@ export const topPlaces: DiscoverItem[] = [
     bestTime: 'Sunset, 4–6 PM',
     image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Chinese Fishing Nets Fort Kochi'),
-    slug: 'chinese-fishing-nets'
+    slug: 'chinese-fishing-nets',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'p3',
@@ -73,7 +63,8 @@ export const topPlaces: DiscoverItem[] = [
     hours: '10 AM – 5 PM, closed Fri',
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Mattancherry Palace Dutch Palace'),
-    slug: 'mattancherry-palace'
+    slug: 'mattancherry-palace',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'p4',
@@ -85,7 +76,8 @@ export const topPlaces: DiscoverItem[] = [
     hours: '10 AM – 12 PM & 3 – 5 PM, closed Fri–Sat',
     image: 'https://images.unsplash.com/photo-1514222134-b57cbb8ce073?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Paradesi Synagogue Jew Town'),
-    slug: 'jew-town-paradesi-synagogue'
+    slug: 'jew-town-paradesi-synagogue',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'p5',
@@ -97,7 +89,8 @@ export const topPlaces: DiscoverItem[] = [
     hours: '9 AM – 6 PM daily',
     image: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('St Francis Church Fort Kochi'),
-    slug: 'st-francis-church'
+    slug: 'st-francis-church',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'p6',
@@ -109,7 +102,8 @@ export const topPlaces: DiscoverItem[] = [
     hours: '9 AM – 6 PM daily',
     image: 'https://images.unsplash.com/photo-1585128792020-803d29415281?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Santa Cruz Basilica Fort Kochi'),
-    slug: 'santa-cruz-basilica'
+    slug: 'santa-cruz-basilica',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'p7',
@@ -122,7 +116,8 @@ export const topPlaces: DiscoverItem[] = [
     bestTime: 'Sunset',
     image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Marine Drive Kochi'),
-    slug: 'marine-drive'
+    slug: 'marine-drive',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'p8',
@@ -135,7 +130,8 @@ export const topPlaces: DiscoverItem[] = [
     bestTime: 'Early morning or late afternoon',
     image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Cherai Beach'),
-    slug: 'cherai-beach'
+    slug: 'cherai-beach',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'p9',
@@ -147,7 +143,8 @@ export const topPlaces: DiscoverItem[] = [
     hours: 'Grounds ~9 AM – 6 PM',
     image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Bolgatty Palace'),
-    slug: 'bolgatty-palace'
+    slug: 'bolgatty-palace',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'p10',
@@ -159,7 +156,8 @@ export const topPlaces: DiscoverItem[] = [
     hours: '9 AM – 4:30 PM, closed Mon',
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Hill Palace Museum Tripunithura'),
-    slug: 'hill-palace'
+    slug: 'hill-palace',
+    locationVerificationStatus: 'requires_verification',
   },
 ];
 
@@ -178,7 +176,8 @@ export const topActivities: DiscoverItem[] = [
     icon: 'directions_boat',
     image: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Alleppey Houseboat Jetty'),
-    slug: 'backwater-houseboat'
+    slug: 'backwater-houseboat',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'a2',
@@ -191,7 +190,8 @@ export const topActivities: DiscoverItem[] = [
     icon: 'theater_comedy',
     image: 'https://images.unsplash.com/photo-1582560475093-ba66accbc424?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Kerala Kathakali Centre Fort Kochi'),
-    slug: 'kathakali-kalaripayattu'
+    slug: 'kathakali-kalaripayattu',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'a3',
@@ -204,7 +204,8 @@ export const topActivities: DiscoverItem[] = [
     icon: 'hiking',
     image: 'https://images.unsplash.com/photo-1569949381669-ecf31ae8c60f?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Jew Town Mattancherry'),
-    slug: 'heritage-walking-tour'
+    slug: 'heritage-walking-tour',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'a4',
@@ -218,7 +219,8 @@ export const topActivities: DiscoverItem[] = [
     icon: 'sailing',
     image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Kochi Harbour Cruise'),
-    slug: 'sunset-harbour-cruise'
+    slug: 'sunset-harbour-cruise',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'a5',
@@ -231,7 +233,8 @@ export const topActivities: DiscoverItem[] = [
     icon: 'spa',
     image: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Ayurvedic Spa Kochi'),
-    slug: 'ayurvedic-spa'
+    slug: 'ayurvedic-spa',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'a6',
@@ -244,7 +247,8 @@ export const topActivities: DiscoverItem[] = [
     icon: 'kayaking',
     image: 'https://images.unsplash.com/photo-1530870110042-98b2cb110834?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Bolgatty Water Sports'),
-    slug: 'bolgatty-water-sports'
+    slug: 'bolgatty-water-sports',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'a7',
@@ -257,7 +261,8 @@ export const topActivities: DiscoverItem[] = [
     icon: 'local_florist',
     image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Spice Market Broadway Ernakulam'),
-    slug: 'spice-market-tour'
+    slug: 'spice-market-tour',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'a8',
@@ -270,7 +275,8 @@ export const topActivities: DiscoverItem[] = [
     icon: 'local_mall',
     image: 'https://images.unsplash.com/photo-1581417478175-a9ef18f210c2?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Lulu Mall Edappally'),
-    slug: 'lulu-mall'
+    slug: 'lulu-mall',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'a9',
@@ -283,7 +289,8 @@ export const topActivities: DiscoverItem[] = [
     icon: 'forest',
     image: 'https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Kodanad Elephant Sanctuary'),
-    slug: 'elephant-sanctuary'
+    slug: 'elephant-sanctuary',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 'a10',
@@ -296,7 +303,8 @@ export const topActivities: DiscoverItem[] = [
     icon: 'restaurant',
     image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Kashi Art Cafe Fort Kochi'),
-    slug: 'seafood-cafe-trail'
+    slug: 'seafood-cafe-trail',
+    locationVerificationStatus: 'requires_verification',
   },
 ];
 
@@ -315,7 +323,8 @@ export const gettingHere: DiscoverItem[] = [
     icon: 'train',
     image: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Edappally Metro Station'),
-    slug: 'edappally-metro'
+    slug: 'edappally-metro',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 't2',
@@ -328,7 +337,8 @@ export const gettingHere: DiscoverItem[] = [
     icon: 'train',
     image: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Ernakulam Town Railway Station'),
-    slug: 'ernakulam-town'
+    slug: 'ernakulam-town',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 't3',
@@ -341,7 +351,8 @@ export const gettingHere: DiscoverItem[] = [
     icon: 'train',
     image: 'https://images.unsplash.com/photo-1532105956626-9569c03602f6?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Ernakulam Junction Railway Station'),
-    slug: 'ernakulam-junction'
+    slug: 'ernakulam-junction',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 't4',
@@ -354,7 +365,8 @@ export const gettingHere: DiscoverItem[] = [
     icon: 'flight',
     image: 'https://images.unsplash.com/photo-1436491865332-7a61a109db05?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Cochin International Airport'),
-    slug: 'cochin-international-airport'
+    slug: 'cochin-international-airport',
+    locationVerificationStatus: 'requires_verification',
   },
   {
     id: 't5',
@@ -367,6 +379,18 @@ export const gettingHere: DiscoverItem[] = [
     icon: 'directions_bus',
     image: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=600&h=450&fit=crop',
     mapUrl: mapsUrl('Vyttila Mobility Hub'),
-    slug: 'vyttila-mobility-hub'
+    slug: 'vyttila-mobility-hub',
+    locationVerificationStatus: 'requires_verification',
   },
 ];
+
+
+export const allDiscoverItems: DiscoverItem[] = [
+  ...topPlaces,
+  ...topActivities,
+  ...gettingHere,
+];
+
+export function getDiscoverItemBySlug(slug: string): DiscoverItem | undefined {
+  return allDiscoverItems.find((item) => item.slug === slug);
+}

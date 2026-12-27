@@ -1,47 +1,26 @@
-export interface Room {
-  id: string;
-  name: string;
-  description: string;
-  pricePerNight: number;
-  capacity: number;
-}
+import { rooms as canonicalRooms } from "@/data/rooms";
+import type { Room } from "@/types/room";
 
 export class RoomsRepository {
   /**
-   * Fetches all rooms from the database.
-   * Uses parameterized queries to prevent SQL injection.
+   * Returns all rooms from the canonical room catalog.
    */
   async getAllRooms(): Promise<Room[]> {
-    // In a real application, this would use a database client like Prisma or Drizzle
-    // e.g., return await db.room.findMany();
-    
-    // Mock implementation for the stub
-    return [
-      {
-        id: "room-1",
-        name: "Signature Suite",
-        description: "A luxurious suite with modern minimalism.",
-        pricePerNight: 500,
-        capacity: 2,
-      },
-      {
-        id: "room-2",
-        name: "Ocean View Penthouse",
-        description: "Breathtaking ocean views with a private plunge pool.",
-        pricePerNight: 1200,
-        capacity: 4,
-      }
-    ];
+    return canonicalRooms;
   }
 
   /**
-   * Fetches a specific room by slug/id.
-   * Parameterized to prevent SQL injection.
+   * Returns a room by its stable identifier.
    */
   async getRoomById(id: string): Promise<Room | null> {
-    // e.g., return await db.room.findUnique({ where: { id } });
-    const rooms = await this.getAllRooms();
-    return rooms.find(r => r.id === id) || null;
+    return canonicalRooms.find((room) => room.id === id) ?? null;
+  }
+
+  /**
+   * Returns a room by its stable URL slug.
+   */
+  async getRoomBySlug(slug: string): Promise<Room | null> {
+    return canonicalRooms.find((room) => room.slug === slug) ?? null;
   }
 }
 

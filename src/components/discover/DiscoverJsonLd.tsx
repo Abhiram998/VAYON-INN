@@ -1,5 +1,5 @@
 import { topPlaces, topActivities } from "@/data/discover";
-import type { DiscoverItem } from "@/data/discover";
+import type { DiscoverItem } from "@/types/discover";
 import { serializeJsonLd } from "@/lib/jsonld";
 
 function toTouristAttractionSchema(item: DiscoverItem) {

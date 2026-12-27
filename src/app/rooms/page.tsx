@@ -1,7 +1,6 @@
-import Image from "next/image";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import RoomCard from "@/components/ui/RoomCard";
-import { mockRooms } from "@/lib/mockData";
+import { rooms } from "@/data/rooms";
 
 export default function RoomsPage() {
   return (
@@ -76,7 +75,7 @@ export default function RoomsPage() {
         </ScrollReveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16">
-          {mockRooms.map((room, index) => (
+          {rooms.map((room, index) => (
             <ScrollReveal key={room.id} delay={index * 150} className="w-full">
               <RoomCard room={room} />
             </ScrollReveal>

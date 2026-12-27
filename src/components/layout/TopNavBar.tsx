@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { hotelConfig } from "@/lib/mockData";
+import { hotelConfig } from "@/data/hotel";
 
 export default function TopNavBar() {
   const [scrolled, setScrolled] = useState(false);

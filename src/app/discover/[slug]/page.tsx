@@ -2,9 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { mockDestinations, hotelConfig } from "@/lib/mockData";
+import { allDiscoverItems, getDiscoverItemBySlug } from "@/data/discover";
+import { hotelConfig } from "@/data/hotel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { serializeJsonLd } from "@/lib/jsonld";
+
+const CATEGORY_LABELS = {
+  place: "Destination",
+  activity: "Experience",
+  transit: "Transit",
+} as const;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -12,7 +19,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const destination = mockDestinations.find((d) => d.slug === slug);
+  const destination = getDiscoverItemBySlug(slug);
 
   if (!destination) {
     return {
@@ -28,10 +35,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: destination.description,
       images: [
         {
-          url: destination.mainImage.url,
+          url: destination.image,
           width: 1200,
           height: 630,
-          alt: destination.mainImage.alt,
+          alt: `${destination.name} in Kochi`,
         },
       ],
     },
@@ -39,27 +46,32 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export function generateStaticParams() {
-  return mockDestinations.map((destination) => ({
+  return allDiscoverItems.map((destination) => ({
     slug: destination.slug,
   }));
 }
 
 export default async function DestinationDetailsPage({ params }: Props) {
   const { slug } = await params;
-  const destination = mockDestinations.find((d) => d.slug === slug);
+  const destination = getDiscoverItemBySlug(slug);
 
   if (!destination) {
     notFound();
   }
 
   // Schema.org JSON-LD for SEO
-  const jsonLd = {
+  const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "TouristAttraction",
-    "name": destination.name,
-    "description": destination.description,
-    "image": destination.mainImage.url,
+    "@type": destination.category === "transit" ? "Place" : "TouristAttraction",
+    name: destination.name,
+    description: destination.description,
+    image: destination.image,
   };
+
+  const categoryLabel = CATEGORY_LABELS[destination.category];
+  const distanceLabel = destination.distance
+    ? `${destination.distance}${destination.travelTime ? ` · ${destination.travelTime}` : ""}`
+    : "Distance pending verification";
 
   return (
     <>
@@ -71,8 +83,8 @@ export default async function DestinationDetailsPage({ params }: Props) {
         {/* Hero Image */}
         <section className="w-full relative h-[50vh] md:h-[60vh] overflow-hidden">
           <Image
-            src={destination.mainImage.url}
-            alt={destination.mainImage.alt}
+            src={destination.image}
+            alt={`${destination.name} in Kochi`}
             fill
             priority
             className="object-cover"
@@ -92,7 +104,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
 
             {/* Title */}
             <span className="font-label-caps text-label-caps text-brand-gold/70 uppercase tracking-[0.2em] block mb-4">
-              {destination.category || "Destination"}
+              {categoryLabel}
             </span>
             <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-8">
               {destination.name}
@@ -102,12 +114,18 @@ export default async function DestinationDetailsPage({ params }: Props) {
             <div className="flex flex-wrap items-center gap-6 text-on-surface-variant font-body-md text-body-md mb-10 gold-divider pb-8">
               <span className="flex items-center gap-2">
                 <span className="material-symbols-outlined text-xl text-brand-gold/50" style={{ fontVariationSettings: "'FILL' 0" }}>location_on</span>
-                {destination.distance || "Distance Placeholder"}
+                {distanceLabel}
               </span>
               <span className="flex items-center gap-2">
                 <span className="material-symbols-outlined text-xl text-brand-gold/50" style={{ fontVariationSettings: "'FILL' 0" }}>category</span>
-                {destination.category || "Category Placeholder"}
+                {categoryLabel}
               </span>
+              {destination.hours && (
+                <span className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-xl text-brand-gold/50" style={{ fontVariationSettings: "'FILL' 0" }}>schedule</span>
+                  {destination.hours}
+                </span>
+              )}
             </div>
 
             {/* Description */}

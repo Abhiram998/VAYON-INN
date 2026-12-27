@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { hotelConfig } from "@/lib/mockData";
+import { hotelConfig } from "@/data/hotel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import DiscoverTabs from "@/components/discover/DiscoverTabs";
 import DiscoverJsonLd from "@/components/discover/DiscoverJsonLd";

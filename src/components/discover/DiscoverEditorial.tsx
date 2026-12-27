@@ -1,6 +1,6 @@
 import Image from "next/image";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import type { DiscoverItem } from "@/data/discover";
+import type { DiscoverItem } from "@/types/discover";
 
 interface DiscoverEditorialProps {
   items: DiscoverItem[];
@@ -70,7 +70,8 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
                       {item.icon || "directions_car"}
                     </span>
                     <span className="font-body-md text-body-md text-on-surface-variant font-light">
-                      {item.distance} · {item.travelTime}
+                      {item.distance ?? "Distance pending verification"}
+                      {item.travelTime ? ` · ${item.travelTime}` : ""}
                     </span>
                   </div>
 
@@ -82,7 +83,7 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
                       schedule
                     </span>
                     <span className="font-body-md text-body-md text-on-surface-variant font-light">
-                      {item.hours}
+                      {item.hours ?? "Hours pending verification"}
                     </span>
                   </div>
 

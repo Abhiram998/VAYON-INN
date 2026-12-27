@@ -4,12 +4,13 @@ import BookingWidget from "@/components/ui/BookingWidget";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import RoomCard from "@/components/ui/RoomCard";
 import CarouselScrollWrapper from "@/components/ui/CarouselScrollWrapper";
-import { mockRooms, hotelConfig } from "@/lib/mockData";
+import { rooms } from "@/data/rooms";
+import { hotelConfig } from "@/data/hotel";
 import { topPlaces } from "@/data/discover";
 
 export default function Home() {
-  // Duplicate mockRooms so the carousel has enough items to scroll on desktop
-  const featuredRooms = [...mockRooms.filter((room) => room.featured), ...mockRooms.filter((room) => room.featured)].slice(0, 6);
+  // Duplicate featured rooms so the carousel has enough items to scroll on desktop
+  const featuredRooms = [...rooms.filter((room) => room.featured), ...rooms.filter((room) => room.featured)].slice(0, 6);
   // Increase to 6 destinations so the carousel has enough items to scroll
   const featuredDestinations = topPlaces.slice(0, 6);
 

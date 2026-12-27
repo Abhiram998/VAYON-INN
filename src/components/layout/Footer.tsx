@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { hotelConfig } from "@/lib/mockData";
+import { hotelConfig } from "@/data/hotel";
 
 export default function Footer() {
   return (
