@@ -1,20 +1,34 @@
-import Link from 'next/link';
+import Link from "next/link";
+import { hotelConfig } from "@/data/hotel";
 
 export default function NotFound() {
   return (
-    <div className="flex-grow flex flex-col items-center justify-center text-center px-margin-mobile py-24">
-      <span className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-6">Error</span>
-      <h1 className="font-display-lg text-display-lg text-primary mb-4">404</h1>
-      <h2 className="font-headline-md text-headline-md text-on-surface mb-6">Page Not Found</h2>
+    <div className="flex-grow flex flex-col items-center justify-center text-center px-margin-mobile py-20 md:py-28">
+      <div className="w-12 h-px bg-brand-gold mb-6" aria-hidden="true" />
+      <span className="font-label-caps text-label-caps text-brand-gold-text uppercase mb-4">
+        {hotelConfig.name}
+      </span>
+      <h1 className="font-display-lg text-display-lg text-charcoal mb-3">404</h1>
+      <h2 className="font-headline-md text-headline-md text-on-surface mb-5">
+        Page Not Found
+      </h2>
       <p className="font-body-md text-body-md text-on-surface-variant max-w-md mb-10 font-light leading-relaxed">
-        We couldn&apos;t find the page you were looking for. It might have been removed, renamed, or did not exist in the first place.
+        The page you requested could not be found. Return to the homepage or browse our rooms and Kochi guide.
       </p>
-      <Link
-        href="/"
-        className="border border-brand-gold/40 text-brand-gold px-10 py-4 font-label-caps text-label-caps uppercase tracking-widest hover:bg-brand-gold/10 transition-colors"
-      >
-        Return Home
-      </Link>
+      <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+        <Link
+          href="/"
+          className="bg-brand-gold text-charcoal px-9 py-3.5 font-label-caps text-label-caps uppercase hover:bg-brand-gold-light transition-colors text-center"
+        >
+          Return Home
+        </Link>
+        <Link
+          href="/rooms"
+          className="border border-header-border text-charcoal px-9 py-3.5 font-label-caps text-label-caps uppercase hover:border-brand-gold hover:text-brand-gold-text transition-colors text-center"
+        >
+          Explore Rooms
+        </Link>
+      </div>
     </div>
   );
 }

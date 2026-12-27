@@ -24,19 +24,19 @@ export default function DiscoverPage() {
       <DiscoverJsonLd />
 
       {/* Page Header */}
-      <section className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto pt-8 md:pt-16 pb-10 md:pb-14">
+      <section className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto pt-10 md:pt-14 pb-8 md:pb-10">
         <ScrollReveal className="max-w-3xl">
-          <span className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] block mb-5">
+          <p className="font-label-caps text-label-caps text-brand-gold-text uppercase mb-4">
             Local Guide · {hotelConfig.location.locality}, {hotelConfig.location.city}
-          </span>
-          <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6 text-primary">
+          </p>
+          <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-5 text-charcoal">
             Discover Kochi
           </h1>
-          <p className="font-body-lg text-body-lg text-on-surface-variant font-light leading-relaxed mb-4">
-            A guest guide to Kochi&apos;s heritage landmarks, shopping centres, transit hubs, and nearby hospitals — measured from our reference pin in {hotelConfig.location.locality}, {hotelConfig.location.city}.
+          <p className="font-body-lg text-body-lg text-on-surface-variant font-light leading-relaxed mb-3">
+            Explore heritage landmarks, shopping centres, transit hubs, and nearby hospitals — measured from our location in {hotelConfig.location.locality}, {hotelConfig.location.city}.
           </p>
           <p className="font-body-md text-xs text-on-surface-variant">
-            Road distances and driving durations are approximate estimates based on OpenStreetMap routing and exclude live traffic. Please confirm opening hours and entry fees locally before visiting.
+            Road distances and driving times are approximate OpenStreetMap routing estimates (excluding live traffic). Confirm opening hours and entry fees locally before visiting.
           </p>
         </ScrollReveal>
       </section>

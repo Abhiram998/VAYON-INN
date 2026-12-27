@@ -40,7 +40,7 @@ export default function DiscoverTabs() {
     <div>
       {/* Tab switcher */}
       <div
-        className="flex flex-wrap gap-x-2 gap-y-1 mb-12 md:mb-16 border-b border-outline-variant/40"
+        className="flex flex-wrap gap-2 mb-6 md:mb-10 border-b border-header-border pb-2"
         role="tablist"
         aria-label="Destination categories"
       >
@@ -60,19 +60,20 @@ export default function DiscoverTabs() {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveTab(tab.key)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className={`relative px-3 md:px-5 py-3.5 font-label-caps text-[11px] md:text-label-caps uppercase tracking-widest transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-brand-gold focus-visible:outline-offset-2 whitespace-nowrap ${
+              className={`relative min-h-[44px] px-4 md:px-5 py-2.5 font-label-caps text-[11px] uppercase tracking-widest transition-colors duration-200 whitespace-nowrap rounded-sm border ${
                 selected
-                  ? "text-brand-gold"
-                  : "text-on-surface-variant hover:text-on-surface"
+                  ? "bg-header-champagne border-header-border text-charcoal"
+                  : "bg-transparent border-transparent text-on-surface-variant hover:text-charcoal hover:bg-surface-container-low"
               }`}
             >
               {tab.label}
-              <span className="ml-1.5 text-[10px] opacity-70">({tab.data.length})</span>
-              <span
-                className={`absolute bottom-0 left-0 right-0 h-[2px] bg-brand-gold transition-transform duration-300 origin-left ${
-                  selected ? "scale-x-100" : "scale-x-0"
-                }`}
-              />
+              <span className="ml-1.5 text-[10px] opacity-75">({tab.data.length})</span>
+              {selected && (
+                <span
+                  aria-hidden="true"
+                  className="absolute bottom-0 left-3 right-3 h-[2px] bg-brand-gold"
+                />
+              )}
             </button>
           );
         })}

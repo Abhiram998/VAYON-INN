@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getCanonicalUrl, hotelConfig } from "@/data/hotel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
@@ -19,43 +20,43 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="w-full max-w-[var(--spacing-container-max)] mx-auto pb-section-gap">
-      <section className="px-margin-mobile md:px-margin-desktop pt-8 md:pt-16 mb-section-gap">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          {/* Contact Info & Map Pin */}
-          <div className="space-y-12">
-            <ScrollReveal>
-              <span className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] block mb-4">
-                {hotelConfig.name} · {hotelConfig.brand}
-              </span>
-              <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">
-                Contact Us
-              </h1>
-              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-md font-light">
-                Reach out to {hotelConfig.name} by email or open the reference map pin for directions to {hotelConfig.location.locality}, {hotelConfig.location.city}.
-              </p>
-            </ScrollReveal>
+      <section className="px-margin-mobile md:px-margin-desktop pt-10 md:pt-14">
+        <ScrollReveal className="max-w-2xl mb-12">
+          <p className="font-label-caps text-label-caps text-brand-gold-text uppercase mb-4">
+            Contact · {hotelConfig.location.locality}, {hotelConfig.location.city}
+          </p>
+          <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-charcoal mb-5">
+            Contact Us
+          </h1>
+          <p className="font-body-lg text-body-lg text-on-surface-variant font-light">
+            Reach {hotelConfig.name} directly by email for stay enquiries, or open Google Maps for directions to {hotelConfig.location.locality}, {hotelConfig.location.city}.
+          </p>
+        </ScrollReveal>
 
-            <ScrollReveal className="space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          {/* Contact Details Column */}
+          <div className="lg:col-span-6 bg-surface-container-lowest border border-header-border rounded-sm p-7 md:p-10 flex flex-col justify-between gap-8">
+            <div className="space-y-7">
               <div className="flex items-start gap-4">
                 <span
-                  className="material-symbols-outlined text-brand-gold mt-1"
+                  className="material-symbols-outlined text-brand-gold mt-0.5 shrink-0"
                   style={{ fontVariationSettings: "'FILL' 0" }}
                   aria-hidden="true"
                 >
                   location_on
                 </span>
                 <div>
-                  <h2 className="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-1">
+                  <h2 className="font-label-caps text-[11px] text-charcoal uppercase mb-1.5">
                     Location
                   </h2>
-                  <p className="font-body-md text-body-md text-on-surface-variant mb-2">
+                  <p className="font-body-md text-base text-on-surface-variant font-light mb-2.5">
                     {hotelConfig.location.displayLocation}
                   </p>
                   <a
                     href={hotelConfig.location.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-brand-gold font-label-caps text-[11px] uppercase tracking-widest hover:text-brand-gold/80 transition-colors underline underline-offset-4"
+                    className="inline-flex items-center gap-1.5 text-brand-gold-text font-label-caps text-[11px] uppercase hover:text-charcoal transition-colors underline underline-offset-4"
                   >
                     Open in Google Maps
                     <span
@@ -72,19 +73,19 @@ export default function ContactPage() {
               {hotelConfig.phone && (
                 <div className="flex items-start gap-4">
                   <span
-                    className="material-symbols-outlined text-brand-gold mt-1"
+                    className="material-symbols-outlined text-brand-gold mt-0.5 shrink-0"
                     style={{ fontVariationSettings: "'FILL' 0" }}
                     aria-hidden="true"
                   >
                     call
                   </span>
                   <div>
-                    <h2 className="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-1">
+                    <h2 className="font-label-caps text-[11px] text-charcoal uppercase mb-1.5">
                       Telephone
                     </h2>
                     <a
                       href={`tel:${hotelConfig.phone}`}
-                      className="font-body-md text-body-md text-on-surface-variant hover:text-brand-gold transition-colors"
+                      className="font-body-md text-base text-on-surface-variant hover:text-brand-gold-text transition-colors"
                     >
                       {hotelConfig.phone}
                     </a>
@@ -95,21 +96,21 @@ export default function ContactPage() {
               {hotelConfig.whatsapp && (
                 <div className="flex items-start gap-4">
                   <span
-                    className="material-symbols-outlined text-brand-gold mt-1"
+                    className="material-symbols-outlined text-brand-gold mt-0.5 shrink-0"
                     style={{ fontVariationSettings: "'FILL' 0" }}
                     aria-hidden="true"
                   >
                     chat
                   </span>
                   <div>
-                    <h2 className="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-1">
+                    <h2 className="font-label-caps text-[11px] text-charcoal uppercase mb-1.5">
                       WhatsApp
                     </h2>
                     <a
                       href={`https://wa.me/${hotelConfig.whatsapp.replace(/[^\d]/g, "")}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-body-md text-body-md text-on-surface-variant hover:text-brand-gold transition-colors"
+                      className="font-body-md text-base text-on-surface-variant hover:text-brand-gold-text transition-colors"
                     >
                       Message on WhatsApp
                     </a>
@@ -119,158 +120,83 @@ export default function ContactPage() {
 
               <div className="flex items-start gap-4">
                 <span
-                  className="material-symbols-outlined text-brand-gold mt-1"
+                  className="material-symbols-outlined text-brand-gold mt-0.5 shrink-0"
                   style={{ fontVariationSettings: "'FILL' 0" }}
                   aria-hidden="true"
                 >
                   mail
                 </span>
                 <div>
-                  <h2 className="font-label-caps text-label-caps text-primary uppercase tracking-widest mb-1">
+                  <h2 className="font-label-caps text-[11px] text-charcoal uppercase mb-1.5">
                     Email
                   </h2>
                   <a
                     href={`mailto:${hotelConfig.email}`}
-                    className="font-body-md text-body-md text-on-surface-variant hover:text-brand-gold transition-colors underline underline-offset-4 whitespace-nowrap"
+                    className="font-body-md text-base text-brand-gold-text hover:text-charcoal transition-colors underline underline-offset-4 whitespace-nowrap"
                   >
                     {hotelConfig.email}
                   </a>
                 </div>
               </div>
-            </ScrollReveal>
+            </div>
 
-            {/* Reference Map Pin Card */}
-            <ScrollReveal>
-              <div className="w-full min-h-[260px] bg-surface-container rounded-sm border border-outline-variant/40 flex flex-col items-center justify-center p-8 text-center">
+            <div className="pt-6 border-t border-header-border/60 flex flex-wrap gap-3">
+              <a
+                href={hotelConfig.location.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-header-border text-charcoal font-label-caps text-label-caps uppercase px-6 py-3 hover:border-brand-gold hover:text-brand-gold-text transition-colors"
+              >
+                Directions
                 <span
-                  className="material-symbols-outlined text-4xl text-brand-gold mb-4"
+                  className="material-symbols-outlined text-[16px]"
                   style={{ fontVariationSettings: "'FILL' 0" }}
                   aria-hidden="true"
                 >
-                  location_on
+                  open_in_new
                 </span>
-                <p className="font-headline-md text-xl text-primary mb-2">
-                  {hotelConfig.location.locality}, {hotelConfig.location.city}
-                </p>
-                <p className="font-body-md text-xs text-on-surface-variant mb-6">
-                  Reference location pin: {hotelConfig.location.coordinates.latitude}, {hotelConfig.location.coordinates.longitude}
-                </p>
-                <a
-                  href={hotelConfig.location.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-brand-gold/50 text-brand-gold font-label-caps text-label-caps uppercase tracking-widest px-6 py-3 hover:bg-brand-gold/10 transition-colors"
-                >
-                  View on Google Maps
-                  <span
-                    className="material-symbols-outlined text-[16px]"
-                    style={{ fontVariationSettings: "'FILL' 0" }}
-                    aria-hidden="true"
-                  >
-                    open_in_new
-                  </span>
-                </a>
-              </div>
-            </ScrollReveal>
+              </a>
+              <Link
+                href="/discover"
+                className="inline-flex items-center border border-header-border text-charcoal font-label-caps text-label-caps uppercase px-6 py-3 hover:border-brand-gold hover:text-brand-gold-text transition-colors"
+              >
+                Explore Nearby
+              </Link>
+            </div>
           </div>
 
-          {/* Direct Email & Upcoming Inquiry Form */}
-          <ScrollReveal className="bg-surface/70 backdrop-blur-xl border border-outline-variant/30 p-8 md:p-12 rounded-sm relative mt-8 lg:mt-0 shadow-sm">
-            <h2 className="font-headline-md text-headline-md text-primary mb-4">
-              Send an Inquiry
-            </h2>
-            <p className="font-body-md text-sm text-on-surface-variant font-light mb-8">
-              Online inquiry submission is being set up. In the meantime, please send your message directly to{" "}
-              <a
-                href={`mailto:${hotelConfig.email}`}
-                className="text-brand-gold underline hover:text-brand-gold/80 transition-colors whitespace-nowrap"
-              >
-                {hotelConfig.email}
-              </a>
-              .
-            </p>
-            <form className="space-y-8">
-              <div className="relative">
-                <input
-                  type="text"
-                  id="name"
-                  disabled
-                  className="w-full bg-transparent border-0 border-b border-outline-variant/40 px-0 py-3 font-body-md text-body-md text-on-surface-variant cursor-not-allowed outline-none"
-                  placeholder="Full Name"
-                />
-                <label
-                  htmlFor="name"
-                  className="block font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant mt-1"
-                >
-                  Full Name
-                </label>
-              </div>
+          {/* Direct Email Enquiries Card (future online inquiry form mount point) */}
+          <div className="lg:col-span-6 bg-charcoal text-on-primary rounded-sm p-7 md:p-10 flex flex-col justify-between gap-8 border border-brand-gold/25">
+            <div>
+              <p className="font-label-caps text-[10px] text-brand-gold-light uppercase mb-3">
+                Direct Enquiries
+              </p>
+              <h2 className="font-headline-md text-2xl md:text-3xl text-on-primary mb-4">
+                Write to Our Team
+              </h2>
+              <p className="font-body-md text-sm md:text-base text-white/80 font-light leading-relaxed mb-6">
+                Online reservation and inquiry forms are not yet active. For room information, travel guidance, or stay requests, please send us an email directly and our team will respond from {hotelConfig.email}.
+              </p>
+              <p className="font-body-md text-xs text-white/65 font-light">
+                Include your preferred dates, number of guests, and whether you are enquiring about the Executive Room or Signature Suite.
+              </p>
+            </div>
 
-              <div className="relative">
-                <input
-                  type="email"
-                  id="email"
-                  disabled
-                  className="w-full bg-transparent border-0 border-b border-outline-variant/40 px-0 py-3 font-body-md text-body-md text-on-surface-variant cursor-not-allowed outline-none"
-                  placeholder="Email Address"
-                />
-                <label
-                  htmlFor="email"
-                  className="block font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant mt-1"
-                >
-                  Email Address
-                </label>
-              </div>
-
-              <div className="relative">
-                <input
-                  type="tel"
-                  id="phone"
-                  disabled
-                  className="w-full bg-transparent border-0 border-b border-outline-variant/40 px-0 py-3 font-body-md text-body-md text-on-surface-variant cursor-not-allowed outline-none"
-                  placeholder="Phone Number"
-                />
-                <label
-                  htmlFor="phone"
-                  className="block font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant mt-1"
-                >
-                  Phone Number
-                </label>
-              </div>
-
-              <div className="relative">
-                <textarea
-                  id="message"
-                  rows={4}
-                  disabled
-                  className="w-full bg-transparent border-0 border-b border-outline-variant/40 px-0 py-3 font-body-md text-body-md text-on-surface-variant resize-none cursor-not-allowed outline-none"
-                  placeholder="Your Message"
-                />
-                <label
-                  htmlFor="message"
-                  className="block font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant mt-1"
-                >
-                  Your Message
-                </label>
-              </div>
-
-              <button
-                type="button"
-                disabled
-                aria-disabled="true"
-                className="w-full bg-brand-gold/60 text-white font-label-caps text-label-caps px-8 py-5 uppercase tracking-widest cursor-not-allowed"
-              >
-                Inquiry Form Coming Soon
-              </button>
-
+            <div className="space-y-3">
               <a
                 href={`mailto:${hotelConfig.email}?subject=${encodeURIComponent(`Stay Enquiry — ${hotelConfig.name}`)}`}
-                className="block w-full text-center border border-brand-gold text-brand-gold font-label-caps text-label-caps px-8 py-4 uppercase tracking-widest hover:bg-brand-gold/10 transition-colors"
+                className="block w-full text-center bg-brand-gold text-charcoal font-label-caps text-label-caps px-6 py-4 uppercase hover:bg-brand-gold-light transition-colors whitespace-nowrap"
               >
-                Email {hotelConfig.email}
+                Send Email Enquiry
               </a>
-            </form>
-          </ScrollReveal>
+              <Link
+                href="/rooms"
+                className="block w-full text-center border border-on-primary/50 text-on-primary font-label-caps text-label-caps px-6 py-3.5 uppercase hover:bg-on-primary hover:text-charcoal transition-colors"
+              >
+                Browse Rooms &amp; Suites
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </div>

@@ -3,66 +3,66 @@ import { hotelConfig } from "@/data/hotel";
 
 export default function Footer() {
   return (
-    <footer className="bg-charcoal w-full py-16 md:py-24 border-t border-brand-gold/20 mt-auto">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-gutter px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
-        <div className="md:col-span-1 mb-4 md:mb-0">
-          <Link href="/" className="block mb-6">
+    <footer className="bg-charcoal w-full py-14 md:py-20 border-t border-brand-gold/25 mt-auto">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
+        <div>
+          <Link href="/" className="inline-block mb-5">
             <span className="font-display-lg text-headline-md tracking-tighter gold-shimmer block">
               {hotelConfig.name}
             </span>
-            <span className="font-label-caps text-[10px] uppercase tracking-widest text-brand-gold/60 block mt-1">
+            <span className="font-label-caps text-[10px] uppercase tracking-widest text-brand-gold-light/80 block mt-1">
               {hotelConfig.brand}
             </span>
           </Link>
-          <p className="font-body-md text-sm text-white/60 font-light leading-relaxed mb-3">
+          <p className="font-body-md text-sm text-white/75 font-light leading-relaxed mb-4 max-w-xs">
             {hotelConfig.location.displayLocation}
           </p>
-          <p className="font-body-md text-body-md text-white/40 font-light leading-relaxed">
+          <p className="font-body-md text-xs text-white/60 font-light">
             © {new Date().getFullYear()} {hotelConfig.name}. All rights reserved.
           </p>
         </div>
 
-        <div className="flex flex-col space-y-4">
-          <p className="font-label-caps text-label-caps text-brand-gold uppercase tracking-widest mb-2">
+        <nav aria-label="Footer Navigation" className="flex flex-col space-y-3">
+          <p className="font-label-caps text-label-caps text-brand-gold-light uppercase mb-2">
             Explore
           </p>
           <Link
             href="/rooms"
-            className="font-body-md text-body-md text-white/60 hover:text-brand-gold underline-offset-4 hover:underline transition-colors duration-300"
+            className="font-body-md text-sm text-white/75 hover:text-brand-gold-light underline-offset-4 hover:underline transition-colors w-fit"
           >
             Rooms &amp; Suites
           </Link>
           <Link
             href="/gallery"
-            className="font-body-md text-body-md text-white/60 hover:text-brand-gold underline-offset-4 hover:underline transition-colors duration-300"
+            className="font-body-md text-sm text-white/75 hover:text-brand-gold-light underline-offset-4 hover:underline transition-colors w-fit"
           >
             Gallery
           </Link>
           <Link
             href="/discover"
-            className="font-body-md text-body-md text-white/60 hover:text-brand-gold underline-offset-4 hover:underline transition-colors duration-300"
+            className="font-body-md text-sm text-white/75 hover:text-brand-gold-light underline-offset-4 hover:underline transition-colors w-fit"
           >
             Destinations
           </Link>
           <Link
             href="/contact"
-            className="font-body-md text-body-md text-white/60 hover:text-brand-gold underline-offset-4 hover:underline transition-colors duration-300"
+            className="font-body-md text-sm text-white/75 hover:text-brand-gold-light underline-offset-4 hover:underline transition-colors w-fit"
           >
             Contact
           </Link>
-        </div>
+        </nav>
 
-        <div className="flex flex-col space-y-5">
-          <p className="font-label-caps text-label-caps text-brand-gold uppercase tracking-widest mb-0">
+        <div className="flex flex-col space-y-4">
+          <p className="font-label-caps text-label-caps text-brand-gold-light uppercase mb-1">
             Connect
           </p>
           <a
             href={`mailto:${hotelConfig.email}`}
-            className="inline-flex items-center gap-3 text-white/70 hover:text-brand-gold transition-colors duration-300 font-body-md text-sm whitespace-nowrap"
+            className="inline-flex items-center gap-3 text-white/85 hover:text-brand-gold-light transition-colors font-body-md text-sm whitespace-nowrap w-fit"
             aria-label={`Email ${hotelConfig.name} at ${hotelConfig.email}`}
           >
             <span
-              className="material-symbols-outlined text-lg shrink-0"
+              className="material-symbols-outlined text-lg text-brand-gold shrink-0"
               style={{ fontVariationSettings: "'FILL' 0" }}
               aria-hidden="true"
             >
@@ -74,11 +74,11 @@ export default function Footer() {
           {hotelConfig.phone && (
             <a
               href={`tel:${hotelConfig.phone}`}
-              className="inline-flex items-center gap-3 text-white/70 hover:text-brand-gold transition-colors duration-300 font-body-md text-sm"
+              className="inline-flex items-center gap-3 text-white/85 hover:text-brand-gold-light transition-colors font-body-md text-sm w-fit"
               aria-label={`Call ${hotelConfig.name}`}
             >
               <span
-                className="material-symbols-outlined text-lg shrink-0"
+                className="material-symbols-outlined text-lg text-brand-gold shrink-0"
                 style={{ fontVariationSettings: "'FILL' 0" }}
                 aria-hidden="true"
               >
@@ -93,11 +93,11 @@ export default function Footer() {
               href={`https://wa.me/${hotelConfig.whatsapp.replace(/[^\d]/g, "")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 text-white/70 hover:text-brand-gold transition-colors duration-300 font-body-md text-sm"
+              className="inline-flex items-center gap-3 text-white/85 hover:text-brand-gold-light transition-colors font-body-md text-sm w-fit"
               aria-label={`Message ${hotelConfig.name} on WhatsApp`}
             >
               <span
-                className="material-symbols-outlined text-lg shrink-0"
+                className="material-symbols-outlined text-lg text-brand-gold shrink-0"
                 style={{ fontVariationSettings: "'FILL' 0" }}
                 aria-hidden="true"
               >
@@ -111,21 +111,17 @@ export default function Footer() {
             href={hotelConfig.location.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 text-white/70 hover:text-brand-gold transition-colors duration-300 font-body-md text-sm"
+            className="inline-flex items-center gap-3 text-white/85 hover:text-brand-gold-light transition-colors font-body-md text-sm w-fit"
           >
             <span
-              className="material-symbols-outlined text-lg shrink-0"
+              className="material-symbols-outlined text-lg text-brand-gold shrink-0"
               style={{ fontVariationSettings: "'FILL' 0" }}
               aria-hidden="true"
             >
               location_on
             </span>
-            <span>Open Map Pin</span>
+            <span>Directions on Google Maps</span>
           </a>
-
-          <p className="font-body-md text-xs text-white/40 font-light pt-2 border-t border-white/10">
-            Online reservations and email updates are coming soon.
-          </p>
         </div>
       </div>
     </footer>

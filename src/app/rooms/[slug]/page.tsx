@@ -69,6 +69,7 @@ export default async function RoomDetailsPage({ params }: Props) {
 
   const otherRooms = rooms.filter((r) => r.id !== room.id);
   const inventoryLabel = `${room.inventoryCount} ${room.inventoryCount === 1 ? "room" : "rooms"} total`;
+  const hasSpecs = room.size !== null || room.bedType !== null || room.maxGuests !== null;
 
   // Schema.org JSON-LD: emit only confirmed/verified fields.
   const jsonLd: Record<string, unknown> = {
@@ -118,7 +119,11 @@ export default async function RoomDetailsPage({ params }: Props) {
       />
       <div className="w-full">
         {/* Hero Header */}
-        <section className="w-full relative min-h-[420px] md:min-h-[520px] mb-16 md:mb-section-gap overflow-hidden bg-charcoal flex items-end">
+        <section
+          className={`w-full relative overflow-hidden bg-charcoal flex items-end ${
+            room.images.main ? "min-h-[420px] md:min-h-[520px]" : "min-h-[300px] md:min-h-[360px]"
+          }`}
+        >
           {room.images.main ? (
             <Image
               src={room.images.main.url}
@@ -130,273 +135,192 @@ export default async function RoomDetailsPage({ params }: Props) {
             />
           ) : (
             <div
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(197,160,89,0.22)_0%,_rgba(26,26,26,0.96)_62%,_#111111_100%)] pointer-events-none"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(197,160,89,0.22)_0%,_rgba(26,26,26,0.97)_62%,_#121212_100%)] pointer-events-none"
               aria-hidden="true"
             />
           )}
 
-          {/* Glass Title Overlay */}
-          <div className="relative z-10 w-full p-margin-mobile md:p-margin-desktop">
-            <div className="bg-surface/95 backdrop-blur-xl border border-outline-variant/20 max-w-2xl p-6 md:p-12">
-              <Link
-                href="/rooms"
-                className="inline-flex items-center text-brand-gold font-label-caps text-label-caps tracking-widest uppercase mb-6 hover:text-brand-gold/80 transition-colors duration-300 group"
+          <div className="relative z-10 w-full max-w-[var(--spacing-container-max)] mx-auto px-margin-mobile md:px-margin-desktop py-10 md:py-14">
+            <Link
+              href="/rooms"
+              className="inline-flex items-center text-brand-gold-light font-label-caps text-label-caps uppercase mb-6 hover:text-on-primary transition-colors group"
+            >
+              <span
+                className="material-symbols-outlined mr-2 text-[18px] group-hover:-translate-x-1 transition-transform"
+                style={{ fontVariationSettings: "'FILL' 0" }}
+                aria-hidden="true"
               >
-                <span
-                  className="material-symbols-outlined mr-2 text-[18px] group-hover:-translate-x-1 transition-transform duration-300"
-                  style={{ fontVariationSettings: "'FILL' 0" }}
-                  aria-hidden="true"
-                >
-                  arrow_back
-                </span>
-                All Rooms
-              </Link>
-              <span className="font-label-caps text-label-caps text-brand-gold uppercase tracking-widest block mb-3">
-                {hotelConfig.name} · {hotelConfig.brand}
+                arrow_back
               </span>
-              <h1 className="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 drop-shadow-sm">
-                {room.name}
-              </h1>
-              <div className="flex flex-wrap items-center gap-4 text-on-surface-variant font-body-md text-body-md">
-                <span className="flex items-center gap-2">
-                  <span
-                    className="material-symbols-outlined text-xl text-brand-gold"
-                    style={{ fontVariationSettings: "'FILL' 0" }}
-                    aria-hidden="true"
-                  >
-                    meeting_room
-                  </span>
-                  {inventoryLabel} (not live availability)
-                </span>
-                {room.size !== null && (
-                  <span className="flex items-center gap-2">
-                    <span
-                      className="material-symbols-outlined text-xl text-brand-gold"
-                      style={{ fontVariationSettings: "'FILL' 0" }}
-                      aria-hidden="true"
-                    >
-                      square_foot
-                    </span>
-                    {room.size} sq m
-                  </span>
-                )}
-                {room.maxGuests !== null && (
-                  <span className="flex items-center gap-2">
-                    <span
-                      className="material-symbols-outlined text-xl text-brand-gold"
-                      style={{ fontVariationSettings: "'FILL' 0" }}
-                      aria-hidden="true"
-                    >
-                      group
-                    </span>
-                    Up to {room.maxGuests} Guests
-                  </span>
-                )}
-                {room.bedType !== null && (
-                  <span className="flex items-center gap-2">
-                    <span
-                      className="material-symbols-outlined text-xl text-brand-gold"
-                      style={{ fontVariationSettings: "'FILL' 0" }}
-                      aria-hidden="true"
-                    >
-                      bed
-                    </span>
-                    {room.bedType}
-                  </span>
-                )}
-              </div>
+              All Rooms
+            </Link>
+            <div className="flex flex-wrap items-center gap-3 mb-3">
+              <span className="font-label-caps text-label-caps text-brand-gold-light uppercase">
+                {hotelConfig.name}
+              </span>
+              <span className="text-white/40" aria-hidden="true">·</span>
+              <span className="font-label-caps text-[10px] uppercase tracking-widest px-2.5 py-1 border border-brand-gold/50 text-brand-gold-light">
+                {inventoryLabel}
+              </span>
             </div>
+            <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary">
+              {room.name}
+            </h1>
           </div>
         </section>
 
-        {/* Content & Booking Sidebar Container */}
-        <div className="max-w-[var(--spacing-container-max)] mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-gutter mb-section-gap">
-          {/* Left Column: Details */}
-          <div className="lg:col-span-8 space-y-16 md:space-y-section-gap">
-            {/* Overview */}
+        {/* Main Content & Enquiry Sidebar */}
+        <div className="max-w-[var(--spacing-container-max)] mx-auto px-margin-mobile md:px-margin-desktop py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Left Column */}
+          <div className="lg:col-span-8 space-y-12">
+            {/* Overview & Verified Specs */}
             <ScrollReveal>
-              <h2 className="font-headline-md text-headline-md text-primary mb-6 md:mb-8 gold-divider pb-4">
+              <h2 className="font-headline-md text-headline-md text-charcoal mb-5 pb-3 border-b border-header-border">
                 Room Overview
               </h2>
-              {room.description ? (
-                <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-                  {room.description}
-                </p>
-              ) : (
-                <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-                  {hotelConfig.name} features {inventoryLabel} in the {room.name} category. Detailed descriptions, room dimensions, bed configuration, and maximum occupancy will be published here once confirmed.
-                </p>
-              )}
-            </ScrollReveal>
+              <p className="font-body-lg text-base md:text-body-lg text-on-surface-variant font-light leading-relaxed mb-6">
+                {room.description ??
+                  `${hotelConfig.name} includes ${inventoryLabel} in the ${room.name} category. Full room dimensions, bed configuration, occupancy, and amenities will be published once confirmed.`}
+              </p>
 
-            {/* Amenities */}
-            <ScrollReveal>
-              <h2 className="font-headline-md text-headline-md text-primary mb-6 md:mb-8 gold-divider pb-4">
-                Room Amenities
-              </h2>
-              {room.amenities.length > 0 ? (
-                <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-                  {room.amenities.map((amenity) => (
-                    <li
-                      key={amenity}
-                      className="bg-surface-container-low p-6 text-center border border-surface-variant font-body-md text-body-md text-primary"
-                    >
-                      {amenity}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <div className="bg-surface-container-low border border-outline-variant/30 p-8 rounded-sm">
-                  <p className="font-body-md text-body-md text-on-surface-variant font-light">
-                    Confirmed room amenities for the {room.name} will be listed here once finalized.
-                  </p>
+              {hasSpecs && (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                  {room.size !== null && (
+                    <div className="p-4 bg-surface-container-low border border-header-border/70 rounded-sm">
+                      <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">Area</p>
+                      <p className="font-body-md text-base text-charcoal">{room.size} sq m</p>
+                    </div>
+                  )}
+                  {room.bedType !== null && (
+                    <div className="p-4 bg-surface-container-low border border-header-border/70 rounded-sm">
+                      <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">Bed Type</p>
+                      <p className="font-body-md text-base text-charcoal">{room.bedType}</p>
+                    </div>
+                  )}
+                  {room.maxGuests !== null && (
+                    <div className="p-4 bg-surface-container-low border border-header-border/70 rounded-sm">
+                      <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">Capacity</p>
+                      <p className="font-body-md text-base text-charcoal">Up to {room.maxGuests} Guests</p>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {room.amenities.length > 0 && (
+                <div className="mt-10">
+                  <h3 className="font-headline-md text-xl text-charcoal mb-4">Amenities</h3>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    {room.amenities.map((amenity) => (
+                      <li
+                        key={amenity}
+                        className="px-4 py-3 bg-surface-container-low border border-header-border/70 text-sm text-charcoal rounded-sm"
+                      >
+                        {amenity}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </ScrollReveal>
 
-            {/* Photography */}
+            {/* Photography Section */}
             <ScrollReveal>
-              <h2 className="font-headline-md text-headline-md text-primary mb-6 md:mb-8 gold-divider pb-4">
+              <h2 className="font-headline-md text-headline-md text-charcoal mb-5 pb-3 border-b border-header-border">
                 Photography
               </h2>
               {room.images.gallery.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-gutter">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {room.images.gallery.map((photo) => (
-                    <div key={photo.url} className="h-64 md:h-80 bg-surface-variant overflow-hidden relative group">
+                    <div key={photo.url} className="aspect-[4/3] bg-surface-container overflow-hidden relative rounded-sm border border-header-border/60 group">
                       <Image
                         src={photo.url}
                         alt={photo.alt}
                         fill
-                        className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
                         sizes="(max-width: 768px) 100vw, 50vw"
                       />
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-gutter">
-                  {[0, 1].map((slot) => (
-                    <div
-                      key={slot}
-                      className="h-64 md:h-80 bg-surface-container-high border border-outline-variant/30 flex flex-col items-center justify-center p-6 text-center rounded-sm"
-                    >
-                      <span
-                        className="material-symbols-outlined text-3xl text-brand-gold/50 mb-3"
-                        style={{ fontVariationSettings: "'FILL' 0" }}
-                        aria-hidden="true"
-                      >
-                        photo_camera
-                      </span>
-                      <span className="font-label-caps text-[10px] uppercase tracking-[0.2em] text-on-surface-variant">
-                        Verified Photography Coming Soon
-                      </span>
-                    </div>
-                  ))}
+                <div className="p-8 md:p-10 bg-surface-container-low border border-header-border/70 rounded-sm flex items-center gap-5">
+                  <span
+                    className="material-symbols-outlined text-3xl text-brand-gold shrink-0"
+                    style={{ fontVariationSettings: "'FILL' 0" }}
+                    aria-hidden="true"
+                  >
+                    photo_camera
+                  </span>
+                  <p className="font-body-md text-sm text-on-surface-variant font-light">
+                    Verified photography for the {room.name} is being prepared and will be published here once available.
+                  </p>
                 </div>
               )}
             </ScrollReveal>
           </div>
 
-          {/* Right Column: Sticky Booking Notice Card */}
+          {/* Right Column: Sticky Stay Enquiries Card */}
           <div className="lg:col-span-4 relative">
-            <div id="booking" className="lg:sticky top-32 bg-surface-container-lowest border border-outline-variant p-6 md:p-8 shadow-sm">
-              <div className="mb-8">
-                {room.price !== null ? (
-                  <div className="flex items-end gap-2">
-                    <span className="font-headline-lg text-headline-lg text-primary leading-none">
-                      ₹{room.price.toLocaleString("en-IN")}
-                    </span>
-                    <span className="font-body-md text-body-md text-on-surface-variant pb-1">/ night</span>
-                  </div>
-                ) : (
-                  <>
-                    <p className="font-headline-md text-2xl text-primary mb-2">
-                      Rate details pending
-                    </p>
-                    <p className="font-body-md text-xs text-on-surface-variant">
-                      {inventoryLabel} in this category — physical inventory is not live availability.
-                    </p>
-                  </>
-                )}
-              </div>
-              <form className="space-y-6">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="border-b border-outline hover:border-brand-gold/40 transition-colors pb-2">
-                    <label htmlFor="room-detail-check-in" className="font-label-caps text-label-caps text-on-surface-variant block mb-2 uppercase">
-                      Check-In
-                    </label>
-                    <input
-                      id="room-detail-check-in"
-                      type="date"
-                      className="w-full bg-transparent border-none p-0 font-body-md text-body-md text-primary focus:ring-0 cursor-pointer outline-none"
-                    />
-                  </div>
-                  <div className="border-b border-outline hover:border-brand-gold/40 transition-colors pb-2">
-                    <label htmlFor="room-detail-check-out" className="font-label-caps text-label-caps text-on-surface-variant block mb-2 uppercase">
-                      Check-Out
-                    </label>
-                    <input
-                      id="room-detail-check-out"
-                      type="date"
-                      className="w-full bg-transparent border-none p-0 font-body-md text-body-md text-primary focus:ring-0 cursor-pointer outline-none"
-                    />
-                  </div>
+            <div id="booking" className="lg:sticky top-32 bg-surface-container-lowest border border-header-border p-6 md:p-8 shadow-[0_8px_24px_rgba(44,34,20,0.05)] rounded-sm">
+              <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-2">
+                Stay Enquiries
+              </p>
+              {room.price !== null ? (
+                <div className="flex items-end gap-2 mb-4">
+                  <span className="font-headline-md text-3xl text-charcoal leading-none">
+                    ₹{room.price.toLocaleString("en-IN")}
+                  </span>
+                  <span className="font-body-md text-sm text-on-surface-variant pb-0.5">/ night</span>
                 </div>
-                <div className="border-b border-outline hover:border-brand-gold/40 transition-colors pb-2">
-                  <label htmlFor="room-detail-guests" className="font-label-caps text-label-caps text-on-surface-variant block mb-2 uppercase">
-                    Guests
-                  </label>
-                  <select
-                    id="room-detail-guests"
-                    defaultValue="2-0"
-                    className="w-full bg-transparent border-none p-0 font-body-md text-body-md text-primary focus:ring-0 cursor-pointer outline-none appearance-none"
-                  >
-                    <option value="2-0">2 Adults, 0 Children</option>
-                    <option value="1-0">1 Adult, 0 Children</option>
-                    <option value="2-1">2 Adults, 1 Child</option>
-                  </select>
-                </div>
-                <button
-                  type="button"
-                  disabled
-                  aria-disabled="true"
-                  className="w-full bg-brand-gold/60 text-white font-label-caps text-label-caps py-4 mt-8 uppercase tracking-widest cursor-not-allowed"
-                >
-                  Booking Coming Soon
-                </button>
-              </form>
-              <div className="mt-4 text-center space-y-2">
-                <p className="font-body-md text-on-surface-variant text-xs">
-                  Online reservations are not yet available.
+              ) : (
+                <p className="font-headline-md text-2xl text-charcoal mb-3">
+                  Rate on enquiry
                 </p>
+              )}
+              <p className="font-body-md text-xs text-on-surface-variant font-light mb-6 pb-6 border-b border-header-border/60">
+                {inventoryLabel} in this category (physical inventory, not live availability). Online booking is not yet available.
+              </p>
+              <div className="space-y-3">
                 <a
                   href={`mailto:${hotelConfig.email}?subject=${encodeURIComponent(`Enquiry: ${room.name} — ${hotelConfig.name}`)}`}
-                  className="inline-block font-body-md text-xs text-brand-gold underline hover:text-brand-gold/80 transition-colors whitespace-nowrap"
+                  className="block w-full text-center bg-brand-gold text-charcoal font-label-caps text-label-caps py-4 uppercase hover:bg-brand-gold-light transition-colors"
                 >
-                  Email {hotelConfig.email}
+                  Enquire by Email
                 </a>
+                <Link
+                  href="/contact"
+                  className="block w-full text-center border border-header-border text-charcoal font-label-caps text-label-caps py-3.5 uppercase hover:border-brand-gold hover:text-brand-gold-text transition-colors"
+                >
+                  Contact &amp; Directions
+                </Link>
               </div>
+              <p className="mt-4 text-center font-body-md text-xs text-on-surface-variant">
+                <a
+                  href={`mailto:${hotelConfig.email}`}
+                  className="underline underline-offset-4 hover:text-brand-gold-text transition-colors whitespace-nowrap"
+                >
+                  {hotelConfig.email}
+                </a>
+              </p>
             </div>
           </div>
         </div>
 
         {/* Explore Other Category */}
         {otherRooms.length > 0 && (
-          <section className="bg-surface-container-low py-16 md:py-24">
+          <section className="bg-surface-container-low py-14 md:py-20 border-t border-header-border/50">
             <div className="max-w-[var(--spacing-container-max)] mx-auto px-margin-mobile md:px-margin-desktop">
-              <ScrollReveal className="text-center mb-12">
-                <span className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] block mb-4">
-                  More Rooms
-                </span>
-                <h2 className="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-primary">
+              <div className="mb-10">
+                <p className="font-label-caps text-label-caps text-brand-gold-text uppercase mb-3">
+                  More Accommodations
+                </p>
+                <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-charcoal">
                   Explore Other Category
                 </h2>
-              </ScrollReveal>
-              <div className="max-w-2xl mx-auto">
-                {otherRooms.map((r, idx) => (
-                  <ScrollReveal key={r.id} delay={idx * 150} className="w-full">
-                    <RoomCard room={r} />
-                  </ScrollReveal>
+              </div>
+              <div className="max-w-xl">
+                {otherRooms.map((r) => (
+                  <RoomCard key={r.id} room={r} />
                 ))}
               </div>
             </div>

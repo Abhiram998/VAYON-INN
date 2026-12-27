@@ -10,6 +10,13 @@ const CATEGORY_LABELS: Record<DiscoverItem["category"], string> = {
   essential: "Essential Service",
 };
 
+function getBadgeClasses(category: DiscoverItem["category"]): string {
+  if (category === "essential" || category === "transit") {
+    return "inline-block px-2.5 py-1 bg-surface-container-high border border-header-border text-on-surface-variant font-label-caps text-[10px] uppercase tracking-[0.16em] rounded-sm";
+  }
+  return "inline-block font-label-caps text-[11px] text-brand-gold-text uppercase tracking-[0.18em]";
+}
+
 interface DiscoverEditorialProps {
   items: DiscoverItem[];
 }
@@ -19,18 +26,19 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
     <div className="space-y-0">
       {items.map((item, index) => {
         const isEven = index % 2 === 0;
+        const isUtility = item.category === "essential" || item.category === "transit";
 
         return (
           <ScrollReveal
             key={item.id}
-            className="flex items-center py-12 md:py-16 gold-divider"
+            className="flex items-center py-10 md:py-14 border-b border-header-border/60 last:border-b-0"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center w-full">
-              {/* Visual Column (Verified Local Photo OR Clean Icon Card) */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center w-full">
+              {/* Visual Column */}
               <div className={isEven ? "lg:order-2" : "lg:order-1"}>
                 <Link
                   href={`/discover/${item.slug}`}
-                  className="block relative w-full aspect-[4/3] overflow-hidden bg-surface-container-high border border-outline-variant/30 rounded-sm group"
+                  className="block relative w-full aspect-[4/3] overflow-hidden bg-surface-container border border-header-border/70 rounded-sm group"
                 >
                   {item.image ? (
                     <Image
@@ -41,9 +49,9 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
                       sizes="(max-width: 1024px) 100vw, 50vw"
                     />
                   ) : (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-surface-container to-surface-container-high px-6 text-center">
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-surface-container-low to-header-champagne/60 px-6 text-center">
                       <span
-                        className="material-symbols-outlined text-5xl text-brand-gold mb-4"
+                        className="material-symbols-outlined text-5xl text-brand-gold mb-3"
                         style={{ fontVariationSettings: "'FILL' 0" }}
                         aria-hidden="true"
                       >
@@ -56,13 +64,13 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
                   )}
                 </Link>
                 {item.image && (
-                  <p className="mt-2 font-body-md text-[11px] text-on-surface-variant/80">
+                  <p className="mt-2 font-body-md text-[11px] text-on-surface-variant">
                     Photo:{" "}
                     <a
                       href={item.image.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="underline hover:text-brand-gold transition-colors"
+                      className="underline hover:text-brand-gold-text transition-colors"
                     >
                       {item.image.author}
                     </a>{" "}
@@ -74,29 +82,32 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
               {/* Text Column */}
               <div
                 className={`flex flex-col justify-center ${
-                  isEven
-                    ? "lg:order-1 lg:pr-6 xl:pr-10"
-                    : "lg:order-2 lg:pl-6 xl:pl-10"
+                  isEven ? "lg:order-1 lg:pr-4 xl:pr-8" : "lg:order-2 lg:pl-4 xl:pl-8"
                 }`}
               >
-                <span className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] block mb-3">
-                  {CATEGORY_LABELS[item.category]} · {item.area}
-                </span>
+                <div className="flex flex-wrap items-center gap-2.5 mb-3">
+                  <span className={getBadgeClasses(item.category)}>
+                    {CATEGORY_LABELS[item.category]}
+                  </span>
+                  <span className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">
+                    {item.area}
+                  </span>
+                </div>
 
-                <h2 className="font-headline-lg text-3xl lg:text-4xl text-primary mb-5 leading-tight">
+                <h2 className="font-headline-lg text-2xl sm:text-3xl lg:text-4xl text-charcoal mb-4 leading-tight">
                   <Link
                     href={`/discover/${item.slug}`}
-                    className="hover:text-brand-gold transition-colors"
+                    className="hover:text-brand-gold-text transition-colors"
                   >
                     {item.name}
                   </Link>
                 </h2>
 
-                <p className="font-body-lg text-base text-on-surface-variant font-light leading-relaxed mb-7">
+                <p className="font-body-lg text-base text-on-surface-variant font-light leading-relaxed mb-6">
                   {item.description}
                 </p>
 
-                <div className="space-y-3 mb-8 text-sm">
+                <div className="space-y-2.5 mb-7 text-sm">
                   <div className="flex items-start gap-3">
                     <span
                       className="material-symbols-outlined text-lg text-brand-gold shrink-0 mt-0.5"
@@ -147,10 +158,14 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-6">
+                <div className="flex flex-wrap items-center gap-4">
                   <Link
                     href={`/discover/${item.slug}`}
-                    className="inline-flex items-center border border-brand-gold/50 text-brand-gold font-label-caps text-label-caps uppercase tracking-widest px-6 py-3 hover:bg-brand-gold/10 transition-colors"
+                    className={`inline-flex items-center font-label-caps text-label-caps uppercase px-6 py-3 transition-colors ${
+                      isUtility
+                        ? "border border-header-border text-charcoal hover:border-brand-gold hover:text-brand-gold-text"
+                        : "bg-brand-gold text-charcoal hover:bg-brand-gold-light"
+                    }`}
                   >
                     View Details
                   </Link>
@@ -158,11 +173,11 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
                     href={item.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center text-on-surface-variant font-label-caps text-label-caps uppercase tracking-widest border-b border-outline-variant pb-1 hover:text-brand-gold hover:border-brand-gold transition-colors group"
+                    className="inline-flex items-center text-charcoal font-label-caps text-label-caps uppercase border-b border-header-border pb-1 hover:text-brand-gold-text hover:border-brand-gold transition-colors group"
                   >
                     Directions
                     <span
-                      className="material-symbols-outlined ml-2 text-[18px] group-hover:translate-x-1 transition-transform"
+                      className="material-symbols-outlined ml-1.5 text-[16px] group-hover:translate-x-0.5 transition-transform"
                       style={{ fontVariationSettings: "'FILL' 0" }}
                       aria-hidden="true"
                     >

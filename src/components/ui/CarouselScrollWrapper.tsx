@@ -30,7 +30,7 @@ export default function CarouselScrollWrapper({ children, className = "" }: Caro
     if (scrollContainerRef.current) {
       const { clientWidth } = scrollContainerRef.current;
       const scrollAmount = clientWidth > 768 ? clientWidth / 2 : clientWidth * 0.8;
-      
+
       scrollContainerRef.current.scrollBy({
         left: direction === "left" ? -scrollAmount : scrollAmount,
         behavior: "smooth",
@@ -45,12 +45,14 @@ export default function CarouselScrollWrapper({ children, className = "" }: Caro
         type="button"
         onClick={() => scroll("left")}
         disabled={!canScrollLeft}
-        className={`absolute left-2 lg:-left-6 top-[156px] lg:top-[175px] -translate-y-1/2 z-40 w-12 h-12 rounded-full border border-brand-gold/50 bg-surface/90 backdrop-blur-sm hidden md:flex items-center justify-center text-brand-gold transition-all duration-300 hover:bg-brand-gold hover:text-white focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-brand-gold shadow-md disabled:opacity-0 disabled:pointer-events-none ${
-          !canScrollLeft ? "opacity-0" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
+        className={`absolute left-2 lg:-left-5 top-[148px] -translate-y-1/2 z-40 w-11 h-11 rounded-full border border-header-border bg-surface text-charcoal hidden md:flex items-center justify-center transition-all duration-300 hover:bg-brand-gold hover:border-brand-gold hover:text-charcoal shadow-md disabled:opacity-0 disabled:pointer-events-none ${
+          !canScrollLeft ? "opacity-0" : "opacity-90 group-hover:opacity-100"
         }`}
         aria-label="Scroll left"
       >
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 0" }}>chevron_left</span>
+        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">
+          chevron_left
+        </span>
       </button>
 
       {/* Right Navigation Arrow (Hidden on mobile) */}
@@ -58,19 +60,21 @@ export default function CarouselScrollWrapper({ children, className = "" }: Caro
         type="button"
         onClick={() => scroll("right")}
         disabled={!canScrollRight}
-        className={`absolute right-2 lg:-right-6 top-[156px] lg:top-[175px] -translate-y-1/2 z-40 w-12 h-12 rounded-full border border-brand-gold/50 bg-surface/90 backdrop-blur-sm hidden md:flex items-center justify-center text-brand-gold transition-all duration-300 hover:bg-brand-gold hover:text-white focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-brand-gold shadow-md disabled:opacity-0 disabled:pointer-events-none ${
-          !canScrollRight ? "opacity-0" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
+        className={`absolute right-2 lg:-right-5 top-[148px] -translate-y-1/2 z-40 w-11 h-11 rounded-full border border-header-border bg-surface text-charcoal hidden md:flex items-center justify-center transition-all duration-300 hover:bg-brand-gold hover:border-brand-gold hover:text-charcoal shadow-md disabled:opacity-0 disabled:pointer-events-none ${
+          !canScrollRight ? "opacity-0" : "opacity-90 group-hover:opacity-100"
         }`}
         aria-label="Scroll right"
       >
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 0" }}>chevron_right</span>
+        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">
+          chevron_right
+        </span>
       </button>
 
       {/* Scrollable Container */}
       <div
         ref={scrollContainerRef}
         onScroll={updateScrollButtons}
-        className="flex w-full min-w-0 overflow-x-auto snap-x snap-mandatory gap-6 md:gap-8 pb-8 pt-4 hide-scrollbar"
+        className="flex w-full min-w-0 overflow-x-auto snap-x snap-mandatory gap-6 md:gap-8 pb-6 pt-2 hide-scrollbar"
       >
         {children}
       </div>

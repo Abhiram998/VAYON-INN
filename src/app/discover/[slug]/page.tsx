@@ -74,6 +74,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
 
   const nearby = getNearbyDestinations(destination);
   const categoryLabel = CATEGORY_LABELS[destination.category];
+  const isUtility = destination.category === "essential" || destination.category === "transit";
 
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -98,7 +99,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
       <div className="w-full">
         {/* Hero Header */}
         {destination.image ? (
-          <section className="w-full relative h-[46vh] md:h-[58vh] min-h-[320px] overflow-hidden bg-charcoal">
+          <section className="w-full relative h-[42vh] md:h-[52vh] min-h-[280px] max-h-[540px] overflow-hidden bg-charcoal">
             <Image
               src={destination.image.src}
               alt={destination.image.alt}
@@ -107,16 +108,16 @@ export default async function DestinationDetailsPage({ params }: Props) {
               className="object-cover"
               sizes="100vw"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/85 via-background/15 to-transparent" />
           </section>
         ) : (
-          <section className="w-full relative h-[28vh] min-h-[220px] bg-charcoal overflow-hidden flex items-center justify-center">
+          <section className="w-full relative h-[24vh] min-h-[190px] bg-charcoal overflow-hidden flex items-center justify-center">
             <div
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(197,160,89,0.22)_0%,_rgba(26,26,26,0.96)_70%)] pointer-events-none"
+              className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(197,160,89,0.22)_0%,_rgba(26,26,26,0.97)_70%)] pointer-events-none"
               aria-hidden="true"
             />
             <span
-              className="relative z-10 material-symbols-outlined text-6xl text-brand-gold"
+              className="relative z-10 material-symbols-outlined text-5xl text-brand-gold"
               style={{ fontVariationSettings: "'FILL' 0" }}
               aria-hidden="true"
             >
@@ -128,17 +129,16 @@ export default async function DestinationDetailsPage({ params }: Props) {
         {/* Content Section */}
         <div
           className={`max-w-[var(--spacing-container-max)] mx-auto px-margin-mobile md:px-margin-desktop ${
-            destination.image ? "-mt-24 md:-mt-28" : "-mt-10"
-          } relative z-10 pb-16 md:pb-24`}
+            destination.image ? "-mt-20 md:-mt-24" : "-mt-8"
+          } relative z-10 pb-16 md:pb-20`}
         >
-          <ScrollReveal className="bg-surface p-6 sm:p-10 md:p-14 border border-outline-variant/30 shadow-sm max-w-4xl">
-            {/* Back Link */}
+          <ScrollReveal className="bg-surface p-6 sm:p-10 md:p-12 border border-header-border shadow-[0_8px_28px_rgba(44,34,20,0.06)] max-w-4xl rounded-sm">
             <Link
               href="/discover"
-              className="inline-flex items-center text-brand-gold font-label-caps text-label-caps tracking-widest uppercase mb-8 hover:text-brand-gold/80 transition-colors duration-300 group"
+              className="inline-flex items-center text-brand-gold-text font-label-caps text-label-caps uppercase mb-7 hover:text-charcoal transition-colors group"
             >
               <span
-                className="material-symbols-outlined mr-2 text-[18px] group-hover:-translate-x-1 transition-transform duration-300"
+                className="material-symbols-outlined mr-2 text-[18px] group-hover:-translate-x-1 transition-transform"
                 style={{ fontVariationSettings: "'FILL' 0" }}
                 aria-hidden="true"
               >
@@ -147,10 +147,21 @@ export default async function DestinationDetailsPage({ params }: Props) {
               Back to Discover
             </Link>
 
-            <span className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] block mb-3">
-              {categoryLabel} · {destination.area}
-            </span>
-            <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6 leading-tight">
+            <div className="flex flex-wrap items-center gap-2.5 mb-3">
+              <span
+                className={
+                  isUtility
+                    ? "px-2.5 py-1 bg-surface-container-high border border-header-border text-on-surface-variant font-label-caps text-[10px] uppercase rounded-sm"
+                    : "font-label-caps text-label-caps text-brand-gold-text uppercase"
+                }
+              >
+                {categoryLabel}
+              </span>
+              <span className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant">
+                {destination.area}
+              </span>
+            </div>
+            <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-charcoal mb-4 leading-tight">
               {destination.name}
             </h1>
 
@@ -161,7 +172,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
                   href={destination.image.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline hover:text-brand-gold transition-colors"
+                  className="underline hover:text-brand-gold-text transition-colors"
                 >
                   {destination.image.author}
                 </a>{" "}
@@ -171,7 +182,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
                     href={destination.image.licenseUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline hover:text-brand-gold transition-colors"
+                    className="underline hover:text-brand-gold-text transition-colors"
                   >
                     {destination.image.license}
                   </a>
@@ -182,7 +193,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
             )}
 
             {/* Practical Visitor Info Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm text-on-surface-variant font-body-md mb-10 gold-divider pb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm text-on-surface-variant font-body-md mb-8 pb-8 border-b border-header-border/70">
               <div className="flex items-start gap-3">
                 <span
                   className="material-symbols-outlined text-xl text-brand-gold shrink-0 mt-0.5"
@@ -192,7 +203,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
                   directions_car
                 </span>
                 <div>
-                  <p className="font-label-caps text-[10px] uppercase tracking-widest text-primary mb-0.5">
+                  <p className="font-label-caps text-[10px] uppercase text-charcoal mb-0.5">
                     From {hotelConfig.location.locality}
                   </p>
                   <p>
@@ -218,7 +229,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
                   location_on
                 </span>
                 <div>
-                  <p className="font-label-caps text-[10px] uppercase tracking-widest text-primary mb-0.5">
+                  <p className="font-label-caps text-[10px] uppercase text-charcoal mb-0.5">
                     Location
                   </p>
                   <p>{destination.address}</p>
@@ -235,7 +246,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
                     schedule
                   </span>
                   <div>
-                    <p className="font-label-caps text-[10px] uppercase tracking-widest text-primary mb-0.5">
+                    <p className="font-label-caps text-[10px] uppercase text-charcoal mb-0.5">
                       Typical Hours
                     </p>
                     <p>{destination.hours}</p>
@@ -253,7 +264,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
                     confirmation_number
                   </span>
                   <div>
-                    <p className="font-label-caps text-[10px] uppercase tracking-widest text-primary mb-0.5">
+                    <p className="font-label-caps text-[10px] uppercase text-charcoal mb-0.5">
                       Entry Information
                     </p>
                     <p>{destination.entryFee}</p>
@@ -263,60 +274,56 @@ export default async function DestinationDetailsPage({ params }: Props) {
             </div>
 
             {/* Description */}
-            <ScrollReveal>
-              <h2 className="font-headline-md text-headline-md text-primary mb-5">
-                About {destination.name}
-              </h2>
-              <p className="font-body-lg text-body-lg text-on-surface-variant font-light leading-relaxed mb-4">
-                {destination.description}
+            <h2 className="font-headline-md text-2xl text-charcoal mb-4">
+              About {destination.name}
+            </h2>
+            <p className="font-body-lg text-base text-on-surface-variant font-light leading-relaxed mb-4">
+              {destination.description}
+            </p>
+            {destination.bestTime && (
+              <p className="font-body-md text-sm text-on-surface-variant mb-2">
+                <span className="font-medium text-charcoal">Recommended time:</span>{" "}
+                {destination.bestTime}
               </p>
-              {destination.bestTime && (
-                <p className="font-body-md text-sm text-on-surface-variant">
-                  <span className="font-semibold text-primary">Recommended time:</span>{" "}
-                  {destination.bestTime}
-                </p>
-              )}
-            </ScrollReveal>
+            )}
 
-            {/* Directions & Official Reference CTA */}
-            <ScrollReveal className="mt-10">
-              <div className="gold-divider pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-                <div>
-                  <h2 className="font-headline-md text-xl md:text-2xl text-primary mb-2">
-                    Plan Your Route
-                  </h2>
-                  <p className="font-body-md text-sm text-on-surface-variant font-light">
-                    Google Maps directions start from our {hotelConfig.location.locality} reference pin (excludes live traffic estimates shown above).
-                  </p>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto shrink-0">
-                  {destination.officialUrl && (
-                    <a
-                      href={destination.officialUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="border border-outline-variant text-primary font-label-caps text-label-caps uppercase px-6 py-4 hover:border-brand-gold hover:text-brand-gold transition-colors tracking-widest text-center whitespace-nowrap"
-                    >
-                      Official Info
-                    </a>
-                  )}
+            {/* Directions CTA */}
+            <div className="mt-8 pt-7 border-t border-header-border/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+              <div>
+                <h2 className="font-headline-md text-xl text-charcoal mb-1.5">
+                  Plan Your Route
+                </h2>
+                <p className="font-body-md text-sm text-on-surface-variant font-light">
+                  Directions start from {hotelConfig.location.locality}, {hotelConfig.location.city}.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto shrink-0">
+                {destination.officialUrl && (
                   <a
-                    href={destination.mapUrl}
+                    href={destination.officialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-brand-gold text-white font-label-caps text-label-caps uppercase px-7 py-4 hover:bg-on-surface-variant transition-colors tracking-widest text-center whitespace-nowrap"
+                    className="border border-header-border text-charcoal font-label-caps text-label-caps uppercase px-6 py-3.5 hover:border-brand-gold hover:text-brand-gold-text transition-colors text-center whitespace-nowrap"
                   >
-                    Get Directions
+                    Official Info
                   </a>
-                </div>
+                )}
+                <a
+                  href={destination.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-brand-gold text-charcoal font-label-caps text-label-caps uppercase px-7 py-3.5 hover:bg-brand-gold-light transition-colors text-center whitespace-nowrap"
+                >
+                  Get Directions
+                </a>
               </div>
-            </ScrollReveal>
+            </div>
           </ScrollReveal>
 
           {/* Nearby Destinations */}
           {nearby.length > 0 && (
-            <section className="mt-16 md:mt-20">
-              <h2 className="font-headline-md text-2xl md:text-3xl text-primary mb-8">
+            <section className="mt-14 md:mt-16">
+              <h2 className="font-headline-md text-2xl md:text-3xl text-charcoal mb-7">
                 Nearby in Kochi
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -324,9 +331,9 @@ export default async function DestinationDetailsPage({ params }: Props) {
                   <Link
                     key={item.id}
                     href={`/discover/${item.slug}`}
-                    className="group bg-surface border border-outline-variant/30 rounded-sm overflow-hidden flex flex-col hover:border-brand-gold/50 transition-colors"
+                    className="group bg-surface-container-lowest border border-header-border/70 rounded-sm overflow-hidden flex flex-col hover:border-brand-gold transition-colors"
                   >
-                    <div className="relative aspect-[4/3] bg-surface-container-high overflow-hidden">
+                    <div className="relative aspect-[4/3] bg-surface-container overflow-hidden">
                       {item.image ? (
                         <Image
                           src={item.image.src}
@@ -336,7 +343,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         />
                       ) : (
-                        <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-surface-container-low to-header-champagne/60">
                           <span
                             className="material-symbols-outlined text-4xl text-brand-gold"
                             style={{ fontVariationSettings: "'FILL' 0" }}
@@ -348,10 +355,10 @@ export default async function DestinationDetailsPage({ params }: Props) {
                       )}
                     </div>
                     <div className="p-5 flex-grow flex flex-col">
-                      <span className="font-label-caps text-[10px] uppercase tracking-widest text-brand-gold mb-2">
+                      <span className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1.5">
                         {item.area}
                       </span>
-                      <h3 className="font-headline-md text-lg text-primary mb-2 group-hover:text-brand-gold transition-colors">
+                      <h3 className="font-headline-md text-lg text-charcoal mb-2 group-hover:text-brand-gold-text transition-colors">
                         {item.name}
                       </h3>
                       <p className="font-body-md text-xs text-on-surface-variant mt-auto">
