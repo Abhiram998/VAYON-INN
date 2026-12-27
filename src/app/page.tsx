@@ -17,7 +17,7 @@ export default function Home() {
   return (
     <>
       {/* 1. Full-screen wallpaper-style Hero */}
-      <section className="relative w-full h-[100dvh] md:h-[90vh] min-h-[600px] flex items-center justify-center pt-24">
+      <section className="relative w-full min-h-[calc(100svh-96px)] lg:h-[85vh] lg:min-h-[600px] flex flex-col justify-center py-14 lg:py-0 lg:pt-16">
         {/* Next.js Optimized Image with lazy loading disabled for LCP */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <Image
@@ -31,8 +31,8 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-primary/40 via-transparent to-primary/60 mix-blend-multiply"></div>
         </div>
-        
-        <div className="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto flex flex-col items-center mt-[-10vh]">
+
+        <div className="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto flex flex-col items-center lg:mt-[-8vh]">
           <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary mb-6 drop-shadow-2xl leading-tight">
             Your Stay, Beautifully Elevated
           </h1>
@@ -41,28 +41,28 @@ export default function Home() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
             <Link
-              href="#booking"
+              href="/rooms"
               className="bg-brand-gold text-white px-10 py-4 font-label-caps text-label-caps uppercase tracking-widest hover:bg-on-surface-variant transition-colors backdrop-blur-sm shadow-2xl text-center"
             >
-              Book Now
+              Explore Rooms
             </Link>
             <Link
-              href="/rooms"
+              href="/discover"
               className="bg-transparent border border-on-primary text-on-primary px-10 py-4 font-label-caps text-label-caps uppercase tracking-widest hover:bg-on-primary hover:text-primary transition-colors backdrop-blur-sm text-center"
             >
-              Explore Rooms
+              Discover Kochi
             </Link>
           </div>
         </div>
 
-        {/* 3. Mock Booking Widget */}
-        <div id="booking">
+        {/* 3. Stay Planning Widget (in-flow on mobile, floating on md+) */}
+        <div id="booking" className="w-full">
           <BookingWidget />
         </div>
       </section>
 
-      {/* Spacer for Overlapping Widget */}
-      <div className="h-48 md:h-32"></div>
+      {/* Spacer for Overlapping Widget (desktop only) */}
+      <div className="hidden lg:block lg:h-32"></div>
 
       {/* 4. About / Hotel Introduction */}
       <ScrollReveal className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
@@ -74,27 +74,15 @@ export default function Home() {
             <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-8">
               A Sanctuary of Refined Elegance
             </h3>
-            <p className="font-body-lg text-body-lg text-on-surface-variant mb-8 font-light leading-relaxed">
+            <p className="font-body-lg text-body-lg text-on-surface-variant font-light leading-relaxed">
               Nestled in the vibrant heart of the metropolis, {hotelConfig.name} offers an unparalleled escape. Every detail is meticulously curated to provide an atmosphere of poised tranquility. Discover spaces that inspire and restore.
             </p>
-            <Link
-              href="/about"
-              className="inline-flex items-center text-brand-gold font-label-caps text-label-caps uppercase tracking-widest border-b border-brand-gold pb-1 hover:text-brand-gold/80 hover:border-brand-gold/80 transition-colors group"
-            >
-              Discover Our Story
-              <span
-                className="material-symbols-outlined ml-2 group-hover:translate-x-1 transition-transform"
-                style={{ fontVariationSettings: "'FILL' 0" }}
-              >
-                arrow_right_alt
-              </span>
-            </Link>
           </div>
         </div>
       </ScrollReveal>
 
       {/* 5. Featured Rooms */}
-      <ScrollReveal className="py-16 md:py-24 bg-surface-container-lowest overflow-hidden gold-divider">
+      <ScrollReveal className="w-full min-w-0 py-16 md:py-24 bg-surface-container-lowest overflow-x-clip gold-divider">
         <div className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto mb-16 flex flex-col items-center text-center">
           <h2 className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-4">
             Accommodations
@@ -104,7 +92,7 @@ export default function Home() {
           </h3>
         </div>
 
-        <div className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto pb-8 relative">
+        <div className="w-full min-w-0 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto pb-8 relative">
           <div className="mt-12">
             <CarouselScrollWrapper>
               {featuredRooms.map((room, idx) => (
@@ -164,15 +152,19 @@ export default function Home() {
             <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Visual Journey</h3>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {/* Using mock placeholders for gallery */}
-            <div className="relative aspect-square">
-              <Image src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1P1lJ7N9zG4-yT4P6V3-6t9hXgL_XW7M7SjZ3Y8F_w4-m7V2gO-5Y1m5C4Z6N4T3P7B_7X3J_q5D6V6X4V_p8J7_W4c9X8R9T7D2G1X6V_m5Z4M8Q4-5W2V_6Z8J6X9_Z5M6Q8P_c2T4W6B8-5X1V6J4T7G4W3Q5_Y8J1-6X3M8X4_V7-5-5-2V_5Z3M4J_c2-1V3Z7_Q8-5J4X7V8T6_w4W1-5M5-3_1V7Z2M3X1-5V_9-3M" alt="Gallery preview 1" fill className="object-cover" />
+            {/* Using neutral fallback for unavailable upstream image */}
+            <div className="relative aspect-square bg-surface-container-high border border-outline-variant/30 flex items-center justify-center">
+              <span className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant/70">
+                Photo pending
+              </span>
             </div>
             <div className="relative aspect-square md:col-span-2 md:row-span-2">
               <Image src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp2I_QSm66eVX2Z7ec8C0XHHvmYhTCy06-_KdF4BJMXUWpxxtqfEtALqXrH2BBjCZiijjgOFcSH9YeXgE8iiZpa_PvslCeK_gIi81-kiubz3TaiibP3kEJmSjvVnBW5E-mtoaE84gBkiSIOTUp3LIuOClp7GsaSLquSGwPin6cwey-RcCH9YCdZIkjuvY7dNch_3pUE601zPtT4REa9lpgfahqAU7XOKDxk_jkrMW4vdQxNMWFS1-S" alt="Gallery preview 2" fill className="object-cover" />
             </div>
-            <div className="relative aspect-square">
-              <Image src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1P1lJ7N9zG4-yT4P6V3-6t9hXgL_XW7M7SjZ3Y8F_w4-m7V2gO-5Y1m5C4Z6N4T3P7B_7X3J_q5D6V6X4V_p8J7_W4c9X8R9T7D2G1X6V_m5Z4M8Q4-5W2V_6Z8J6X9_Z5M6Q8P_c2T4W6B8-5X1V6J4T7G4W3Q5_Y8J1-6X3M8X4_V7-5-5-2V_5Z3M4J_c2-1V3Z7_Q8-5J4X7V8T6_w4W1-5M5-3_1V7Z2M3X1-5V_9-3M" alt="Gallery preview 3" fill className="object-cover" />
+            <div className="relative aspect-square bg-surface-container-high border border-outline-variant/30 flex items-center justify-center">
+              <span className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant/70">
+                Photo pending
+              </span>
             </div>
             <div className="relative aspect-square">
               <Image src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr7c3w8r-eQhQsUMbAho58ov7W6ot3ZjpmcqV0Ifyr3wwqZj3377zJdlXsm39SJMT8KTuu9HfXRe20XtA-IXyYw2nW8cIJg4dugbHUN7VbzJvsG8XfG_c6Q92bj0m_a2gEooFB10O8B-y8QfZhhvMO0jIdJKS9-E3XKQhN3s7yzDfgvnDRLV9a4OWaN1kVqPuhA1ENhuLuPvQb8QgnWju2wq40y7iAsIV38aYf6iSk0NenhuKh4VSD" alt="Gallery preview 4" fill className="object-cover" />
@@ -190,14 +182,14 @@ export default function Home() {
       </ScrollReveal>
 
       {/* 8. Nearby Destinations */}
-      <ScrollReveal className="py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto gold-divider">
+      <ScrollReveal className="w-full min-w-0 py-16 md:py-24 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto gold-divider">
         <h2 className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-4">Discover</h2>
         <h3 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-12">Nearby Attractions</h3>
-        <div className="mt-8">
+        <div className="mt-8 w-full min-w-0">
           <CarouselScrollWrapper>
             {featuredDestinations.map((dest) => (
               <div key={dest.id} className="snap-start shrink-0 w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333333%-1.333333rem)]">
-                <Link href={`/discover#${dest.slug}`} className="group block h-full">
+                <Link href={`/discover/${dest.slug}`} className="group block h-full">
                   <div className="relative aspect-[4/3] overflow-hidden mb-4 rounded-sm bg-surface-dim">
                     <Image
                       src={dest.image}
@@ -279,10 +271,10 @@ export default function Home() {
             Make Your Stay Memorable
           </h2>
           <Link
-            href="#booking"
+            href="/rooms"
             className="inline-block bg-brand-gold text-white px-12 py-5 font-label-caps text-label-caps uppercase tracking-widest hover:bg-on-surface-variant transition-colors shadow-xl"
           >
-            Reserve Your Experience
+            Explore Our Rooms
           </Link>
         </div>
       </ScrollReveal>

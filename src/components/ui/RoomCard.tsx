@@ -70,8 +70,14 @@ export default function RoomCard({ room, className = "", variant = "full" }: Roo
                 >
                   Details
                 </Link>
-                <button className="flex-1 sm:flex-none bg-brand-gold text-white font-label-caps text-label-caps uppercase px-5 py-3 hover:bg-on-surface-variant transition-colors duration-300 shadow-sm tracking-widest whitespace-nowrap">
-                  Book
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  title="Online reservations are not yet available"
+                  className="flex-1 sm:flex-none bg-brand-gold/60 text-white font-label-caps text-label-caps uppercase px-5 py-3 shadow-sm tracking-widest whitespace-nowrap cursor-not-allowed"
+                >
+                  Booking Soon
                 </button>
               </div>
             </div>

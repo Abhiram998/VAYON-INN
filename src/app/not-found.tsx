@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <main className="flex-grow flex flex-col items-center justify-center text-center px-margin-mobile py-24">
+    <div className="flex-grow flex flex-col items-center justify-center text-center px-margin-mobile py-24">
       <span className="font-label-caps text-label-caps text-brand-gold uppercase tracking-[0.2em] mb-6">Error</span>
       <h1 className="font-display-lg text-display-lg text-primary mb-4">404</h1>
       <h2 className="font-headline-md text-headline-md text-on-surface mb-6">Page Not Found</h2>
@@ -15,6 +15,6 @@ export default function NotFound() {
       >
         Return Home
       </Link>
-    </main>
+    </div>
   );
 }

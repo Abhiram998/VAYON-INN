@@ -79,7 +79,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <main className="w-full">
+      <div className="w-full">
         {/* Hero Image */}
         <section className="w-full relative h-[50vh] md:h-[60vh] overflow-hidden">
           <Image
@@ -156,7 +156,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
             </ScrollReveal>
           </ScrollReveal>
         </div>
-      </main>
+      </div>
     </>
   );
 }

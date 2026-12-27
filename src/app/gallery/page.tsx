@@ -48,7 +48,7 @@ const galleryImages = [
 
 export default function GalleryPage() {
   return (
-    <main className="w-full max-w-[var(--spacing-container-max)] mx-auto pb-section-gap">
+    <div className="w-full max-w-[var(--spacing-container-max)] mx-auto pb-section-gap">
       {/* Gallery Header */}
       <section className="px-margin-mobile md:px-margin-desktop pt-8 md:pt-16 pb-16">
         <ScrollReveal>
@@ -100,6 +100,6 @@ export default function GalleryPage() {
           </button>
         </ScrollReveal>
       </section>
-    </main>
+    </div>
   );
 }

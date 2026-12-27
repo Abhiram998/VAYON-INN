@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function DiscoverPage() {
   return (
-    <main className="w-full pb-16 md:pb-24">
+    <div className="w-full pb-16 md:pb-24">
       <DiscoverJsonLd />
 
       {/* Page Header */}
@@ -40,6 +40,6 @@ export default function DiscoverPage() {
       <section className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
         <DiscoverTabs />
       </section>
-    </main>
+    </div>
   );
 }

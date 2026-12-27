@@ -4,7 +4,7 @@ import { hotelConfig } from "@/data/hotel";
 export default function Footer() {
   return (
     <footer className="bg-charcoal w-full py-16 md:py-24 border-t border-brand-gold/20 mt-auto">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-gutter px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-gutter px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
         <div className="md:col-span-1 mb-4 md:mb-0">
           <Link href="/" className="block mb-6">
             <span className="font-display-lg text-headline-md tracking-tighter gold-shimmer block">
@@ -46,24 +46,6 @@ export default function Footer() {
             className="font-body-md text-body-md text-white/60 hover:text-brand-gold underline-offset-4 hover:underline transition-colors duration-300"
           >
             Contact
-          </Link>
-        </div>
-
-        <div className="flex flex-col space-y-4">
-          <p className="font-label-caps text-label-caps text-brand-gold uppercase tracking-widest mb-2">
-            Legal
-          </p>
-          <Link
-            href="/privacy"
-            className="font-body-md text-body-md text-white/60 hover:text-brand-gold underline-offset-4 hover:underline transition-colors duration-300"
-          >
-            Privacy Policy
-          </Link>
-          <Link
-            href="/terms"
-            className="font-body-md text-body-md text-white/60 hover:text-brand-gold underline-offset-4 hover:underline transition-colors duration-300"
-          >
-            Terms of Service
           </Link>
         </div>
 

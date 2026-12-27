@@ -96,7 +96,7 @@ export default async function RoomDetailsPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       {/* Main Content Canvas */}
-      <main className="w-full">
+      <div className="w-full">
         {/* Hero Gallery (Bleed Layout) */}
         <section className="w-full relative h-[614px] md:h-[819px] mb-16 md:mb-section-gap overflow-hidden">
           <Image
@@ -223,15 +223,17 @@ export default async function RoomDetailsPage({ params }: Props) {
                 {/* Dates */}
                 <div className="grid grid-cols-2 gap-4">
                   <div className="border-b border-outline hover:border-brand-gold/40 transition-colors pb-2">
-                    <label className="font-label-caps text-label-caps text-on-surface-variant block mb-2 uppercase">Check-In</label>
+                    <label htmlFor="room-detail-check-in" className="font-label-caps text-label-caps text-on-surface-variant block mb-2 uppercase">Check-In</label>
                     <input
+                      id="room-detail-check-in"
                       type="date"
                       className="w-full bg-transparent border-none p-0 font-body-md text-body-md text-primary focus:ring-0 cursor-pointer outline-none"
                     />
                   </div>
                   <div className="border-b border-outline hover:border-brand-gold/40 transition-colors pb-2">
-                    <label className="font-label-caps text-label-caps text-on-surface-variant block mb-2 uppercase">Check-Out</label>
+                    <label htmlFor="room-detail-check-out" className="font-label-caps text-label-caps text-on-surface-variant block mb-2 uppercase">Check-Out</label>
                     <input
+                      id="room-detail-check-out"
                       type="date"
                       className="w-full bg-transparent border-none p-0 font-body-md text-body-md text-primary focus:ring-0 cursor-pointer outline-none"
                     />
@@ -239,22 +241,28 @@ export default async function RoomDetailsPage({ params }: Props) {
                 </div>
                 {/* Guests */}
                 <div className="border-b border-outline hover:border-brand-gold/40 transition-colors pb-2">
-                  <label className="font-label-caps text-label-caps text-on-surface-variant block mb-2 uppercase">Guests</label>
-                  <select className="w-full bg-transparent border-none p-0 font-body-md text-body-md text-primary focus:ring-0 cursor-pointer outline-none appearance-none">
-                    <option>2 Adults, 0 Children</option>
-                    <option>1 Adult, 0 Children</option>
-                    <option>2 Adults, 1 Child</option>
+                  <label htmlFor="room-detail-guests" className="font-label-caps text-label-caps text-on-surface-variant block mb-2 uppercase">Guests</label>
+                  <select
+                    id="room-detail-guests"
+                    defaultValue="2-0"
+                    className="w-full bg-transparent border-none p-0 font-body-md text-body-md text-primary focus:ring-0 cursor-pointer outline-none appearance-none"
+                  >
+                    <option value="2-0">2 Adults, 0 Children</option>
+                    <option value="1-0">1 Adult, 0 Children</option>
+                    <option value="2-1">2 Adults, 1 Child</option>
                   </select>
                 </div>
                 <button
                   type="button"
-                  className="w-full bg-brand-gold text-white font-label-caps text-label-caps py-4 mt-8 uppercase tracking-widest hover:bg-surface-tint transition-colors"
+                  disabled
+                  aria-disabled="true"
+                  className="w-full bg-brand-gold/60 text-white font-label-caps text-label-caps py-4 mt-8 uppercase tracking-widest cursor-not-allowed"
                 >
-                  Reserve Suite
+                  Booking Coming Soon
                 </button>
               </form>
-              <div className="mt-6 text-center">
-                <span className="font-body-md text-body-md text-on-surface-variant text-sm">Free cancellation until 48 hours prior</span>
+              <div className="mt-4 text-center">
+                <span className="font-body-md text-on-surface-variant text-xs">Online reservations are not yet available.</span>
               </div>
             </div>
           </div>
@@ -278,7 +286,7 @@ export default async function RoomDetailsPage({ params }: Props) {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

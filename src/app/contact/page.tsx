@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="w-full max-w-[var(--spacing-container-max)] mx-auto pb-section-gap">
+    <div className="w-full max-w-[var(--spacing-container-max)] mx-auto pb-section-gap">
       <section className="px-margin-mobile md:px-margin-desktop pt-8 md:pt-16 mb-section-gap">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* Contact Info & Map */}
@@ -151,6 +151,6 @@ export default function ContactPage() {
           </ScrollReveal>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

@@ -16,51 +16,67 @@ export default function RoomsPage() {
           </p>
         </ScrollReveal>
 
-        {/* Glassmorphism Booking Bar */}
-        <ScrollReveal className="bg-surface/70 backdrop-blur-xl border border-outline-variant/30 rounded-lg p-6 md:p-8 grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row gap-6 lg:gap-gutter items-end shadow-sm relative z-10">
-          <div className="w-full">
-            <label className="block font-label-caps text-label-caps uppercase text-on-surface-variant mb-2 tracking-widest">
-              Check In
-            </label>
-            <div className="border-b border-outline-variant focus-within:border-brand-gold transition-colors flex items-center py-2">
-              <span className="material-symbols-outlined text-brand-gold/50 mr-2" style={{ fontVariationSettings: "'FILL' 0" }}>calendar_today</span>
-              <input
-                type="date"
-                className="w-full bg-transparent border-none p-0 focus:ring-0 font-body-md text-body-md text-primary outline-none"
-              />
+        {/* Glassmorphism Stay Planning Bar */}
+        <ScrollReveal className="bg-surface/70 backdrop-blur-xl border border-outline-variant/30 rounded-lg p-6 md:p-8 shadow-sm relative z-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row gap-6 lg:gap-gutter items-end">
+            <div className="w-full">
+              <label htmlFor="rooms-check-in" className="block font-label-caps text-label-caps uppercase text-on-surface-variant mb-2 tracking-widest">
+                Check In
+              </label>
+              <div className="border-b border-outline-variant focus-within:border-brand-gold transition-colors flex items-center py-2">
+                <span className="material-symbols-outlined text-brand-gold/50 mr-2" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">calendar_today</span>
+                <input
+                  id="rooms-check-in"
+                  type="date"
+                  className="w-full bg-transparent border-none p-0 focus:ring-0 font-body-md text-body-md text-primary outline-none"
+                />
+              </div>
+            </div>
+            <div className="w-full">
+              <label htmlFor="rooms-check-out" className="block font-label-caps text-label-caps uppercase text-on-surface-variant mb-2 tracking-widest">
+                Check Out
+              </label>
+              <div className="border-b border-outline-variant focus-within:border-brand-gold transition-colors flex items-center py-2">
+                <span className="material-symbols-outlined text-brand-gold/50 mr-2" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">calendar_today</span>
+                <input
+                  id="rooms-check-out"
+                  type="date"
+                  className="w-full bg-transparent border-none p-0 focus:ring-0 font-body-md text-body-md text-primary outline-none"
+                />
+              </div>
+            </div>
+            <div className="w-full">
+              <label htmlFor="rooms-guests" className="block font-label-caps text-label-caps uppercase text-on-surface-variant mb-2 tracking-widest">
+                Guests
+              </label>
+              <div className="border-b border-outline-variant focus-within:border-brand-gold transition-colors flex items-center py-2">
+                <span className="material-symbols-outlined text-brand-gold/50 mr-2" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">person</span>
+                <select
+                  id="rooms-guests"
+                  defaultValue="2"
+                  className="w-full bg-transparent border-none p-0 focus:ring-0 font-body-md text-body-md text-primary appearance-none outline-none"
+                >
+                  <option value="1">1 Guest</option>
+                  <option value="2">2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4+ Guests</option>
+                </select>
+              </div>
+            </div>
+            <div className="w-full sm:col-span-2 lg:col-span-1 lg:w-auto flex lg:shrink-0 gap-4 mt-4 lg:mt-0">
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="w-full bg-brand-gold/60 text-white font-label-caps text-label-caps uppercase px-6 py-4 cursor-not-allowed tracking-widest"
+              >
+                Booking Coming Soon
+              </button>
             </div>
           </div>
-          <div className="w-full">
-            <label className="block font-label-caps text-label-caps uppercase text-on-surface-variant mb-2 tracking-widest">
-              Check Out
-            </label>
-            <div className="border-b border-outline-variant focus-within:border-brand-gold transition-colors flex items-center py-2">
-              <span className="material-symbols-outlined text-brand-gold/50 mr-2" style={{ fontVariationSettings: "'FILL' 0" }}>calendar_today</span>
-              <input
-                type="date"
-                className="w-full bg-transparent border-none p-0 focus:ring-0 font-body-md text-body-md text-primary outline-none"
-              />
-            </div>
-          </div>
-          <div className="w-full">
-            <label className="block font-label-caps text-label-caps uppercase text-on-surface-variant mb-2 tracking-widest">
-              Guests
-            </label>
-            <div className="border-b border-outline-variant focus-within:border-brand-gold transition-colors flex items-center py-2">
-              <span className="material-symbols-outlined text-brand-gold/50 mr-2" style={{ fontVariationSettings: "'FILL' 0" }}>person</span>
-              <select className="w-full bg-transparent border-none p-0 focus:ring-0 font-body-md text-body-md text-primary appearance-none outline-none">
-                <option>1 Guest</option>
-                <option selected>2 Guests</option>
-                <option>3 Guests</option>
-                <option>4+ Guests</option>
-              </select>
-            </div>
-          </div>
-          <div className="w-full sm:col-span-2 lg:col-span-1 lg:w-auto flex lg:shrink-0 gap-4 mt-4 lg:mt-0">
-            <button className="w-full bg-brand-gold text-white font-label-caps text-label-caps uppercase px-6 py-4 hover:bg-on-surface-variant transition-colors duration-300 tracking-widest">
-              Check Availability
-            </button>
-          </div>
+          <p className="mt-4 text-xs text-on-surface-variant">
+            Online reservations are not yet available. You can explore room details below.
+          </p>
         </ScrollReveal>
       </section>
 

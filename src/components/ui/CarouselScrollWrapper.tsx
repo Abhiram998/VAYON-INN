@@ -39,13 +39,14 @@ export default function CarouselScrollWrapper({ children, className = "" }: Caro
   };
 
   return (
-    <div className={`relative w-full group ${className}`}>
+    <div className={`relative w-full min-w-0 max-w-full group ${className}`}>
       {/* Left Navigation Arrow (Hidden on mobile) */}
       <button
+        type="button"
         onClick={() => scroll("left")}
         disabled={!canScrollLeft}
-        className={`absolute -left-4 md:-left-6 lg:-left-8 top-[156px] lg:top-[175px] -translate-y-1/2 z-50 w-12 h-12 rounded-full border border-brand-gold/50 bg-surface/80 backdrop-blur-sm hidden md:flex items-center justify-center text-brand-gold transition-all duration-300 hover:bg-brand-gold hover:text-white shadow-md disabled:opacity-0 disabled:pointer-events-none ${
-          !canScrollLeft ? "opacity-0" : "opacity-0 group-hover:opacity-100"
+        className={`absolute left-2 lg:-left-6 top-[156px] lg:top-[175px] -translate-y-1/2 z-40 w-12 h-12 rounded-full border border-brand-gold/50 bg-surface/90 backdrop-blur-sm hidden md:flex items-center justify-center text-brand-gold transition-all duration-300 hover:bg-brand-gold hover:text-white focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-brand-gold shadow-md disabled:opacity-0 disabled:pointer-events-none ${
+          !canScrollLeft ? "opacity-0" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
         }`}
         aria-label="Scroll left"
       >
@@ -54,10 +55,11 @@ export default function CarouselScrollWrapper({ children, className = "" }: Caro
 
       {/* Right Navigation Arrow (Hidden on mobile) */}
       <button
+        type="button"
         onClick={() => scroll("right")}
         disabled={!canScrollRight}
-        className={`absolute -right-4 md:-right-6 lg:-right-8 top-[156px] lg:top-[175px] -translate-y-1/2 z-50 w-12 h-12 rounded-full border border-brand-gold/50 bg-surface/80 backdrop-blur-sm hidden md:flex items-center justify-center text-brand-gold transition-all duration-300 hover:bg-brand-gold hover:text-white shadow-md disabled:opacity-0 disabled:pointer-events-none ${
-          !canScrollRight ? "opacity-0" : "opacity-0 group-hover:opacity-100"
+        className={`absolute right-2 lg:-right-6 top-[156px] lg:top-[175px] -translate-y-1/2 z-40 w-12 h-12 rounded-full border border-brand-gold/50 bg-surface/90 backdrop-blur-sm hidden md:flex items-center justify-center text-brand-gold transition-all duration-300 hover:bg-brand-gold hover:text-white focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-brand-gold shadow-md disabled:opacity-0 disabled:pointer-events-none ${
+          !canScrollRight ? "opacity-0" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"
         }`}
         aria-label="Scroll right"
       >
@@ -68,7 +70,7 @@ export default function CarouselScrollWrapper({ children, className = "" }: Caro
       <div
         ref={scrollContainerRef}
         onScroll={updateScrollButtons}
-        className="flex overflow-x-auto snap-x snap-mandatory gap-6 md:gap-8 pb-8 pt-4 hide-scrollbar"
+        className="flex w-full min-w-0 overflow-x-auto snap-x snap-mandatory gap-6 md:gap-8 pb-8 pt-4 hide-scrollbar"
       >
         {children}
       </div>
