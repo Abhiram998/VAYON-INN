@@ -7,7 +7,7 @@ import RoomCard from "@/components/ui/RoomCard";
 import CarouselScrollWrapper from "@/components/ui/CarouselScrollWrapper";
 import { rooms, TOTAL_PHYSICAL_ROOMS, TOTAL_ROOM_CATEGORIES } from "@/data/rooms";
 import { getCanonicalUrl, hotelConfig } from "@/data/hotel";
-import { topPlaces } from "@/data/discover";
+import { featuredHomeDestinations } from "@/data/discover";
 
 export const metadata: Metadata = {
   title: `${hotelConfig.name} | ${hotelConfig.brand}`,
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const featuredDestinations = topPlaces.slice(0, 6);
+  const featuredDestinations = featuredHomeDestinations;
 
   return (
     <>
@@ -242,21 +242,29 @@ export default function Home() {
           Explore Kochi
         </h3>
         <p className="font-body-md text-body-md text-on-surface-variant font-light max-w-2xl mb-12">
-          Selected landmarks and experiences across Kochi. Updated road distances from {hotelConfig.location.locality} are being verified.
+          Selected landmarks and shopping destinations across Kochi with approximate road distances from {hotelConfig.location.locality} (excluding live traffic).
         </p>
         <div className="mt-8 w-full min-w-0">
           <CarouselScrollWrapper>
             {featuredDestinations.map((dest) => (
               <div key={dest.id} className="snap-start shrink-0 w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333333%-1.333333rem)]">
                 <Link href={`/discover/${dest.slug}`} className="group block h-full">
-                  <div className="relative aspect-[4/3] overflow-hidden mb-4 rounded-sm bg-surface-dim">
-                    <Image
-                      src={dest.image}
-                      alt={`${dest.name} in Kochi`}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-700"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                    />
+                  <div className="relative aspect-[4/3] overflow-hidden mb-4 rounded-sm bg-surface-container-high border border-outline-variant/30">
+                    {dest.image ? (
+                      <Image
+                        src={dest.image.src}
+                        alt={dest.image.alt}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-700"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="material-symbols-outlined text-4xl text-brand-gold" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">
+                          {dest.icon}
+                        </span>
+                      </div>
+                    )}
                   </div>
                   <h4 className="font-headline-md text-lg md:text-xl text-on-surface mb-1.5 group-hover:text-brand-gold transition-colors">
                     {dest.name}
@@ -264,14 +272,16 @@ export default function Home() {
                   <p className="font-body-md text-sm text-on-surface-variant mb-2 line-clamp-2">
                     {dest.description}
                   </p>
-                  {dest.locationVerificationStatus === "verified" && dest.distance ? (
-                    <p className="font-label-caps text-label-caps text-brand-gold/70 uppercase tracking-widest">
-                      {dest.distance}
-                      {dest.travelTime ? ` · ${dest.travelTime}` : ""}
+                  {dest.roadDistanceKm !== null ? (
+                    <p className="font-label-caps text-label-caps text-brand-gold uppercase tracking-widest">
+                      ~{dest.roadDistanceKm} km by road
+                      {dest.estimatedDriveMinutes !== null
+                        ? ` · ~${dest.estimatedDriveMinutes} min`
+                        : ""}
                     </p>
                   ) : (
-                    <p className="font-label-caps text-label-caps text-brand-gold/70 uppercase tracking-widest">
-                      Explore details
+                    <p className="font-label-caps text-label-caps text-brand-gold uppercase tracking-widest">
+                      {dest.straightLineDistanceKm} km straight-line
                     </p>
                   )}
                 </Link>

@@ -1,31 +1,34 @@
-import { topPlaces, topActivities } from "@/data/discover";
+import { allDiscoverItems } from "@/data/discover";
 import { getCanonicalUrl, hotelConfig } from "@/data/hotel";
 import type { DiscoverItem } from "@/types/discover";
 import { serializeJsonLd } from "@/lib/jsonld";
 
-function toTouristAttractionSchema(item: DiscoverItem) {
+function toSchemaItem(item: DiscoverItem) {
   return {
-    "@type": "TouristAttraction",
+    "@type": item.schemaType,
     name: item.name,
     description: item.description,
     url: getCanonicalUrl(`/discover/${item.slug}`),
-    touristType: item.category === "place" ? "Sightseeing" : "Cultural",
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: item.coordinates.latitude,
+      longitude: item.coordinates.longitude,
+    },
+    ...(item.image ? { image: getCanonicalUrl(item.image.src) } : {}),
   };
 }
 
 export default function DiscoverJsonLd() {
-  const items = [...topPlaces, ...topActivities];
-
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `Discover Kochi — Destinations near ${hotelConfig.name}`,
-    description: `Curated tourist attractions and experiences across Kochi for guests of ${hotelConfig.name}, ${hotelConfig.location.locality}, ${hotelConfig.location.city}.`,
-    numberOfItems: items.length,
-    itemListElement: items.map((item, index) => ({
+    name: `Discover Kochi — Local Guide from ${hotelConfig.name}`,
+    description: `Verified heritage landmarks, shopping, transit hubs, and hospitals near ${hotelConfig.name}, ${hotelConfig.location.locality}, ${hotelConfig.location.city}.`,
+    numberOfItems: allDiscoverItems.length,
+    itemListElement: allDiscoverItems.map((item, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      item: toTouristAttractionSchema(item),
+      item: toSchemaItem(item),
     })),
   };
 

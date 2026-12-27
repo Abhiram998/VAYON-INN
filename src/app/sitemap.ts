@@ -1,14 +1,18 @@
 import type { MetadataRoute } from "next";
 import { getCanonicalUrl } from "@/data/hotel";
 import { rooms } from "@/data/rooms";
+import { allDiscoverItems } from "@/data/discover";
 
 /**
  * Generates sitemap using confirmed production domain (https://nine9hotels.com).
- * Only legitimate, verified-slug indexable routes are included.
- * Discover detail pages remain excluded until Stage 3 location/photo verification.
+ * Only verified, indexable routes are included.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
+  const staticRoutes: {
+    path: string;
+    priority: number;
+    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  }[] = [
     { path: "/", priority: 1, changeFrequency: "weekly" },
     { path: "/rooms", priority: 0.9, changeFrequency: "weekly" },
     { path: "/discover", priority: 0.8, changeFrequency: "monthly" },
@@ -22,6 +26,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
+  const discoverRoutes: MetadataRoute.Sitemap = allDiscoverItems
+    .filter((item) => item.locationVerificationStatus === "verified")
+    .map((item) => ({
+      url: getCanonicalUrl(`/discover/${item.slug}`),
+      changeFrequency: "monthly",
+      priority: item.category === "place" ? 0.75 : 0.65,
+    }));
+
   return [
     ...staticRoutes.map((route) => ({
       url: getCanonicalUrl(route.path),
@@ -29,5 +41,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: route.priority,
     })),
     ...roomRoutes,
+    ...discoverRoutes,
   ];
 }

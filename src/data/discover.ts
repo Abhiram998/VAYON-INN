@@ -1,398 +1,889 @@
 /**
- * Discover — Destinations, Activities & Transit data for VAYON INN.
+ * Verified Discover Kochi guide for VAYON INN — By Nine9 Hotels.
  *
- * Legacy reference location (Ponekkara / Edappally) replaced in Stage 2.
- * Current hotel locality: Vennala, Kochi, Kerala, India — 682028
- * See src/data/hotel.ts for the single source of truth.
- * Destination entries below remain pending Stage 3 verification and migration.
- *
- * IMPORTANT:
- * - Distances and travel times are manually curated approximations, NOT live API results.
- * - Opening hours labeled "verify" are best-effort and may change.
- * - Image URLs are temporary Unsplash placeholders — replace with self-hosted assets
- *   under /public/images/discover/[slug].jpg before production.
+ * Origin reference pin: Vennala, Kochi, Kerala, India — 682028
+ * Coordinates: 9.992394, 76.320299 (see src/data/hotel.ts).
+ * Distances:
+ * - Straight-line distance computed with Haversine formula from Vennala pin.
+ * - Road distance & approximate drive time fetched via OpenStreetMap / OSRM routing (excl. live traffic).
+ * Photos:
+ * - Self-hosted CC/PD Wikimedia Commons WebP assets under /public/images/discover/.
+ * - Essential healthcare venues use clean image-free cards where no licensed Commons photo was verified.
+ * Last verified: 2026-12-27.
  */
 
 import type { DiscoverItem } from "@/types/discover";
 export type { DiscoverItem };
 
-// ---------------------------------------------------------------------------
-// Helper to build Google Maps search URLs
-// ---------------------------------------------------------------------------
-function mapsUrl(query: string): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query + ' Kochi')}`;
-}
-
-// ---------------------------------------------------------------------------
-// 1. TOP PLACES TO VISIT IN KOCHI (10)
-// ---------------------------------------------------------------------------
-export const topPlaces: DiscoverItem[] = [
-  {
-    id: 'p1',
-    name: 'Fort Kochi',
-    category: 'place',
-    description: 'A captivating blend of medieval Portugal, Holland, and an English village grafted onto the Malabar Coast. Stroll through the cobblestone streets lined with centuries-old trees, vibrant art galleries, and colonial architecture. Allow the scent of aged spice warehouses and freshly brewed local coffee to envelop you as you step back in time in this beautifully preserved coastal settlement.',
-    distance: '~23 km',
-    travelTime: '~40 min drive',
-    hours: 'Open 24 hours (neighborhood)',
-    bestTime: 'Morning or late afternoon',
-    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Fort Kochi'),
-    slug: 'fort-kochi',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'p2',
-    name: 'Chinese Fishing Nets',
-    category: 'place',
-    description: "These majestic cantilevered fishing nets, believed to have been introduced by the legendary explorer Zheng He, stand like giant sentinels along the Fort Kochi shoreline. As the sun begins its descent, casting a golden hue over the Arabian Sea, witness the rhythmic, synchronized dance of the local fishermen lowering the teak wood frames into the waters—an enduring symbol of Kochi's maritime legacy.",
-    distance: '~23 km',
-    travelTime: '~40 min drive',
-    hours: 'Open 24 hours',
-    bestTime: 'Sunset, 4–6 PM',
-    image: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Chinese Fishing Nets Fort Kochi'),
-    slug: 'chinese-fishing-nets',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'p3',
-    name: 'Mattancherry Palace',
-    category: 'place',
-    description: 'Also known as the Dutch Palace, this 16th-century architectural marvel houses some of the most exquisite, vivid Kerala murals in existence. The intricate frescoes depict Hindu temple art, epics, and royal artifacts with an unprecedented level of detail and color preservation. It stands as a profound testament to the opulent history and artistic brilliance of the Kochi royal lineage.',
-    distance: '~25 km',
-    travelTime: '~45 min drive',
-    hours: '10 AM – 5 PM, closed Fri',
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Mattancherry Palace Dutch Palace'),
-    slug: 'mattancherry-palace',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'p4',
-    name: 'Jew Town & Paradesi Synagogue',
-    category: 'place',
-    description: 'Wander through the antique-lined lanes of Jew Town, where the air is thick with the aroma of exotic spices and history. At its heart lies the Paradesi Synagogue, one of the oldest active synagogues in the Commonwealth. Marvel at the hand-painted, willow-pattern floor tiles from Canton, the Belgian glass chandeliers, and the profound silence that permeates this sacred, time-honored sanctuary.',
-    distance: '~25 km',
-    travelTime: '~45 min drive',
-    hours: '10 AM – 12 PM & 3 – 5 PM, closed Fri–Sat',
-    image: 'https://images.unsplash.com/photo-1514222134-b57cbb8ce073?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Paradesi Synagogue Jew Town'),
-    slug: 'jew-town-paradesi-synagogue',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'p5',
-    name: 'St. Francis Church',
-    category: 'place',
-    description: "Steeped in quiet reverence, St. Francis Church holds the distinction of being the oldest European church in India, constructed in 1503. Its austere, unadorned facade belies a profound historical significance, serving as the original burial site of the legendary explorer Vasco da Gama. A sanctuary of peace, the church's ancient timber-framed roof echoes with centuries of solemn prayer.",
-    distance: '~23 km',
-    travelTime: '~40 min drive',
-    hours: '9 AM – 6 PM daily',
-    image: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('St Francis Church Fort Kochi'),
-    slug: 'st-francis-church',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'p6',
-    name: 'Santa Cruz Basilica',
-    category: 'place',
-    description: 'A triumph of Indo-Romano-Gothic architecture, the Santa Cruz Basilica is a breathtaking heritage edifice known for its soaring spires, stunning stained glass windows, and meticulously painted canvas ceiling murals. The hushed interior, illuminated by the soft glow of natural light filtering through the colored glass, offers an atmosphere of profound serenity and architectural grandeur.',
-    distance: '~23 km',
-    travelTime: '~40 min drive',
-    hours: '9 AM – 6 PM daily',
-    image: 'https://images.unsplash.com/photo-1585128792020-803d29415281?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Santa Cruz Basilica Fort Kochi'),
-    slug: 'santa-cruz-basilica',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'p7',
-    name: 'Marine Drive',
-    category: 'place',
-    description: 'A scenic, bustling promenade that frames the edge of the city against the tranquil expanse of the backwaters. Popular for evening strolls, Marine Drive offers panoramic, sweeping views of the harbor and passing ships. As twilight descends, the glittering city skyline reflects perfectly upon the water, creating a mesmerizing backdrop for a leisurely evening boat ride or a peaceful walk.',
-    distance: '~9 km',
-    travelTime: '~20 min drive',
-    hours: 'Open 24 hours',
-    bestTime: 'Sunset',
-    image: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Marine Drive Kochi'),
-    slug: 'marine-drive',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'p8',
-    name: 'Cherai Beach',
-    category: 'place',
-    description: 'An idyllic coastal haven where the tranquil emerald backwaters meet the rolling waves of the Arabian Sea. Located just north of the city, Cherai Beach offers a serene, pristine escape from the urban tempo. Walk along the golden sands lined with swaying palms, and indulge in a moment of pure, uninterrupted coastal tranquility.',
-    distance: '~21 km',
-    travelTime: '~40 min drive',
-    hours: 'Open 24 hours, lifeguards ~9 AM – 6 PM',
-    bestTime: 'Early morning or late afternoon',
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Cherai Beach'),
-    slug: 'cherai-beach',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'p9',
-    name: 'Bolgatty Palace & Island',
-    category: 'place',
-    description: 'Set upon a lush, verdant island, this meticulously restored Dutch-era palace exudes colonial elegance. Surrounded by manicured gardens, expansive lawns, and a tranquil golf course, Bolgatty Island offers an atmosphere of refined exclusion. It is a picturesque sanctuary that captures the grandeur of a bygone era, perfectly framed by the surrounding waters.',
-    distance: '~11 km',
-    travelTime: '~25 min drive',
-    hours: 'Grounds ~9 AM – 6 PM',
-    image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Bolgatty Palace'),
-    slug: 'bolgatty-palace',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'p10',
-    name: 'Hill Palace, Tripunithura',
-    category: 'place',
-    description: "Spread across 54 acres of terraced land, Kerala's largest archaeological museum is housed in the opulent former residence of the Kochi royal family. The expansive complex features dozens of traditional buildings, deer parks, and ancient artifacts, offering an immersive, majestic journey into the sovereign heritage and cultural wealth of the region.",
-    distance: '~27 km',
-    travelTime: '~50 min drive',
-    hours: '9 AM – 4:30 PM, closed Mon',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Hill Palace Museum Tripunithura'),
-    slug: 'hill-palace',
-    locationVerificationStatus: 'requires_verification',
-  },
-];
-
-// ---------------------------------------------------------------------------
-// 2. TOP ACTIVITIES IN KOCHI (10)
-// ---------------------------------------------------------------------------
-export const topActivities: DiscoverItem[] = [
-  {
-    id: 'a1',
-    name: 'Backwater Houseboat Day Cruise',
-    category: 'activity',
-    description: 'Embark on a deeply tranquil journey through the intricate network of Kerala’s backwater canals aboard a traditional, hand-crafted wooden houseboat. Glide silently past emerald paddy fields, swaying palms, and quiet village life. This curated experience, complete with an authentic local lunch prepared on board, offers an unparalleled immersion into the gentle, unhurried rhythm of the backwaters.',
-    distance: '~45–60 min to nearest jetty',
-    travelTime: '~45–60 min drive',
-    hours: 'Day cruises typically 9 AM – 4 PM',
-    icon: 'directions_boat',
-    image: 'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Alleppey Houseboat Jetty'),
-    slug: 'backwater-houseboat',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'a2',
-    name: 'Kathakali & Kalaripayattu Show',
-    category: 'activity',
-    description: 'Witness the visceral power and vibrant artistry of Kerala’s classical heritage. Kathakali, a profoundly expressive dance-drama featuring elaborate makeup and sweeping gestures, pairs flawlessly with the lightning-fast acrobatics of Kalaripayattu, one of the world’s oldest martial arts. This captivating evening performance in a specialized Fort Kochi theatre is an unforgettable cultural spectacle.',
-    distance: '~23 km',
-    travelTime: '~40 min drive',
-    hours: 'Evening shows typically 5 – 8:30 PM',
-    icon: 'theater_comedy',
-    image: 'https://images.unsplash.com/photo-1582560475093-ba66accbc424?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Kerala Kathakali Centre Fort Kochi'),
-    slug: 'kathakali-kalaripayattu',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'a3',
-    name: 'Heritage Walking Tour',
-    category: 'activity',
-    description: 'Step into a living museum with a guided, immersive walk through the storied streets of Jew Town and Mattancherry. Let an expert local guide lead you past centuries-old spice warehouses, eclectic antique shops, and fading colonial facades. This intimate tour reveals the hidden narratives, architectural nuances, and rich multicultural tapestry that define historic Kochi.',
-    distance: '~25 km',
-    travelTime: '~45 min drive',
-    hours: 'Morning & evening slots, ~2–3 hrs',
-    icon: 'hiking',
-    image: 'https://images.unsplash.com/photo-1569949381669-ecf31ae8c60f?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Jew Town Mattancherry'),
-    slug: 'heritage-walking-tour',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'a4',
-    name: 'Sunset Harbour Cruise',
-    category: 'activity',
-    description: 'Experience the magic of the Malabar Coast at golden hour. Set sail across the serene harbor as the setting sun casts a brilliant, fiery glow over the water, silhouetting the iconic Chinese fishing nets and Willingdon Island. This elegant, leisurely boat ride offers a breathtaking, unobstructed vantage point of the city transitioning into twilight.',
-    distance: '~23 km',
-    travelTime: '~40 min drive',
-    hours: 'Departs ~4:30 – 5:30 PM',
-    bestTime: 'Sunset',
-    icon: 'sailing',
-    image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Kochi Harbour Cruise'),
-    slug: 'sunset-harbour-cruise',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'a5',
-    name: 'Ayurvedic Spa & Wellness',
-    category: 'activity',
-    description: 'Surrender to absolute relaxation with traditional Ayurvedic wellness therapies, rooted in thousands of years of ancient Indian healing. From deeply restorative, warm herbal oil massages to holistic rejuvenation treatments, our partnered, certified spa centers provide a serene sanctuary to balance the mind, restore the body, and elevate the spirit.',
-    distance: 'Varies by venue',
-    travelTime: 'Varies',
-    hours: 'Typically 9 AM – 8 PM',
-    icon: 'spa',
-    image: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Ayurvedic Spa Kochi'),
-    slug: 'ayurvedic-spa',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'a6',
-    name: 'Water Sports at Bolgatty',
-    category: 'activity',
-    description: 'For those seeking an exhilarating contrast to the city’s historic calm, the waters surrounding Bolgatty Island offer premium aquatic adventure. Glide across the scenic backwaters on a jet-ski, embark on a guided kayaking expedition, or enjoy a spirited banana boat ride. It’s an energetic, refreshing way to experience the natural beauty of the Kochi estuary.',
-    distance: '~11 km',
-    travelTime: '~25 min drive',
-    hours: 'Typically 9 AM – 5:30 PM',
-    icon: 'kayaking',
-    image: 'https://images.unsplash.com/photo-1530870110042-98b2cb110834?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Bolgatty Water Sports'),
-    slug: 'bolgatty-water-sports',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'a7',
-    name: 'Spice Market Tour & Tasting',
-    category: 'activity',
-    description: "Delve into the sensory epicenter of Kochi's legendary spice trade. Navigate the narrow, aromatic corridors of Broadway and Jew Town, where sacks of cardamom, pepper, and cloves have been traded for generations. This guided tasting session demystifies the region's prized botanicals, offering an authentic, flavorful connection to Kerala's culinary soul.",
-    distance: '~25 km',
-    travelTime: '~45 min drive',
-    hours: '9 AM – 7 PM (market hours)',
-    icon: 'local_florist',
-    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Spice Market Broadway Ernakulam'),
-    slug: 'spice-market-tour',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'a8',
-    name: 'Shopping at Lulu Mall',
-    category: 'activity',
-    description: "Step into the modern pulse of the city at one of India's most expansive and luxurious retail destinations. Located conveniently at Edappally Junction, Lulu Mall offers an unparalleled, cosmopolitan shopping experience. Featuring premier international brands, fine dining, and world-class entertainment, it provides a sophisticated retreat for the discerning shopper.",
-    distance: '~2 km',
-    travelTime: '~5–10 min drive',
-    hours: '10 AM – 10 PM daily',
-    icon: 'local_mall',
-    image: 'https://images.unsplash.com/photo-1581417478175-a9ef18f210c2?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Lulu Mall Edappally'),
-    slug: 'lulu-mall',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'a9',
-    name: 'Elephant Sanctuary Day Trip',
-    category: 'activity',
-    description: 'Venture beyond the city to the lush, riverside environs of the Kodanad Elephant Sanctuary. This exclusive, full-day excursion allows you to respectfully observe and interact with rescued gentle giants. Participate in supervised feeding and bathing rituals along the riverbank, forging a memorable, humbling connection with nature’s most majestic creatures.',
-    distance: '~40 km',
-    travelTime: '~1 hr 15 min drive',
-    hours: '9 AM – 5 PM',
-    icon: 'forest',
-    image: 'https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Kodanad Elephant Sanctuary'),
-    slug: 'elephant-sanctuary',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 'a10',
-    name: 'Kerala Seafood & Café Trail',
-    category: 'activity',
-    description: "Embark on a curated gastronomic journey through Fort Kochi's celebrated culinary landscape. From savoring the complex, fiery spices of traditional Kerala seafood curries to relaxing in the bohemian ambiance of legendary establishments like the Kashi Art Café. This trail is an elegant exploration of the flavors and artistic spirit that define contemporary Kochi.",
-    distance: '~23 km',
-    travelTime: '~40 min drive',
-    hours: 'Most cafés 8 AM – 8 PM',
-    icon: 'restaurant',
-    image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Kashi Art Cafe Fort Kochi'),
-    slug: 'seafood-cafe-trail',
-    locationVerificationStatus: 'requires_verification',
-  },
-];
-
-// ---------------------------------------------------------------------------
-// 3. GETTING HERE & ESSENTIALS (5)
-// ---------------------------------------------------------------------------
-export const gettingHere: DiscoverItem[] = [
-  {
-    id: 't1',
-    name: 'Edappally Metro Station',
-    category: 'transit',
-    description: 'The epitome of modern, efficient urban transit. Located just moments away, the Edappally station on the Blue Line provides swift, air-conditioned connectivity across the city’s primary corridors. Impeccably clean and seamlessly integrated into the adjacent luxury retail district, it is the most convenient way to navigate Kochi with ease.',
-    distance: '~1–2 km',
-    travelTime: '~5 min drive',
-    hours: 'First metro ~6:00 AM, last ~10:00 PM',
-    icon: 'train',
-    image: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Edappally Metro Station'),
-    slug: 'edappally-metro',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 't2',
-    name: 'Ernakulam Town Railway Station',
-    category: 'transit',
-    description: 'A vital, bustling artery connecting Kochi to the broader Indian subcontinent. Ernakulam Town (North) Station serves a wide array of regional and express passenger trains. Whether arriving from a nearby coastal town or departing on a scenic journey through the Western Ghats, this station offers essential, straightforward connectivity.',
-    distance: '~7 km',
-    travelTime: '~15–20 min drive',
-    hours: 'Station open 24 hrs',
-    icon: 'train',
-    image: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Ernakulam Town Railway Station'),
-    slug: 'ernakulam-town',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 't3',
-    name: 'Ernakulam Junction Station',
-    category: 'transit',
-    description: "The city's principal, long-distance railway terminus. Ernakulam Junction (South) handles the vast majority of interstate and premium express services, including the prestigious Rajdhani and Shatabdi networks. It stands as the primary gateway for guests traveling cross-country, providing comprehensive rail access to all corners of India.",
-    distance: '~9 km',
-    travelTime: '~20–25 min drive',
-    hours: 'Station open 24 hrs',
-    icon: 'train',
-    image: 'https://images.unsplash.com/photo-1532105956626-9569c03602f6?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Ernakulam Junction Railway Station'),
-    slug: 'ernakulam-junction',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 't4',
-    name: 'Cochin International Airport',
-    category: 'transit',
-    description: "A triumph of sustainable infrastructure, Cochin International Airport (COK) holds the distinction of being the world’s first fully solar-powered airport. Featuring expansive, modern terminals infused with traditional Kerala architectural motifs, it offers a seamless, welcoming arrival experience, connecting our guests to major domestic and international hubs.",
-    distance: '~23 km',
-    travelTime: '~40–45 min drive',
-    hours: 'Open 24 hours',
-    icon: 'flight',
-    image: 'https://images.unsplash.com/photo-1436491865332-7a61a109db05?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Cochin International Airport'),
-    slug: 'cochin-international-airport',
-    locationVerificationStatus: 'requires_verification',
-  },
-  {
-    id: 't5',
-    name: 'Vyttila Mobility Hub',
-    category: 'transit',
-    description: "An innovative, integrated transport nexus that unifies the city’s mobility networks. Vyttila seamlessly connects interstate luxury coaches, local city buses, and the metro system in one centralized, sprawling facility. It serves as the definitive transfer point for guests looking to effortlessly transition between regional and urban travel modalities.",
-    distance: '~11 km',
-    travelTime: '~25 min drive',
-    hours: 'Open 24 hours',
-    icon: 'directions_bus',
-    image: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=600&h=450&fit=crop',
-    mapUrl: mapsUrl('Vyttila Mobility Hub'),
-    slug: 'vyttila-mobility-hub',
-    locationVerificationStatus: 'requires_verification',
-  },
-];
-
-
 export const allDiscoverItems: DiscoverItem[] = [
-  ...topPlaces,
-  ...topActivities,
-  ...gettingHere,
+  {
+    "id": "p1",
+    "slug": "fort-kochi",
+    "name": "Fort Kochi",
+    "category": "place",
+    "schemaType": "TouristAttraction",
+    "description": "Historic coastal neighbourhood shaped by Portuguese, Dutch, and British trading periods. Known for tree-lined streets, colonial-era buildings, cafés, art galleries, and waterfront walks along the Arabian Sea.",
+    "area": "Fort Kochi",
+    "address": "Fort Kochi, Kochi, Ernakulam, Kerala 682001",
+    "coordinates": {
+      "latitude": 9.967569,
+      "longitude": 76.24219
+    },
+    "straightLineDistanceKm": 9,
+    "roadDistanceKm": 19.5,
+    "estimatedDriveMinutes": 24,
+    "distance": "19.5 km by road",
+    "travelTime": "~24 min drive (excl. traffic)",
+    "hours": "Open daily (public neighbourhood)",
+    "entryFee": null,
+    "bestTime": "Early morning or late afternoon",
+    "officialUrl": "https://www.keralatourism.org/destination/fort-kochi/422/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.967569,76.24219&travelmode=driving",
+    "icon": "location_city",
+    "image": {
+      "src": "/images/discover/fort-kochi.webp",
+      "alt": "Fishing nets at sunset along the Fort Kochi shoreline in Kerala",
+      "author": "Vyacheslav Argenberg",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kochi,_Fishing_nets_at_sunset,_Kerala,_India.jpg"
+    },
+    "nearbySlugs": [
+      "chinese-fishing-nets",
+      "st-francis-church",
+      "santa-cruz-basilica"
+    ],
+    "featuredOnHome": true,
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "p2",
+    "slug": "chinese-fishing-nets",
+    "name": "Chinese Fishing Nets",
+    "category": "place",
+    "schemaType": "TouristAttraction",
+    "description": "Shore-operated cantilevered lift nets along the Fort Kochi waterfront, locally known as Cheena Vala. Teams of fishermen use balanced teak frames and stone counterweights to lower and raise the nets.",
+    "area": "Fort Kochi",
+    "address": "River Road, Vasco da Gama Square, Fort Kochi, Kochi, Kerala 682001",
+    "coordinates": {
+      "latitude": 9.968191,
+      "longitude": 76.242168
+    },
+    "straightLineDistanceKm": 9,
+    "roadDistanceKm": 19.5,
+    "estimatedDriveMinutes": 24,
+    "distance": "19.5 km by road",
+    "travelTime": "~24 min drive (excl. traffic)",
+    "hours": "Open daily (public promenade)",
+    "entryFee": null,
+    "bestTime": "Sunset",
+    "officialUrl": "https://www.keralatourism.org/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.968191,76.242168&travelmode=driving",
+    "icon": "phishing",
+    "image": {
+      "src": "/images/discover/chinese-fishing-nets.webp",
+      "alt": "Cantilevered Chinese fishing nets on the Fort Kochi waterfront",
+      "author": "Sanjib Chaudhary",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_fishing_nets_in_Fort_Kochi.jpg"
+    },
+    "nearbySlugs": [
+      "fort-kochi",
+      "st-francis-church",
+      "santa-cruz-basilica"
+    ],
+    "featuredOnHome": true,
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "p3",
+    "slug": "mattancherry-palace",
+    "name": "Mattancherry Palace",
+    "category": "place",
+    "schemaType": "TouristAttraction",
+    "description": "Also called the Dutch Palace, this 16th-century museum maintained by the Archaeological Survey of India features traditional Kerala architecture, royal portraits, and vivid mythological mural paintings.",
+    "area": "Mattancherry",
+    "address": "Palace Road, Mattancherry, Kochi, Kerala 682002",
+    "coordinates": {
+      "latitude": 9.958351,
+      "longitude": 76.259181
+    },
+    "straightLineDistanceKm": 7.7,
+    "roadDistanceKm": 16.9,
+    "estimatedDriveMinutes": 22,
+    "distance": "16.9 km by road",
+    "travelTime": "~22 min drive (excl. traffic)",
+    "hours": "10:00 AM – 5:00 PM (closed Fridays)",
+    "entryFee": "Nominal ASI ticket (verify current rate at counter or ASI portal; verified Dec 2026)",
+    "officialUrl": "https://www.keralatourism.org/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.958351,76.259181&travelmode=driving",
+    "icon": "account_balance",
+    "image": {
+      "src": "/images/discover/mattancherry-palace.webp",
+      "alt": "Exterior of Mattancherry Palace (Dutch Palace) in Kochi",
+      "author": "Ranjith Siji",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mattancherry_Palace_DSC_0899.JPG"
+    },
+    "nearbySlugs": [
+      "jew-town-paradesi-synagogue",
+      "fort-kochi",
+      "hill-palace"
+    ],
+    "featuredOnHome": true,
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "p4",
+    "slug": "jew-town-paradesi-synagogue",
+    "name": "Paradesi Synagogue & Jew Town",
+    "category": "place",
+    "schemaType": "TouristAttraction",
+    "description": "Historic 1568 synagogue set within Jew Town's spice- and antique-lined lane. Visitors can observe hand-painted Canton floor tiles and glass chandeliers outside prayer and Sabbath closures.",
+    "area": "Mattancherry",
+    "address": "Synagogue Lane, Jew Town, Mattancherry, Kochi, Kerala 682002",
+    "coordinates": {
+      "latitude": 9.957483,
+      "longitude": 76.259302
+    },
+    "straightLineDistanceKm": 7.7,
+    "roadDistanceKm": 16.8,
+    "estimatedDriveMinutes": 21,
+    "distance": "16.8 km by road",
+    "travelTime": "~21 min drive (excl. traffic)",
+    "hours": "Sun–Thu 10:00 AM – 6:00 PM; Fri 10:00 AM – 2:00 PM (closed Saturdays & Jewish holidays; midday break may apply)",
+    "entryFee": "Nominal entry fee (₹5 cited in tourism listings as of Dec 2026; verify locally)",
+    "officialUrl": "https://www.keralatourism.org/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.957483,76.259302&travelmode=driving",
+    "icon": "synagogue",
+    "image": {
+      "src": "/images/discover/jew-town-paradesi-synagogue.webp",
+      "alt": "Interior of Paradesi Synagogue in Jew Town, Mattancherry, Kochi",
+      "author": "jeem from Saint Louis, United States",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jewish_synagouge_kochi_india.jpg"
+    },
+    "nearbySlugs": [
+      "mattancherry-palace",
+      "fort-kochi",
+      "santa-cruz-basilica"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "p5",
+    "slug": "st-francis-church",
+    "name": "St. Francis Church",
+    "category": "place",
+    "schemaType": "TouristAttraction",
+    "description": "Built in the early 16th century, St. Francis Church is one of the oldest European churches in India and an active place of worship. It originally held the tomb of explorer Vasco da Gama before his remains were moved to Lisbon.",
+    "area": "Fort Kochi",
+    "address": "Bastian Street, Fort Kochi, Kochi, Kerala 682001",
+    "coordinates": {
+      "latitude": 9.965947,
+      "longitude": 76.241066
+    },
+    "straightLineDistanceKm": 9.2,
+    "roadDistanceKm": 19.5,
+    "estimatedDriveMinutes": 24,
+    "distance": "19.5 km by road",
+    "travelTime": "~24 min drive (excl. traffic)",
+    "hours": "Mon–Fri 9:00 AM – 5:00 PM; Sat 9:00 AM – 1:00 PM; Sun 1:00 PM – 5:00 PM",
+    "entryFee": null,
+    "officialUrl": "https://www.keralatourism.org/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.965947,76.241066&travelmode=driving",
+    "icon": "church",
+    "image": {
+      "src": "/images/discover/st-francis-church.webp",
+      "alt": "Facade of St. Francis Church in Fort Kochi",
+      "author": "Ranjith Siji",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Francis_Church_Fort_Kochi_DSC_1044.JPG"
+    },
+    "nearbySlugs": [
+      "santa-cruz-basilica",
+      "fort-kochi",
+      "chinese-fishing-nets"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "p6",
+    "slug": "santa-cruz-basilica",
+    "name": "Santa Cruz Cathedral Basilica",
+    "category": "place",
+    "schemaType": "TouristAttraction",
+    "description": "Prominent Gothic-revival cathedral basilica in Fort Kochi recognized for its twin spires, stained-glass windows, and painted ceiling panels. Please dress modestly when visiting this active church.",
+    "area": "Fort Kochi",
+    "address": "KB Jacob Road, Fort Nagar, Fort Kochi, Kochi, Kerala 682001",
+    "coordinates": {
+      "latitude": 9.96481,
+      "longitude": 76.242767
+    },
+    "straightLineDistanceKm": 9,
+    "roadDistanceKm": 19.2,
+    "estimatedDriveMinutes": 24,
+    "distance": "19.2 km by road",
+    "travelTime": "~24 min drive (excl. traffic)",
+    "hours": "Typically 9:00 AM – 1:00 PM & 3:00 PM – 5:00 PM (subject to service schedules)",
+    "entryFee": null,
+    "officialUrl": "https://www.keralatourism.org/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.96481,76.242767&travelmode=driving",
+    "icon": "church",
+    "image": {
+      "src": "/images/discover/santa-cruz-basilica.webp",
+      "alt": "Twin spires and exterior facade of Santa Cruz Cathedral Basilica in Fort Kochi",
+      "author": "Vis M",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santa_Cruz_Basilica_-_200_MP_03.jpg"
+    },
+    "nearbySlugs": [
+      "st-francis-church",
+      "kathakali-kalaripayattu",
+      "fort-kochi"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "p7",
+    "slug": "marine-drive",
+    "name": "Marine Drive, Kochi",
+    "category": "place",
+    "schemaType": "TouristAttraction",
+    "description": "Popular waterfront promenade along Kochi's backwaters featuring paved evening walkways, boat-jetty access for harbour rides, and views across the estuary toward Willingdon and Bolgatty islands.",
+    "area": "Ernakulam",
+    "address": "Marine Drive Walkway, Ernakulam, Kochi, Kerala 682035",
+    "coordinates": {
+      "latitude": 9.978478,
+      "longitude": 76.275773
+    },
+    "straightLineDistanceKm": 5.1,
+    "roadDistanceKm": 7.9,
+    "estimatedDriveMinutes": 12,
+    "distance": "7.9 km by road",
+    "travelTime": "~12 min drive (excl. traffic)",
+    "hours": "Open daily (public promenade)",
+    "entryFee": "No entry fee",
+    "bestTime": "Evening / sunset",
+    "officialUrl": "https://www.keralatourism.org/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.978478,76.275773&travelmode=driving",
+    "icon": "water",
+    "image": {
+      "src": "/images/discover/marine-drive.webp",
+      "alt": "Marine Drive waterfront promenade in Ernakulam, Kochi",
+      "author": "Deepak (http://deepakp7.googlepages.com)",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Musical-walkway.jpg"
+    },
+    "nearbySlugs": [
+      "centre-square-mall",
+      "bolgatty-palace",
+      "ernakulam-junction"
+    ],
+    "featuredOnHome": true,
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "p8",
+    "slug": "cherai-beach",
+    "name": "Cherai Beach",
+    "category": "place",
+    "schemaType": "Beach",
+    "description": "Wide, palm-fringed sandy shoreline north of Kochi on Vypeen Island where a calm backwater stretch runs parallel to the Arabian Sea. Well suited for morning walks and coastal views.",
+    "area": "Vypeen Island",
+    "address": "Cherai, Vypeen Island, Ernakulam, Kerala",
+    "coordinates": {
+      "latitude": 10.143753,
+      "longitude": 76.177601
+    },
+    "straightLineDistanceKm": 23,
+    "roadDistanceKm": 28.8,
+    "estimatedDriveMinutes": 31,
+    "distance": "28.8 km by road",
+    "travelTime": "~31 min drive (excl. traffic)",
+    "hours": "Open daily (public beach)",
+    "entryFee": "No entry fee",
+    "bestTime": "Early morning or late afternoon",
+    "officialUrl": "https://www.keralatourism.org/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=10.143753,76.177601&travelmode=driving",
+    "icon": "beach_access",
+    "image": {
+      "src": "/images/discover/cherai-beach.webp",
+      "alt": "Sunrise shoreline view at Cherai Beach on Vypeen Island, Kerala",
+      "author": "Jan J George",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Cherai_Beach.jpg"
+    },
+    "nearbySlugs": [
+      "bolgatty-palace",
+      "marine-drive",
+      "lulu-mall"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "p9",
+    "slug": "bolgatty-palace",
+    "name": "Bolgatty Palace & Island",
+    "category": "place",
+    "schemaType": "TouristAttraction",
+    "description": "Dutch-era heritage manor set on Bolgatty Island surrounded by lawns and backwater views, operated today by Kerala Tourism Development Corporation (KTDC). Access to grounds may vary with resort events.",
+    "area": "Mulavukad",
+    "address": "Mulavukadu, Bolgatty Island, Kochi, Kerala 682504",
+    "coordinates": {
+      "latitude": 9.985121,
+      "longitude": 76.267584
+    },
+    "straightLineDistanceKm": 5.8,
+    "roadDistanceKm": 9.9,
+    "estimatedDriveMinutes": 16,
+    "distance": "9.9 km by road",
+    "travelTime": "~16 min drive (excl. traffic)",
+    "hours": null,
+    "entryFee": null,
+    "officialUrl": "https://www.ktdc.com/bolgatty-palace/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.985121,76.267584&travelmode=driving",
+    "icon": "villa",
+    "image": {
+      "src": "/images/discover/bolgatty-palace.webp",
+      "alt": "Side view of the heritage Bolgatty Palace building on Bolgatty Island, Kochi",
+      "author": "Ranjithsiji",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bolgatty_Palace_Side_View.JPG"
+    },
+    "nearbySlugs": [
+      "marine-drive",
+      "centre-square-mall",
+      "ernakulam-town"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "p10",
+    "slug": "hill-palace",
+    "name": "Hill Palace Museum, Tripunithura",
+    "category": "place",
+    "schemaType": "TouristAttraction",
+    "description": "Former administrative residence of the Kochi royal family, now Kerala's largest archaeological museum complex. Located southeast of Vennala with galleries of royal artifacts, gardens, and heritage buildings.",
+    "area": "Tripunithura",
+    "address": "Hill Palace Road, Irumpanam, Tripunithura, Kochi, Kerala 682301",
+    "coordinates": {
+      "latitude": 9.95278,
+      "longitude": 76.36389
+    },
+    "straightLineDistanceKm": 6.5,
+    "roadDistanceKm": 9.2,
+    "estimatedDriveMinutes": 12,
+    "distance": "9.2 km by road",
+    "travelTime": "~12 min drive (excl. traffic)",
+    "hours": "9:00 AM – 12:30 PM & 2:00 PM – 4:30 PM (closed Mondays & national holidays)",
+    "entryFee": "Nominal ticket (verify current counter rates for adults, children, and cameras; checked Dec 2026)",
+    "officialUrl": "https://www.keralatourism.org/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.95278,76.36389&travelmode=driving",
+    "icon": "museum",
+    "image": {
+      "src": "/images/discover/hill-palace.webp",
+      "alt": "Front entrance steps of Hill Palace Museum in Tripunithura, Kochi",
+      "author": "Captain",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hill_palace_front_view.jpg"
+    },
+    "nearbySlugs": [
+      "vyttila-mobility-hub",
+      "mattancherry-palace",
+      "lulu-mall"
+    ],
+    "featuredOnHome": true,
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "e1",
+    "slug": "lulu-mall",
+    "name": "LuLu Mall, Kochi",
+    "category": "experience",
+    "schemaType": "ShoppingCenter",
+    "description": "Major multi-level shopping mall at Edappally Junction featuring retail stores, hypermarket, food court, restaurants, and multiplex cinema, directly linked by skywalk to Edappally Metro Station.",
+    "area": "Edappally",
+    "address": "34/1000, NH 66, Edappally, Kochi, Kerala 682024",
+    "coordinates": {
+      "latitude": 10.027482,
+      "longitude": 76.307913
+    },
+    "straightLineDistanceKm": 4.1,
+    "roadDistanceKm": 5.9,
+    "estimatedDriveMinutes": 9,
+    "distance": "5.9 km by road",
+    "travelTime": "~9 min drive (excl. traffic)",
+    "hours": "9:00 AM – 11:00 PM (individual retail store timings may vary)",
+    "entryFee": null,
+    "officialUrl": "https://www.kochi.lulumall.in/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=10.027482,76.307913&travelmode=driving",
+    "icon": "local_mall",
+    "image": {
+      "src": "/images/discover/lulu-mall.webp",
+      "alt": "Exterior of LuLu Mall Kochi connected to the Edappally Metro skywalk",
+      "author": "Vis M",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:LuLu_Mall_Kochi.jpg"
+    },
+    "nearbySlugs": [
+      "edappally-metro",
+      "oberon-mall",
+      "palarivattom-metro"
+    ],
+    "featuredOnHome": true,
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "e2",
+    "slug": "oberon-mall",
+    "name": "Oberon Mall",
+    "category": "experience",
+    "schemaType": "ShoppingCenter",
+    "description": "Conveniently positioned shopping and dining mall along the NH Bypass corridor north of Vennala, offering fashion outlets, cafés, and a cinema complex.",
+    "area": "Edappally",
+    "address": "NH Bypass, Padivattom / Edappally, Kochi, Kerala 682024",
+    "coordinates": {
+      "latitude": 10.014457,
+      "longitude": 76.312314
+    },
+    "straightLineDistanceKm": 2.6,
+    "roadDistanceKm": 3.2,
+    "estimatedDriveMinutes": 7,
+    "distance": "3.2 km by road",
+    "travelTime": "~7 min drive (excl. traffic)",
+    "hours": "10:00 AM – 10:00 PM daily",
+    "entryFee": null,
+    "officialUrl": "https://oberonmall.com/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=10.014457,76.312314&travelmode=driving",
+    "icon": "shopping_bag",
+    "image": {
+      "src": "/images/discover/oberon-mall.webp",
+      "alt": "Front facade of Oberon Mall along the NH Bypass in Kochi",
+      "author": "Neon at ml.wikipedia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oberon_Mall_Front.JPG"
+    },
+    "nearbySlugs": [
+      "lulu-mall",
+      "palarivattom-metro",
+      "ernakulam-medical-centre"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "e3",
+    "slug": "centre-square-mall",
+    "name": "Centre Square Mall",
+    "category": "experience",
+    "schemaType": "ShoppingCenter",
+    "description": "Central city shopping destination on Mahatma Gandhi Road close to Marine Drive, featuring apparel brands, casual dining, and multiplex entertainment.",
+    "area": "MG Road, Ernakulam",
+    "address": "MG Road, Rajaji Junction, Ernakulam, Kochi, Kerala 682035",
+    "coordinates": {
+      "latitude": 9.977975,
+      "longitude": 76.283456
+    },
+    "straightLineDistanceKm": 4.3,
+    "roadDistanceKm": 8,
+    "estimatedDriveMinutes": 13,
+    "distance": "8 km by road",
+    "travelTime": "~13 min drive (excl. traffic)",
+    "hours": "10:00 AM – 10:00 PM daily",
+    "entryFee": null,
+    "officialUrl": null,
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.977975,76.283456&travelmode=driving",
+    "icon": "storefront",
+    "image": {
+      "src": "/images/discover/centre-square-mall.webp",
+      "alt": "Exterior view of Centre Square Mall on MG Road, Kochi",
+      "author": "Shady59",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Centre_Square_Mall_Kochi.jpg"
+    },
+    "nearbySlugs": [
+      "marine-drive",
+      "ernakulam-town",
+      "ernakulam-junction"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "e4",
+    "slug": "kathakali-kalaripayattu",
+    "name": "Kerala Kathakali Centre",
+    "category": "experience",
+    "schemaType": "PerformingArtsTheater",
+    "description": "Dedicated cultural performance venue near Santa Cruz Cathedral Basilica presenting evening Kathakali dance-drama (including live makeup viewing) and Kalaripayattu martial arts demonstrations.",
+    "area": "Fort Kochi",
+    "address": "KB Jacob Road, Fort Nagar, Fort Kochi, Kochi, Kerala 682001",
+    "coordinates": {
+      "latitude": 9.963887,
+      "longitude": 76.242808
+    },
+    "straightLineDistanceKm": 9.1,
+    "roadDistanceKm": 19,
+    "estimatedDriveMinutes": 24,
+    "distance": "19 km by road",
+    "travelTime": "~24 min drive (excl. traffic)",
+    "hours": "Kathakali makeup 5:00 PM, show 6:00–7:00 PM; Kalaripayattu 7:15–8:00 PM (confirm schedule directly)",
+    "entryFee": "Ticketed venue — verify current ticket rates directly with Kerala Kathakali Centre",
+    "officialUrl": "https://www.keralakathakali.com/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.963887,76.242808&travelmode=driving",
+    "icon": "theater_comedy",
+    "image": {
+      "src": "/images/discover/kathakali-kalaripayattu.webp",
+      "alt": "Classical Kathakali performers in traditional costume and makeup",
+      "author": "Bhoomi at Malayalam Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kathakali_-Play_with_Kaurava.jpg"
+    },
+    "nearbySlugs": [
+      "santa-cruz-basilica",
+      "st-francis-church",
+      "fort-kochi"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "t1",
+    "slug": "palarivattom-metro",
+    "name": "Palarivattom Metro Station",
+    "category": "transit",
+    "schemaType": "TrainStation",
+    "description": "Nearest Kochi Metro Blue Line station west of Vennala, providing air-conditioned rail access across central Ernakulam, Edappally, Aluva, and Tripunithura.",
+    "area": "Palarivattom",
+    "address": "Old NH 47, Palarivattom, Ernakulam, Kochi, Kerala 682025",
+    "coordinates": {
+      "latitude": 10.002089,
+      "longitude": 76.303728
+    },
+    "straightLineDistanceKm": 2.1,
+    "roadDistanceKm": 4.2,
+    "estimatedDriveMinutes": 7,
+    "distance": "4.2 km by road",
+    "travelTime": "~7 min drive (excl. traffic)",
+    "hours": "Approx. 5:00 AM – 11:00 PM (check KMRL for Sunday/holiday schedules)",
+    "entryFee": null,
+    "officialUrl": "https://corporate.kochimetro.org/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=10.002089,76.303728&travelmode=driving",
+    "icon": "train",
+    "image": {
+      "src": "/images/discover/palarivattom-metro.webp",
+      "alt": "Entrance of Palarivattom Metro Station on Kochi Metro",
+      "author": "Gnoeee",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palarivattom_Metro_station_Entrance.jpg"
+    },
+    "nearbySlugs": [
+      "edappally-metro",
+      "renai-medicity",
+      "ernakulam-medical-centre"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "t2",
+    "slug": "edappally-metro",
+    "name": "Edappally Metro Station",
+    "category": "transit",
+    "schemaType": "TrainStation",
+    "description": "Elevated Kochi Metro Blue Line station directly connected via pedestrian skywalk to LuLu Mall Kochi, ideal for reaching shopping and northern city corridors.",
+    "area": "Edappally",
+    "address": "Edappally Junction, Kochi, Kerala 682024",
+    "coordinates": {
+      "latitude": 10.025575,
+      "longitude": 76.30803
+    },
+    "straightLineDistanceKm": 3.9,
+    "roadDistanceKm": 5.2,
+    "estimatedDriveMinutes": 6,
+    "distance": "5.2 km by road",
+    "travelTime": "~6 min drive (excl. traffic)",
+    "hours": "Approx. 5:00 AM – 11:00 PM (check KMRL for Sunday/holiday schedules)",
+    "entryFee": null,
+    "officialUrl": "https://corporate.kochimetro.org/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=10.025575,76.30803&travelmode=driving",
+    "icon": "train",
+    "image": {
+      "src": "/images/discover/edappally-metro.webp",
+      "alt": "Platform view of Edappally Metro Station on the Kochi Metro Blue Line",
+      "author": "Ranjithsiji",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kochi_metro_edappilly_station_platform.jpg"
+    },
+    "nearbySlugs": [
+      "lulu-mall",
+      "palarivattom-metro",
+      "oberon-mall"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "t3",
+    "slug": "ernakulam-town",
+    "name": "Ernakulam Town Railway Station (North)",
+    "category": "transit",
+    "schemaType": "TrainStation",
+    "description": "Major railway station (code: ERN) serving regional and long-distance express trains through north-central Ernakulam.",
+    "area": "Ernakulam North",
+    "address": "Xavier Arakkal Road, Ayyappankavu, Ernakulam, Kochi, Kerala 682018",
+    "coordinates": {
+      "latitude": 9.991656,
+      "longitude": 76.286356
+    },
+    "straightLineDistanceKm": 3.7,
+    "roadDistanceKm": 6.3,
+    "estimatedDriveMinutes": 11,
+    "distance": "6.3 km by road",
+    "travelTime": "~11 min drive (excl. traffic)",
+    "hours": "Open 24 hours",
+    "entryFee": null,
+    "officialUrl": "https://www.indianrail.gov.in/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.991656,76.286356&travelmode=driving",
+    "icon": "directions_railway",
+    "image": {
+      "src": "/images/discover/ernakulam-town.webp",
+      "alt": "Platforms and railway tracks at Ernakulam Town (North) Railway Station",
+      "author": "Augustus Binu : flickr : Instagram",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ernakulam_Town_North_Railway_Station_DSW.jpg"
+    },
+    "nearbySlugs": [
+      "ernakulam-junction",
+      "palarivattom-metro",
+      "centre-square-mall"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "t4",
+    "slug": "ernakulam-junction",
+    "name": "Ernakulam Junction Railway Station (South)",
+    "category": "transit",
+    "schemaType": "TrainStation",
+    "description": "Principal rail terminus in Kochi (code: ERS), handling interstate express services across India with direct Kochi Metro interchange nearby.",
+    "area": "Ernakulam South",
+    "address": "South Railway Station Road, Ernakulam South, Kochi, Kerala 682016",
+    "coordinates": {
+      "latitude": 9.969,
+      "longitude": 76.290952
+    },
+    "straightLineDistanceKm": 4.1,
+    "roadDistanceKm": 7.7,
+    "estimatedDriveMinutes": 12,
+    "distance": "7.7 km by road",
+    "travelTime": "~12 min drive (excl. traffic)",
+    "hours": "Open 24 hours",
+    "entryFee": null,
+    "officialUrl": "https://www.indianrail.gov.in/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.969,76.290952&travelmode=driving",
+    "icon": "directions_railway",
+    "image": {
+      "src": "/images/discover/ernakulam-junction.webp",
+      "alt": "Platform nameplate and foot overbridge at Ernakulam Junction (South) Railway Station",
+      "author": "Vis M",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ernakulam_Junction_railway_station_2023.jpg"
+    },
+    "nearbySlugs": [
+      "ernakulam-town",
+      "vyttila-mobility-hub",
+      "marine-drive"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "t5",
+    "slug": "vyttila-mobility-hub",
+    "name": "Vyttila Mobility Hub",
+    "category": "transit",
+    "schemaType": "BusStation",
+    "description": "Integrated regional transport terminal south of Vennala connecting intercity buses, local routes, Kochi Metro, and Water Metro services.",
+    "area": "Vyttila",
+    "address": "RSAC Road, Vyttila P.O., Kochi, Kerala 682019",
+    "coordinates": {
+      "latitude": 9.968469,
+      "longitude": 76.321938
+    },
+    "straightLineDistanceKm": 2.7,
+    "roadDistanceKm": 4.3,
+    "estimatedDriveMinutes": 6,
+    "distance": "4.3 km by road",
+    "travelTime": "~6 min drive (excl. traffic)",
+    "hours": "Open 24 hours",
+    "entryFee": null,
+    "officialUrl": "https://www.vyttilamobilityhub.com/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.968469,76.321938&travelmode=driving",
+    "icon": "directions_bus",
+    "image": {
+      "src": "/images/discover/vyttila-mobility-hub.webp",
+      "alt": "Bus terminal bays at Vyttila Mobility Hub in Kochi",
+      "author": "Augustus Binu/ facebook",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vyttila_Hub_W.jpg"
+    },
+    "nearbySlugs": [
+      "hill-palace",
+      "ernakulam-junction",
+      "palarivattom-metro"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "t6",
+    "slug": "cochin-international-airport",
+    "name": "Cochin International Airport (COK)",
+    "category": "transit",
+    "schemaType": "Airport",
+    "description": "Primary airport serving Kochi and central Kerala, with Terminal 1 for domestic flights and Terminal 3 for international arrivals and departures.",
+    "area": "Nedumbassery",
+    "address": "Airport Road, Nedumbassery, Ernakulam, Kerala 683111",
+    "coordinates": {
+      "latitude": 10.155088,
+      "longitude": 76.389954
+    },
+    "straightLineDistanceKm": 19.6,
+    "roadDistanceKm": 27,
+    "estimatedDriveMinutes": 31,
+    "distance": "27 km by road",
+    "travelTime": "~31 min drive (excl. traffic)",
+    "hours": "Open 24 hours",
+    "entryFee": null,
+    "officialUrl": "https://www.cial.aero/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=10.155088,76.389954&travelmode=driving",
+    "icon": "flight",
+    "image": {
+      "src": "/images/discover/cochin-international-airport.webp",
+      "alt": "Kerala-style terminal exterior of Cochin International Airport (COK)",
+      "author": "Ranjithsiji",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cochin_International_Airport_IMG_20251109_114917159.jpg"
+    },
+    "nearbySlugs": [
+      "lulu-mall",
+      "edappally-metro",
+      "ernakulam-town"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "s1",
+    "slug": "ernakulam-medical-centre",
+    "name": "Ernakulam Medical Centre (EMC)",
+    "category": "essential",
+    "schemaType": "Hospital",
+    "description": "Multi-speciality hospital located in the same 682028 postal area along the NH Bypass, providing emergency and inpatient healthcare close to Vennala.",
+    "area": "NH Bypass / Palarivattom",
+    "address": "N.H. Bypass, Kochi, Kerala 682028",
+    "coordinates": {
+      "latitude": 9.99963,
+      "longitude": 76.314513
+    },
+    "straightLineDistanceKm": 1,
+    "roadDistanceKm": 1.3,
+    "estimatedDriveMinutes": 3,
+    "distance": "1.3 km by road",
+    "travelTime": "~3 min drive (excl. traffic)",
+    "hours": "24-hour emergency services (verify department timings directly)",
+    "entryFee": null,
+    "officialUrl": "https://emccochin.com/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.99963,76.314513&travelmode=driving",
+    "icon": "local_hospital",
+    "image": null,
+    "nearbySlugs": [
+      "renai-medicity",
+      "palarivattom-metro",
+      "oberon-mall"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "s2",
+    "slug": "renai-medicity",
+    "name": "Renai Medicity",
+    "category": "essential",
+    "schemaType": "Hospital",
+    "description": "Multi-speciality hospital in nearby Palarivattom offering emergency care, diagnostics, and specialist medical departments.",
+    "area": "Palarivattom",
+    "address": "Mamangalam–Anchumana Temple Road, Palarivattom P.O., Kochi, Kerala 682025",
+    "coordinates": {
+      "latitude": 10.007771,
+      "longitude": 76.303067
+    },
+    "straightLineDistanceKm": 2.5,
+    "roadDistanceKm": 4.6,
+    "estimatedDriveMinutes": 8,
+    "distance": "4.6 km by road",
+    "travelTime": "~8 min drive (excl. traffic)",
+    "hours": "24-hour emergency services (verify department timings directly)",
+    "entryFee": null,
+    "officialUrl": "https://www.renaimedicity.org/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=10.007771,76.303067&travelmode=driving",
+    "icon": "local_hospital",
+    "image": null,
+    "nearbySlugs": [
+      "ernakulam-medical-centre",
+      "palarivattom-metro",
+      "oberon-mall"
+    ],
+    "verifiedDate": "2026-12-27",
+    "locationVerificationStatus": "verified"
+  }
 ];
+
+export const topPlaces: DiscoverItem[] = allDiscoverItems.filter((item) => item.category === "place");
+export const shoppingAndCulture: DiscoverItem[] = allDiscoverItems.filter((item) => item.category === "experience");
+export const gettingHere: DiscoverItem[] = allDiscoverItems.filter((item) => item.category === "transit");
+export const essentialServices: DiscoverItem[] = allDiscoverItems.filter((item) => item.category === "essential");
+export const featuredHomeDestinations: DiscoverItem[] = allDiscoverItems.filter((item) => item.featuredOnHome);
 
 export function getDiscoverItemBySlug(slug: string): DiscoverItem | undefined {
   return allDiscoverItems.find((item) => item.slug === slug);
+}
+
+export function getNearbyDestinations(item: DiscoverItem): DiscoverItem[] {
+  return item.nearbySlugs
+    .map((slug) => getDiscoverItemBySlug(slug))
+    .filter((entry): entry is DiscoverItem => Boolean(entry));
 }
