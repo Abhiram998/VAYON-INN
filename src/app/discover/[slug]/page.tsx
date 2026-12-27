@@ -132,7 +132,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
             destination.image ? "-mt-20 md:-mt-24" : "-mt-8"
           } relative z-10 pb-16 md:pb-20`}
         >
-          <ScrollReveal className="bg-surface p-6 sm:p-10 md:p-12 border border-header-border shadow-[0_8px_28px_rgba(44,34,20,0.06)] max-w-4xl rounded-sm">
+          <ScrollReveal className="bg-surface p-6 sm:p-10 md:p-12 shadow-[0_10px_30px_rgba(44,34,20,0.06)] max-w-4xl rounded-sm">
             <Link
               href="/discover"
               className="inline-flex items-center text-brand-gold-text font-label-caps text-label-caps uppercase mb-7 hover:text-charcoal transition-colors group"
@@ -151,7 +151,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
               <span
                 className={
                   isUtility
-                    ? "px-2.5 py-1 bg-surface-container-high border border-header-border text-on-surface-variant font-label-caps text-[10px] uppercase rounded-sm"
+                    ? "px-2.5 py-1 bg-surface-container-high text-on-surface-variant font-label-caps text-[10px] uppercase rounded-sm"
                     : "font-label-caps text-label-caps text-brand-gold-text uppercase"
                 }
               >
@@ -193,7 +193,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
             )}
 
             {/* Practical Visitor Info Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm text-on-surface-variant font-body-md mb-8 pb-8 border-b border-header-border/70">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm text-on-surface-variant font-body-md mb-10">
               <div className="flex items-start gap-3">
                 <span
                   className="material-symbols-outlined text-xl text-brand-gold shrink-0 mt-0.5"
@@ -288,7 +288,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
             )}
 
             {/* Directions CTA */}
-            <div className="mt-8 pt-7 border-t border-header-border/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <div className="mt-9 p-6 md:p-7 bg-surface-container-low rounded-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
               <div>
                 <h2 className="font-headline-md text-xl text-charcoal mb-1.5">
                   Plan Your Route
@@ -303,7 +303,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
                     href={destination.officialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border border-header-border text-charcoal font-label-caps text-label-caps uppercase px-6 py-3.5 hover:border-brand-gold hover:text-brand-gold-text transition-colors text-center whitespace-nowrap"
+                    className="btn-secondary px-6 py-3.5 text-center whitespace-nowrap"
                   >
                     Official Info
                   </a>
@@ -312,7 +312,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
                   href={destination.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-brand-gold text-charcoal font-label-caps text-label-caps uppercase px-7 py-3.5 hover:bg-brand-gold-light transition-colors text-center whitespace-nowrap"
+                  className="btn-primary px-7 py-3.5 text-center whitespace-nowrap"
                 >
                   Get Directions
                 </a>
@@ -331,7 +331,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
                   <Link
                     key={item.id}
                     href={`/discover/${item.slug}`}
-                    className="group bg-surface-container-lowest border border-header-border/70 rounded-sm overflow-hidden flex flex-col hover:border-brand-gold transition-colors"
+                    className="group bg-surface-container-lowest rounded-sm overflow-hidden flex flex-col shadow-[0_4px_18px_rgba(44,34,20,0.04)] hover:shadow-[0_10px_28px_rgba(44,34,20,0.08)] transition-shadow duration-300"
                   >
                     <div className="relative aspect-[4/3] bg-surface-container overflow-hidden">
                       {item.image ? (

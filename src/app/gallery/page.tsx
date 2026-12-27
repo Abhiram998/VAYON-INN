@@ -50,7 +50,7 @@ export default function GalleryPage() {
           {galleryCategories.map((slot) => (
             <div
               key={slot.id}
-              className="aspect-[16/10] bg-gradient-to-br from-surface-container-low to-header-champagne/55 border border-header-border/70 rounded-sm flex flex-col items-center justify-center p-6 text-center"
+              className="aspect-[16/10] bg-gradient-to-br from-surface-container-low to-header-champagne/55 rounded-sm flex flex-col items-center justify-center p-6 text-center"
             >
               <span
                 className="material-symbols-outlined text-2xl text-brand-gold mb-2.5"
@@ -69,7 +69,7 @@ export default function GalleryPage() {
           ))}
         </div>
 
-        <div className="mt-12 p-6 md:p-8 bg-surface-container-low border border-header-border/80 rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="mt-12 p-6 md:p-8 bg-surface-container-low rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <p className="font-body-md text-sm text-on-surface-variant font-light">
             For property photography requests or stay enquiries, contact{" "}
             <a
@@ -82,7 +82,7 @@ export default function GalleryPage() {
           </p>
           <Link
             href="/discover"
-            className="border border-header-border text-charcoal font-label-caps text-label-caps uppercase px-6 py-3 hover:border-brand-gold hover:text-brand-gold-text transition-colors text-center whitespace-nowrap shrink-0"
+            className="btn-secondary px-6 py-3 text-center whitespace-nowrap shrink-0"
           >
             Discover Kochi
           </Link>

@@ -159,7 +159,7 @@ export default async function RoomDetailsPage({ params }: Props) {
                 {hotelConfig.name}
               </span>
               <span className="text-white/40" aria-hidden="true">·</span>
-              <span className="font-label-caps text-[10px] uppercase tracking-widest px-2.5 py-1 border border-brand-gold/50 text-brand-gold-light">
+              <span className="font-label-caps text-[10px] uppercase tracking-widest px-2.5 py-1 bg-white/10 text-brand-gold-light">
                 {inventoryLabel}
               </span>
             </div>
@@ -175,7 +175,7 @@ export default async function RoomDetailsPage({ params }: Props) {
           <div className="lg:col-span-8 space-y-12">
             {/* Overview & Verified Specs */}
             <ScrollReveal>
-              <h2 className="font-headline-md text-headline-md text-charcoal mb-5 pb-3 border-b border-header-border">
+              <h2 className="font-headline-md text-headline-md text-charcoal mb-5">
                 Room Overview
               </h2>
               <p className="font-body-lg text-base md:text-body-lg text-on-surface-variant font-light leading-relaxed mb-6">
@@ -186,19 +186,19 @@ export default async function RoomDetailsPage({ params }: Props) {
               {hasSpecs && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                   {room.size !== null && (
-                    <div className="p-4 bg-surface-container-low border border-header-border/70 rounded-sm">
+                    <div className="p-4 bg-surface-container-low rounded-sm">
                       <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">Area</p>
                       <p className="font-body-md text-base text-charcoal">{room.size} sq m</p>
                     </div>
                   )}
                   {room.bedType !== null && (
-                    <div className="p-4 bg-surface-container-low border border-header-border/70 rounded-sm">
+                    <div className="p-4 bg-surface-container-low rounded-sm">
                       <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">Bed Type</p>
                       <p className="font-body-md text-base text-charcoal">{room.bedType}</p>
                     </div>
                   )}
                   {room.maxGuests !== null && (
-                    <div className="p-4 bg-surface-container-low border border-header-border/70 rounded-sm">
+                    <div className="p-4 bg-surface-container-low rounded-sm">
                       <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">Capacity</p>
                       <p className="font-body-md text-base text-charcoal">Up to {room.maxGuests} Guests</p>
                     </div>
@@ -213,7 +213,7 @@ export default async function RoomDetailsPage({ params }: Props) {
                     {room.amenities.map((amenity) => (
                       <li
                         key={amenity}
-                        className="px-4 py-3 bg-surface-container-low border border-header-border/70 text-sm text-charcoal rounded-sm"
+                        className="px-4 py-3 bg-surface-container-low text-sm text-charcoal rounded-sm"
                       >
                         {amenity}
                       </li>
@@ -225,13 +225,13 @@ export default async function RoomDetailsPage({ params }: Props) {
 
             {/* Photography Section */}
             <ScrollReveal>
-              <h2 className="font-headline-md text-headline-md text-charcoal mb-5 pb-3 border-b border-header-border">
+              <h2 className="font-headline-md text-headline-md text-charcoal mb-5">
                 Photography
               </h2>
               {room.images.gallery.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {room.images.gallery.map((photo) => (
-                    <div key={photo.url} className="aspect-[4/3] bg-surface-container overflow-hidden relative rounded-sm border border-header-border/60 group">
+                    <div key={photo.url} className="aspect-[4/3] bg-surface-container overflow-hidden relative rounded-sm group">
                       <Image
                         src={photo.url}
                         alt={photo.alt}
@@ -243,7 +243,7 @@ export default async function RoomDetailsPage({ params }: Props) {
                   ))}
                 </div>
               ) : (
-                <div className="p-8 md:p-10 bg-surface-container-low border border-header-border/70 rounded-sm flex items-center gap-5">
+                <div className="p-8 md:p-10 bg-surface-container-low rounded-sm flex items-center gap-5">
                   <span
                     className="material-symbols-outlined text-3xl text-brand-gold shrink-0"
                     style={{ fontVariationSettings: "'FILL' 0" }}
@@ -261,7 +261,7 @@ export default async function RoomDetailsPage({ params }: Props) {
 
           {/* Right Column: Sticky Stay Enquiries Card */}
           <div className="lg:col-span-4 relative">
-            <div id="booking" className="lg:sticky top-32 bg-surface-container-lowest border border-header-border p-6 md:p-8 shadow-[0_8px_24px_rgba(44,34,20,0.05)] rounded-sm">
+            <div id="booking" className="lg:sticky top-32 bg-surface-container-lowest p-6 md:p-8 shadow-[0_10px_30px_rgba(44,34,20,0.06)] rounded-sm">
               <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-2">
                 Stay Enquiries
               </p>
@@ -277,19 +277,19 @@ export default async function RoomDetailsPage({ params }: Props) {
                   Rate on enquiry
                 </p>
               )}
-              <p className="font-body-md text-xs text-on-surface-variant font-light mb-6 pb-6 border-b border-header-border/60">
+              <p className="font-body-md text-xs text-on-surface-variant font-light mb-7">
                 {inventoryLabel} in this category (physical inventory, not live availability). Online booking is not yet available.
               </p>
               <div className="space-y-3">
                 <a
                   href={`mailto:${hotelConfig.email}?subject=${encodeURIComponent(`Enquiry: ${room.name} — ${hotelConfig.name}`)}`}
-                  className="block w-full text-center bg-brand-gold text-charcoal font-label-caps text-label-caps py-4 uppercase hover:bg-brand-gold-light transition-colors"
+                  className="block w-full text-center btn-primary py-4"
                 >
                   Enquire by Email
                 </a>
                 <Link
                   href="/contact"
-                  className="block w-full text-center border border-header-border text-charcoal font-label-caps text-label-caps py-3.5 uppercase hover:border-brand-gold hover:text-brand-gold-text transition-colors"
+                  className="block w-full text-center btn-secondary py-3.5"
                 >
                   Contact &amp; Directions
                 </Link>
@@ -308,7 +308,7 @@ export default async function RoomDetailsPage({ params }: Props) {
 
         {/* Explore Other Category */}
         {otherRooms.length > 0 && (
-          <section className="bg-surface-container-low py-14 md:py-20 border-t border-header-border/50">
+          <section className="bg-surface-container-low py-14 md:py-20">
             <div className="max-w-[var(--spacing-container-max)] mx-auto px-margin-mobile md:px-margin-desktop">
               <div className="mb-10">
                 <p className="font-label-caps text-label-caps text-brand-gold-text uppercase mb-3">

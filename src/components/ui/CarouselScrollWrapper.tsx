@@ -45,7 +45,7 @@ export default function CarouselScrollWrapper({ children, className = "" }: Caro
         type="button"
         onClick={() => scroll("left")}
         disabled={!canScrollLeft}
-        className={`absolute left-2 lg:-left-5 top-[148px] -translate-y-1/2 z-40 w-11 h-11 rounded-full border border-header-border bg-surface text-charcoal hidden md:flex items-center justify-center transition-all duration-300 hover:bg-brand-gold hover:border-brand-gold hover:text-charcoal shadow-md disabled:opacity-0 disabled:pointer-events-none ${
+        className={`absolute left-2 lg:-left-5 top-[148px] -translate-y-1/2 z-40 w-11 h-11 rounded-full bg-surface text-charcoal hidden md:flex items-center justify-center transition-all duration-300 hover:bg-brand-gold hover:text-charcoal shadow-md disabled:opacity-0 disabled:pointer-events-none ${
           !canScrollLeft ? "opacity-0" : "opacity-90 group-hover:opacity-100"
         }`}
         aria-label="Scroll left"
@@ -60,7 +60,7 @@ export default function CarouselScrollWrapper({ children, className = "" }: Caro
         type="button"
         onClick={() => scroll("right")}
         disabled={!canScrollRight}
-        className={`absolute right-2 lg:-right-5 top-[148px] -translate-y-1/2 z-40 w-11 h-11 rounded-full border border-header-border bg-surface text-charcoal hidden md:flex items-center justify-center transition-all duration-300 hover:bg-brand-gold hover:border-brand-gold hover:text-charcoal shadow-md disabled:opacity-0 disabled:pointer-events-none ${
+        className={`absolute right-2 lg:-right-5 top-[148px] -translate-y-1/2 z-40 w-11 h-11 rounded-full bg-surface text-charcoal hidden md:flex items-center justify-center transition-all duration-300 hover:bg-brand-gold hover:text-charcoal shadow-md disabled:opacity-0 disabled:pointer-events-none ${
           !canScrollRight ? "opacity-0" : "opacity-90 group-hover:opacity-100"
         }`}
         aria-label="Scroll right"

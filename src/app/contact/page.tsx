@@ -35,7 +35,7 @@ export default function ContactPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           {/* Contact Details Column */}
-          <div className="lg:col-span-6 bg-surface-container-lowest border border-header-border rounded-sm p-7 md:p-10 flex flex-col justify-between gap-8">
+          <div className="lg:col-span-6 bg-surface-container-lowest shadow-[0_6px_24px_rgba(44,34,20,0.04)] rounded-sm p-7 md:p-10 flex flex-col justify-between gap-8">
             <div className="space-y-7">
               <div className="flex items-start gap-4">
                 <span
@@ -140,12 +140,12 @@ export default function ContactPage() {
               </div>
             </div>
 
-            <div className="pt-6 border-t border-header-border/60 flex flex-wrap gap-3">
+            <div className="pt-2 flex flex-wrap items-center gap-5">
               <a
                 href={hotelConfig.location.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-header-border text-charcoal font-label-caps text-label-caps uppercase px-6 py-3 hover:border-brand-gold hover:text-brand-gold-text transition-colors"
+                className="inline-flex items-center gap-2 btn-secondary px-6 py-3"
               >
                 Directions
                 <span
@@ -158,15 +158,22 @@ export default function ContactPage() {
               </a>
               <Link
                 href="/discover"
-                className="inline-flex items-center border border-header-border text-charcoal font-label-caps text-label-caps uppercase px-6 py-3 hover:border-brand-gold hover:text-brand-gold-text transition-colors"
+                className="inline-flex items-center gap-1.5 text-brand-gold-text font-label-caps text-label-caps uppercase hover:text-charcoal transition-colors group"
               >
                 Explore Nearby
+                <span
+                  className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform"
+                  style={{ fontVariationSettings: "'FILL' 0" }}
+                  aria-hidden="true"
+                >
+                  arrow_forward
+                </span>
               </Link>
             </div>
           </div>
 
           {/* Direct Email Enquiries Card (future online inquiry form mount point) */}
-          <div className="lg:col-span-6 bg-charcoal text-on-primary rounded-sm p-7 md:p-10 flex flex-col justify-between gap-8 border border-brand-gold/25">
+          <div className="lg:col-span-6 bg-charcoal text-on-primary rounded-sm p-7 md:p-10 flex flex-col justify-between gap-8">
             <div>
               <p className="font-label-caps text-[10px] text-brand-gold-light uppercase mb-3">
                 Direct Enquiries
@@ -185,13 +192,13 @@ export default function ContactPage() {
             <div className="space-y-3">
               <a
                 href={`mailto:${hotelConfig.email}?subject=${encodeURIComponent(`Stay Enquiry — ${hotelConfig.name}`)}`}
-                className="block w-full text-center bg-brand-gold text-charcoal font-label-caps text-label-caps px-6 py-4 uppercase hover:bg-brand-gold-light transition-colors whitespace-nowrap"
+                className="block w-full text-center btn-primary px-6 py-4 whitespace-nowrap"
               >
                 Send Email Enquiry
               </a>
               <Link
                 href="/rooms"
-                className="block w-full text-center border border-on-primary/50 text-on-primary font-label-caps text-label-caps px-6 py-3.5 uppercase hover:bg-on-primary hover:text-charcoal transition-colors"
+                className="block w-full text-center btn-secondary-dark px-6 py-3.5"
               >
                 Browse Rooms &amp; Suites
               </Link>

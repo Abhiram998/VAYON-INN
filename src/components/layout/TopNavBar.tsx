@@ -60,16 +60,16 @@ export default function TopNavBar() {
   }, [isOpen]);
 
   // Preserve homepage header treatment; apply opaque warm champagne-ivory (#F0E8DB)
-  // with subtle border (#D9CBB5) and restrained shadow on all internal routes.
+  // with restrained shadow and no decorative bottom border on all internal routes.
   const navSurfaceClass = isHome
     ? scrolled || isOpen
-      ? "bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm"
-      : "bg-transparent border-b border-transparent"
+      ? "bg-surface/90 backdrop-blur-xl shadow-sm"
+      : "bg-transparent"
     : "header-champagne";
 
   const mobileMenuSurfaceClass = isHome
-    ? "bg-surface border-b border-outline-variant/30 shadow-lg"
-    : "bg-header-champagne border-b border-header-border shadow-[0_3px_12px_rgba(44,34,20,0.06)]";
+    ? "bg-surface shadow-lg"
+    : "bg-header-champagne shadow-[0_3px_12px_rgba(44,34,20,0.06)]";
 
   return (
     <nav
@@ -113,7 +113,7 @@ export default function TopNavBar() {
 
         <Link
           href="/rooms"
-          className="hidden lg:inline-flex shrink-0 whitespace-nowrap bg-brand-gold text-charcoal px-7 py-3 font-label-caps text-label-caps uppercase tracking-widest hover:bg-brand-gold-light transition-colors"
+          className="hidden lg:inline-flex shrink-0 whitespace-nowrap btn-primary px-7 py-3 tracking-widest"
         >
           Explore Rooms
         </Link>
@@ -143,17 +143,14 @@ export default function TopNavBar() {
           id="mobile-navigation-menu"
           className={`lg:hidden absolute top-full left-0 w-full py-4 flex flex-col px-margin-mobile ${mobileMenuSurfaceClass}`}
         >
-          {NAV_LINKS.map((link, index) => {
+          {NAV_LINKS.map((link) => {
             const active = link.match(pathname);
-            const isLast = index === NAV_LINKS.length - 1;
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className={`py-3.5 text-base transition-colors ${
-                  isLast ? "" : isHome ? "border-b border-outline-variant/20" : "border-b border-header-border/70"
-                } ${
+                className={`py-3.5 px-2 -mx-2 text-base rounded-sm transition-colors hover:bg-black/[0.03] ${
                   active
                     ? "text-brand-gold-text font-medium"
                     : "text-charcoal/85 hover:text-brand-gold-text"
@@ -166,7 +163,7 @@ export default function TopNavBar() {
           })}
           <Link
             href="/rooms"
-            className="w-full mt-4 text-center bg-brand-gold text-charcoal px-8 py-4 font-label-caps text-label-caps uppercase tracking-widest transition-colors hover:bg-brand-gold-light"
+            className="w-full mt-4 text-center btn-primary px-8 py-4 tracking-widest"
             onClick={() => setIsOpen(false)}
           >
             Explore Rooms

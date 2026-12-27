@@ -29,12 +29,9 @@ export default function Home() {
           aria-hidden="true"
         >
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(197,160,89,0.2)_0%,_rgba(26,26,26,0.97)_60%,_#121212_100%)]" />
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-gold/40 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand-gold/30 to-transparent" />
         </div>
 
         <div className="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-3xl mx-auto flex flex-col items-center lg:mt-[-4vh]">
-          <div className="w-10 h-px bg-brand-gold/70 mb-6" aria-hidden="true" />
           <span className="font-label-caps text-label-caps text-brand-gold-light uppercase tracking-[0.22em] mb-4">
             {hotelConfig.brand} · {hotelConfig.location.locality}, {hotelConfig.location.city}
           </span>
@@ -47,13 +44,13 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto">
             <Link
               href="/rooms"
-              className="bg-brand-gold text-charcoal px-9 py-3.5 font-label-caps text-label-caps uppercase hover:bg-brand-gold-light transition-colors text-center"
+              className="btn-primary px-9 py-3.5 text-center"
             >
               Explore Rooms
             </Link>
             <Link
               href="/discover"
-              className="bg-transparent border border-on-primary/80 text-on-primary px-9 py-3.5 font-label-caps text-label-caps uppercase hover:bg-on-primary hover:text-charcoal transition-colors text-center"
+              className="btn-secondary-dark px-9 py-3.5 text-center"
             >
               Discover Kochi
             </Link>
@@ -85,7 +82,7 @@ export default function Home() {
       </ScrollReveal>
 
       {/* 4. Confirmed Room Categories */}
-      <ScrollReveal className="w-full min-w-0 py-14 md:py-20 bg-surface-container-low overflow-x-clip border-y border-header-border/50">
+      <ScrollReveal className="w-full min-w-0 py-14 md:py-20 bg-surface-container-low overflow-x-clip">
         <div className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
             <div>
@@ -125,8 +122,8 @@ export default function Home() {
 
       {/* 5. Property Overview */}
       <ScrollReveal className="py-14 md:py-20 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
-          <div className="border-t border-header-border pt-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <div className="bg-surface-container-low p-7 md:p-8 rounded-sm">
             <p className="font-label-caps text-[10px] text-brand-gold-text uppercase mb-3">
               Location
             </p>
@@ -138,7 +135,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="border-t border-header-border pt-6">
+          <div className="bg-surface-container-low p-7 md:p-8 rounded-sm">
             <p className="font-label-caps text-[10px] text-brand-gold-text uppercase mb-3">
               Accommodation
             </p>
@@ -150,7 +147,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="border-t border-header-border pt-6">
+          <div className="bg-surface-container-low p-7 md:p-8 rounded-sm">
             <p className="font-label-caps text-[10px] text-brand-gold-text uppercase mb-3">
               Enquiries
             </p>
@@ -172,9 +169,9 @@ export default function Home() {
       </ScrollReveal>
 
       {/* 6. Compact Property Photography Preview */}
-      <ScrollReveal className="py-12 md:py-16 bg-header-champagne/45 border-y border-header-border/50">
+      <ScrollReveal className="py-12 md:py-16 bg-header-champagne/45">
         <div className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 p-7 md:p-10 bg-surface border border-header-border/80 rounded-sm min-w-0">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 p-7 md:p-10 bg-surface shadow-[0_6px_24px_rgba(44,34,20,0.04)] rounded-sm min-w-0">
             <div className="flex items-start gap-4 min-w-0">
               <span
                 className="material-symbols-outlined text-3xl text-brand-gold shrink-0 mt-0.5"
@@ -197,7 +194,7 @@ export default function Home() {
             </div>
             <Link
               href="/gallery"
-              className="border border-header-border text-charcoal px-7 py-3 font-label-caps text-label-caps uppercase hover:border-brand-gold hover:text-brand-gold-text transition-colors text-center whitespace-nowrap shrink-0"
+              className="btn-secondary px-7 py-3 text-center whitespace-nowrap shrink-0"
             >
               View Gallery
             </Link>
@@ -239,7 +236,7 @@ export default function Home() {
             {featuredDestinations.map((dest) => (
               <div key={dest.id} className="snap-start shrink-0 w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333333%-1.333333rem)]">
                 <Link href={`/discover/${dest.slug}`} className="group block h-full">
-                  <div className="relative aspect-[4/3] overflow-hidden mb-4 rounded-sm bg-surface-container-high border border-header-border/50">
+                  <div className="relative aspect-[4/3] overflow-hidden mb-4 rounded-sm bg-surface-container-high">
                     {dest.image ? (
                       <Image
                         src={dest.image.src}
@@ -275,7 +272,7 @@ export default function Home() {
       </ScrollReveal>
 
       {/* 8. Location & Contact */}
-      <ScrollReveal className="py-14 md:py-20 bg-surface-container-low border-t border-header-border/50">
+      <ScrollReveal className="py-14 md:py-20 bg-surface-container-low">
         <div className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
             <p className="font-label-caps text-label-caps text-brand-gold-text uppercase mb-3">
@@ -309,7 +306,7 @@ export default function Home() {
                 href={hotelConfig.location.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-brand-gold text-charcoal font-label-caps text-label-caps uppercase px-7 py-3.5 hover:bg-brand-gold-light transition-colors"
+                className="inline-flex items-center gap-2 btn-primary px-7 py-3.5"
               >
                 Open in Google Maps
                 <span
@@ -322,13 +319,13 @@ export default function Home() {
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center border border-header-border text-charcoal font-label-caps text-label-caps uppercase px-7 py-3.5 hover:border-brand-gold hover:text-brand-gold-text transition-colors"
+                className="inline-flex items-center btn-secondary px-7 py-3.5"
               >
                 Contact Details
               </Link>
             </div>
           </div>
-          <div className="w-full py-12 px-8 bg-surface border border-header-border flex flex-col items-center justify-center text-center rounded-sm">
+          <div className="w-full py-12 px-8 bg-surface shadow-[0_6px_24px_rgba(44,34,20,0.04)] flex flex-col items-center justify-center text-center rounded-sm">
             <span
               className="material-symbols-outlined text-4xl text-brand-gold mb-3"
               style={{ fontVariationSettings: "'FILL' 0" }}
@@ -346,9 +343,16 @@ export default function Home() {
               href={hotelConfig.location.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-header-border text-charcoal font-label-caps text-label-caps uppercase px-6 py-3 hover:border-brand-gold hover:text-brand-gold-text transition-colors"
+              className="inline-flex items-center gap-1.5 text-brand-gold-text font-label-caps text-label-caps uppercase hover:text-charcoal transition-colors group"
             >
               View Map Pin
+              <span
+                className="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 transition-transform"
+                style={{ fontVariationSettings: "'FILL' 0" }}
+                aria-hidden="true"
+              >
+                open_in_new
+              </span>
             </a>
           </div>
         </div>
@@ -370,13 +374,13 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-3.5 justify-center">
             <Link
               href="/rooms"
-              className="bg-brand-gold text-charcoal px-9 py-4 font-label-caps text-label-caps uppercase hover:bg-brand-gold-light transition-colors"
+              className="btn-primary px-9 py-4"
             >
               Explore Rooms
             </Link>
             <a
               href={`mailto:${hotelConfig.email}?subject=${encodeURIComponent(`Stay Enquiry — ${hotelConfig.name}`)}`}
-              className="border border-on-primary/70 text-on-primary px-9 py-4 font-label-caps text-label-caps uppercase hover:bg-on-primary hover:text-charcoal transition-colors"
+              className="btn-secondary-dark px-9 py-4"
             >
               Email Enquiries
             </a>

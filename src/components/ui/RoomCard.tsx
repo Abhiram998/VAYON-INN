@@ -14,7 +14,7 @@ export default function RoomCard({ room, className = "", variant = "full" }: Roo
   const inventoryLabel = `${room.inventoryCount} ${room.inventoryCount === 1 ? "room" : "rooms"} total`;
 
   return (
-    <article className={`group flex flex-col w-full h-full bg-surface-container-lowest border border-header-border/70 rounded-sm overflow-hidden transition-colors duration-300 hover:border-brand-gold ${className}`}>
+    <article className={`group flex flex-col w-full h-full bg-surface-container-lowest rounded-sm overflow-hidden shadow-[0_6px_24px_rgba(44,34,20,0.04)] hover:shadow-[0_12px_32px_rgba(44,34,20,0.08)] transition-shadow duration-300 ${className}`}>
       {/* Fixed Aspect Ratio Image / Restrained Neutral Frame */}
       <Link
         href={`/rooms/${room.slug}`}
@@ -35,7 +35,6 @@ export default function RoomCard({ room, className = "", variant = "full" }: Roo
           </>
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-surface-container-low to-header-champagne/60 px-6 text-center">
-            <div className="w-12 h-px bg-brand-gold/50 mb-4" aria-hidden="true" />
             <span
               className="material-symbols-outlined text-3xl text-brand-gold mb-2.5"
               style={{ fontVariationSettings: "'FILL' 0" }}
@@ -62,7 +61,7 @@ export default function RoomCard({ room, className = "", variant = "full" }: Roo
               {room.name}
             </Link>
           </h2>
-          <span className="shrink-0 font-label-caps text-[10px] uppercase tracking-widest px-2.5 py-1.5 bg-header-champagne border border-header-border text-charcoal">
+          <span className="shrink-0 font-label-caps text-[10px] uppercase tracking-widest px-2.5 py-1.5 bg-header-champagne text-charcoal">
             {inventoryLabel}
           </span>
         </div>
@@ -103,7 +102,7 @@ export default function RoomCard({ room, className = "", variant = "full" }: Roo
 
         {/* Footer Actions */}
         {variant === "full" ? (
-          <div className="mt-auto pt-5 border-t border-header-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mt-auto pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <span className="font-body-md text-sm text-on-surface-variant">
               {room.price !== null ? (
                 <>
@@ -119,13 +118,13 @@ export default function RoomCard({ room, className = "", variant = "full" }: Roo
             <div className="flex gap-3 w-full sm:w-auto">
               <Link
                 href={`/rooms/${room.slug}`}
-                className="flex-1 sm:flex-none text-center bg-brand-gold text-charcoal font-label-caps text-label-caps uppercase px-5 py-3 hover:bg-brand-gold-light transition-colors whitespace-nowrap"
+                className="flex-1 sm:flex-none text-center btn-primary px-5 py-3 whitespace-nowrap"
               >
                 View Details
               </Link>
               <a
                 href={`mailto:${hotelConfig.email}?subject=${encodeURIComponent(`Enquiry: ${room.name} — ${hotelConfig.name}`)}`}
-                className="flex-1 sm:flex-none text-center border border-header-border text-charcoal font-label-caps text-label-caps uppercase px-5 py-3 hover:border-brand-gold hover:text-brand-gold-text transition-colors whitespace-nowrap"
+                className="flex-1 sm:flex-none text-center btn-secondary px-5 py-3 whitespace-nowrap"
               >
                 Enquire
               </a>

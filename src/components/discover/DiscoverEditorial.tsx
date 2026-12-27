@@ -12,7 +12,7 @@ const CATEGORY_LABELS: Record<DiscoverItem["category"], string> = {
 
 function getBadgeClasses(category: DiscoverItem["category"]): string {
   if (category === "essential" || category === "transit") {
-    return "inline-block px-2.5 py-1 bg-surface-container-high border border-header-border text-on-surface-variant font-label-caps text-[10px] uppercase tracking-[0.16em] rounded-sm";
+    return "inline-block px-2.5 py-1 bg-surface-container-high text-on-surface-variant font-label-caps text-[10px] uppercase tracking-[0.16em] rounded-sm";
   }
   return "inline-block font-label-caps text-[11px] text-brand-gold-text uppercase tracking-[0.18em]";
 }
@@ -31,14 +31,14 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
         return (
           <ScrollReveal
             key={item.id}
-            className="flex items-center py-10 md:py-14 border-b border-header-border/60 last:border-b-0"
+            className="flex items-center py-10 md:py-14"
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center w-full">
               {/* Visual Column */}
               <div className={isEven ? "lg:order-2" : "lg:order-1"}>
                 <Link
                   href={`/discover/${item.slug}`}
-                  className="block relative w-full aspect-[4/3] overflow-hidden bg-surface-container border border-header-border/70 rounded-sm group"
+                  className="block relative w-full aspect-[4/3] overflow-hidden bg-surface-container rounded-sm group"
                 >
                   {item.image ? (
                     <Image
@@ -161,10 +161,8 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
                 <div className="flex flex-wrap items-center gap-4">
                   <Link
                     href={`/discover/${item.slug}`}
-                    className={`inline-flex items-center font-label-caps text-label-caps uppercase px-6 py-3 transition-colors ${
-                      isUtility
-                        ? "border border-header-border text-charcoal hover:border-brand-gold hover:text-brand-gold-text"
-                        : "bg-brand-gold text-charcoal hover:bg-brand-gold-light"
+                    className={`inline-flex items-center px-6 py-3 ${
+                      isUtility ? "btn-secondary" : "btn-primary"
                     }`}
                   >
                     View Details
@@ -173,7 +171,7 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
                     href={item.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center text-charcoal font-label-caps text-label-caps uppercase border-b border-header-border pb-1 hover:text-brand-gold-text hover:border-brand-gold transition-colors group"
+                    className="inline-flex items-center text-charcoal font-label-caps text-label-caps uppercase hover:text-brand-gold-text transition-colors group"
                   >
                     Directions
                     <span

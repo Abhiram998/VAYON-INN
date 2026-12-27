@@ -3,7 +3,7 @@ import { hotelConfig } from "@/data/hotel";
 
 export default function Footer() {
   return (
-    <footer className="bg-charcoal w-full py-14 md:py-20 border-t border-brand-gold/25 mt-auto">
+    <footer className="bg-charcoal w-full py-14 md:py-20 mt-auto">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
         <div>
           <Link href="/" className="inline-block mb-5">

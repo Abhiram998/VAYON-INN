@@ -40,7 +40,7 @@ export default function DiscoverTabs() {
     <div>
       {/* Tab switcher */}
       <div
-        className="flex flex-wrap gap-2 mb-6 md:mb-10 border-b border-header-border pb-2"
+        className="flex flex-wrap gap-2 mb-6 md:mb-10 pb-2"
         role="tablist"
         aria-label="Destination categories"
       >
@@ -60,10 +60,10 @@ export default function DiscoverTabs() {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveTab(tab.key)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className={`relative min-h-[44px] px-4 md:px-5 py-2.5 font-label-caps text-[11px] uppercase tracking-widest transition-colors duration-200 whitespace-nowrap rounded-sm border ${
+              className={`relative min-h-[44px] px-4 md:px-5 py-2.5 font-label-caps text-[11px] uppercase tracking-widest transition-colors duration-200 whitespace-nowrap rounded-sm ${
                 selected
-                  ? "bg-header-champagne border-header-border text-charcoal"
-                  : "bg-transparent border-transparent text-on-surface-variant hover:text-charcoal hover:bg-surface-container-low"
+                  ? "bg-header-champagne text-charcoal"
+                  : "bg-transparent text-on-surface-variant hover:text-charcoal hover:bg-surface-container-low"
               }`}
             >
               {tab.label}

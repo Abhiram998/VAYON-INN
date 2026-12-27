@@ -24,6 +24,7 @@
   --color-on-primary-container: #858383;
   --color-inverse-primary: #c8c6c5;
   --color-brand-gold: #c5a059;
+  --color-brand-gold-hover: #b79550;
   --color-brand-gold-light: #d4b06a;
   --color-brand-gold-deep: #a8873d;
   /* Accessible darker gold for small text & active links on ivory/champagne backgrounds */
@@ -186,8 +187,63 @@
 
 @utility header-champagne {
   background-color: var(--color-header-champagne);
-  border-bottom: 1px solid var(--color-header-border);
   box-shadow: var(--shadow-header-champagne);
+}
+
+@layer components {
+  .btn-primary {
+    background-color: var(--color-brand-gold);
+    color: var(--color-charcoal);
+    font-family: var(--font-label-caps);
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+    text-transform: uppercase;
+    border: 0;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-brand-gold-hover);
+    color: var(--color-charcoal);
+  }
+
+  .btn-secondary {
+    background-color: var(--color-header-champagne);
+    color: var(--color-charcoal);
+    font-family: var(--font-label-caps);
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+    text-transform: uppercase;
+    border: 0;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .btn-secondary:hover {
+    background-color: #e6dac6;
+    color: var(--color-charcoal);
+  }
+
+  .btn-secondary-dark {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--color-on-primary);
+    font-family: var(--font-label-caps);
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+    text-transform: uppercase;
+    border: 0;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .btn-secondary-dark:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: var(--color-on-primary);
+  }
 }
 
 /* Marquee Animation */

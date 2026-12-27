@@ -36,13 +36,13 @@ export default function RoomsPage() {
         </ScrollReveal>
 
         {/* Honest Pre-Integration Notice Bar */}
-        <ScrollReveal className="mt-8 p-5 md:p-6 bg-surface-container-low border border-header-border rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <ScrollReveal className="mt-8 p-5 md:p-6 bg-surface-container-low rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <p className="font-body-md text-sm text-on-surface-variant font-light">
             Online booking is not yet available. For room details or stay enquiries, write to us directly.
           </p>
           <a
             href={`mailto:${hotelConfig.email}?subject=${encodeURIComponent(`Room Enquiry — ${hotelConfig.name}`)}`}
-            className="inline-flex items-center justify-center bg-brand-gold text-charcoal font-label-caps text-label-caps uppercase px-6 py-3 hover:bg-brand-gold-light transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center btn-primary px-6 py-3 whitespace-nowrap shrink-0"
           >
             Email Enquiries
           </a>
