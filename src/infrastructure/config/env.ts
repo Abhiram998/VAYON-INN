@@ -11,8 +11,10 @@ const envSchema = z.object({
 const _env = envSchema.safeParse(process.env);
 
 if (!_env.success) {
-  console.error("❌ Invalid environment variables:");
-  console.error(_env.error.format());
+  const invalidKeys = Object.keys(z.flattenError(_env.error).fieldErrors);
+  console.error(
+    `Invalid environment variables: ${invalidKeys.length > 0 ? invalidKeys.join(", ") : "unknown configuration error"}`
+  );
   throw new Error("Invalid environment variables");
 }
 

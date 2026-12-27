@@ -1,5 +1,3 @@
-import { env } from "@/infrastructure/config/env";
-
 export interface Room {
   id: string;
   name: string;
@@ -18,8 +16,6 @@ export class RoomsRepository {
     // e.g., return await db.room.findMany();
     
     // Mock implementation for the stub
-    console.log(`Connecting to DB at ${env.DATABASE_URL}...`);
-    
     return [
       {
         id: "room-1",

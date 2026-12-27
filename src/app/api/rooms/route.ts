@@ -12,7 +12,10 @@ export async function GET() {
     // 3. Return sanitized response
     return NextResponse.json(rooms);
   } catch (error) {
-    console.error("Error fetching rooms:", error);
+    console.error(
+      "Error fetching rooms:",
+      error instanceof Error ? error.message : "Unknown error"
+    );
     return new NextResponse("Internal Server Error", { status: 500 });
   }
 }

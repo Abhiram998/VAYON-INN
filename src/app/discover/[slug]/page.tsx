@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { mockDestinations, hotelConfig } from "@/lib/mockData";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { serializeJsonLd } from "@/lib/jsonld";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -64,7 +65,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <main className="w-full">
         {/* Hero Image */}

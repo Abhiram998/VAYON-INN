@@ -5,6 +5,7 @@ import { Metadata } from "next";
 import { mockRooms, hotelConfig } from "@/lib/mockData";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import RoomCard from "@/components/ui/RoomCard";
+import { serializeJsonLd } from "@/lib/jsonld";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -80,7 +81,7 @@ export default async function RoomDetailsPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       {/* Main Content Canvas */}
       <main className="w-full">

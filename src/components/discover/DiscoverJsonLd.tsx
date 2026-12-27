@@ -1,5 +1,6 @@
 import { topPlaces, topActivities } from "@/data/discover";
 import type { DiscoverItem } from "@/data/discover";
+import { serializeJsonLd } from "@/lib/jsonld";
 
 function toTouristAttractionSchema(item: DiscoverItem) {
   return {
@@ -33,7 +34,7 @@ export default function DiscoverJsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
     />
   );
 }
