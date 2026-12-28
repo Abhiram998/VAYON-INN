@@ -50,12 +50,22 @@ export interface HotelPolicies {
   termsAndConditions: string | null;
 }
 
+export interface HotelLogoAssets {
+  /** Original dark lettering + antique-gold boxed numeral 9 for light backgrounds. */
+  light: string;
+  /** Gold-compatible variant of the identical geometry for dark charcoal backgrounds. */
+  dark: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface HotelConfig {
   name: string;
   brand: string;
   siteUrl: string;
   domainRegistrar: string;
-  logo: string | null;
+  logo: HotelLogoAssets;
   email: string;
   phone: string;
   whatsapp: string;

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { getMailtoUrl, getPhoneHref, getWhatsAppUrl, hotelConfig } from "@/data/hotel";
 
 export default function Footer() {
@@ -10,8 +11,17 @@ export default function Footer() {
             <span className="font-display-lg text-headline-md tracking-tighter gold-shimmer block">
               {hotelConfig.name}
             </span>
-            <span className="font-label-caps text-[10px] uppercase tracking-widest text-brand-gold-light/80 block mt-1">
-              {hotelConfig.brand}
+            <span className="inline-flex items-center gap-1.5 mt-1.5 whitespace-nowrap">
+              <span className="font-label-caps text-[10px] uppercase tracking-[0.18em] text-brand-gold-light/85 leading-none">
+                By
+              </span>
+              <Image
+                src={hotelConfig.logo.dark}
+                alt={hotelConfig.logo.alt}
+                width={hotelConfig.logo.width}
+                height={hotelConfig.logo.height}
+                className="h-[14px] w-auto shrink-0 select-none"
+              />
             </span>
           </Link>
           <p className="font-body-md text-sm text-white/85 font-light leading-relaxed mb-1 max-w-xs">

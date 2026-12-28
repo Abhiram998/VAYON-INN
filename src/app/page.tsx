@@ -35,8 +35,20 @@ export default function Home() {
           <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary mb-3 leading-tight">
             {hotelConfig.name}
           </h1>
-          <p className="font-label-caps text-[10.5px] sm:text-label-caps text-brand-gold-light uppercase tracking-[0.16em] sm:tracking-[0.2em] mb-6 sm:whitespace-nowrap text-balance">
-            {hotelConfig.brand} · {hotelConfig.location.marketingArea}
+          <p className="font-label-caps text-[10.5px] sm:text-label-caps text-brand-gold-light uppercase tracking-[0.16em] sm:tracking-[0.2em] mb-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5">
+            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <span>By</span>
+              <Image
+                src={hotelConfig.logo.dark}
+                alt={hotelConfig.logo.alt}
+                width={hotelConfig.logo.width}
+                height={hotelConfig.logo.height}
+                priority
+                className="h-[14px] sm:h-[16px] w-auto shrink-0 select-none"
+              />
+            </span>
+            <span className="hidden sm:inline text-brand-gold-light/70" aria-hidden="true">·</span>
+            <span className="whitespace-nowrap">{hotelConfig.location.marketingArea}</span>
           </p>
           <p className="font-body-lg text-base md:text-body-lg text-on-primary/85 mb-9 max-w-xl font-light tracking-wide">
             An intimate {TOTAL_PHYSICAL_ROOMS}-room stay near Palarivattom in Kochi — thoughtfully appointed across Executive Room and Signature Suite categories.

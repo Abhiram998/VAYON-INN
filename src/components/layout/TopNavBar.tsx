@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { hotelConfig } from "@/data/hotel";
 
@@ -86,8 +87,18 @@ export default function TopNavBar() {
           <span className="font-display-lg text-2xl sm:text-headline-md tracking-tighter gold-shimmer whitespace-nowrap">
             {hotelConfig.name}
           </span>
-          <span className="font-label-caps text-[10px] uppercase tracking-widest text-on-surface-variant whitespace-nowrap">
-            {hotelConfig.brand}
+          <span className="inline-flex items-center gap-1.5 mt-0.5 whitespace-nowrap">
+            <span className="font-label-caps text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-on-surface-variant leading-none">
+              By
+            </span>
+            <Image
+              src={hotelConfig.logo.light}
+              alt={hotelConfig.logo.alt}
+              width={hotelConfig.logo.width}
+              height={hotelConfig.logo.height}
+              priority
+              className="h-[13px] sm:h-[15px] w-auto shrink-0 select-none"
+            />
           </span>
         </Link>
 
