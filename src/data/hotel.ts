@@ -134,9 +134,25 @@ export function getCanonicalUrl(path = "/"): string {
   return normalized === "/" ? hotelConfig.siteUrl : `${hotelConfig.siteUrl}${normalized}`;
 }
 
+export const OFFICIAL_PRODUCTION_HOST = "nine9hotels.com";
+
 /**
- * Explicit production indexing gate.
+ * Strips ports, whitespace, trailing dots, and takes the first forwarded host entry.
+ * Returns true strictly for the official production hostname (nine9hotels.com).
+ */
+export function isOfficialProductionHost(rawHost: string | null | undefined): boolean {
+  if (!rawHost) return false;
+  const first = rawHost.split(",")[0].trim().toLowerCase();
+  const withoutPort = first.startsWith("[") ? first : first.split(":")[0];
+  const normalized = withoutPort.replace(/\.$/, "");
+  return normalized === OFFICIAL_PRODUCTION_HOST;
+}
+
+/**
+ * Explicit production environment indexing gate.
  * Preview/development builds and any build without ALLOW_INDEXING=true remain non-indexable.
+ * Always combine with isOfficialProductionHost(host) at request time so Vercel deployment
+ * aliases sharing VERCEL_ENV=production never become indexable.
  */
 export function isIndexingAllowed(): boolean {
   if (process.env.ALLOW_INDEXING !== "true") {
@@ -146,4 +162,8 @@ export function isIndexingAllowed(): boolean {
     return false;
   }
   return true;
+}
+
+export function isIndexingAllowedForHost(rawHost: string | null | undefined): boolean {
+  return isIndexingAllowed() && isOfficialProductionHost(rawHost);
 }
