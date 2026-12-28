@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Icon from "@/components/ui/Icon";
 import type { DiscoverItem } from "@/types/discover";
 
 const CATEGORY_LABELS: Record<DiscoverItem["category"], string> = {
@@ -17,7 +18,7 @@ interface DiscoverEditorialProps {
 export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
-      {items.map((item) => {
+      {items.map((item, index) => {
         const isUtility = item.category === "essential" || item.category === "transit";
         const distanceLabel = item.distance ?? `${item.straightLineDistanceKm} km straight-line`;
         const driveLabel =
@@ -36,22 +37,17 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
               className="block relative w-full aspect-[4/3] overflow-hidden bg-surface-container"
             >
               {item.image ? (
-                <Image
-                  src={item.image.src}
-                  alt={item.image.alt}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
+                  <Image
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    fill
+                    priority={index === 0}
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
               ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-surface-container-low to-header-champagne/65 px-6 text-center">
-                  <span
-                    className="material-symbols-outlined text-4xl text-brand-gold mb-2.5"
-                    style={{ fontVariationSettings: "'FILL' 0" }}
-                    aria-hidden="true"
-                  >
-                    {item.icon}
-                  </span>
+                  <Icon name={item.icon} className="w-10 h-10 text-brand-gold mb-2.5" />
                   <span className="font-label-caps text-[10px] uppercase tracking-[0.2em] text-on-surface-variant">
                     {CATEGORY_LABELS[item.category]}
                   </span>
@@ -94,13 +90,7 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
               {/* Distance & Drive Time */}
               <div className="mt-auto space-y-4">
                 <div className="flex items-start gap-2 text-xs text-on-surface-variant font-body-md pt-3 border-t border-charcoal/6">
-                  <span
-                    className="material-symbols-outlined text-[16px] text-brand-gold shrink-0 mt-0.5"
-                    style={{ fontVariationSettings: "'FILL' 0" }}
-                    aria-hidden="true"
-                  >
-                    directions_car
-                  </span>
+                  <Icon name="directions_car" className="w-4 h-4 text-brand-gold mt-0.5" />
                   <span>
                     <span className="text-charcoal font-medium">{distanceLabel}</span>
                     {driveLabel ? ` · ${driveLabel}` : ""}
@@ -124,13 +114,10 @@ export default function DiscoverEditorial({ items }: DiscoverEditorialProps) {
                     className="inline-flex items-center text-charcoal font-label-caps text-[10px] uppercase tracking-[0.16em] hover:text-brand-gold-text transition-colors group/dir whitespace-nowrap"
                   >
                     Directions
-                    <span
-                      className="material-symbols-outlined ml-1 text-[14px] group-hover/dir:translate-x-0.5 transition-transform"
-                      style={{ fontVariationSettings: "'FILL' 0" }}
-                      aria-hidden="true"
-                    >
-                      open_in_new
-                    </span>
+                    <Icon
+                      name="open_in_new"
+                      className="ml-1 w-3.5 h-3.5 group-hover/dir:translate-x-0.5 transition-transform"
+                    />
                   </a>
                 </div>
 

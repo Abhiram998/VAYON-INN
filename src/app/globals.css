@@ -145,18 +145,6 @@
     outline: 2px solid var(--color-brand-gold-text);
     outline-offset: 2px;
   }
-
-  /* Prevent Material Symbols ligature fallback text from expanding mobile layouts before font load */
-  .material-symbols-outlined {
-    display: inline-block;
-    width: 1em;
-    height: 1em;
-    line-height: 1;
-    overflow: hidden;
-    flex-shrink: 0;
-    white-space: nowrap;
-    vertical-align: middle;
-  }
 }
 
 /* Gold Shimmer Animation */

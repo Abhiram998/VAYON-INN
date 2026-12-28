@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getMailtoUrl, getPhoneHref, getWhatsAppUrl, hotelConfig } from "@/data/hotel";
+import Icon from "@/components/ui/Icon";
 
 export default function Footer() {
   return (
@@ -80,13 +81,7 @@ export default function Footer() {
             className="inline-flex items-center gap-3 text-white/85 hover:text-brand-gold-light transition-colors font-body-md text-sm whitespace-nowrap w-fit"
             aria-label={`Call ${hotelConfig.name} at ${hotelConfig.phone}`}
           >
-            <span
-              className="material-symbols-outlined text-lg text-brand-gold shrink-0"
-              style={{ fontVariationSettings: "'FILL' 0" }}
-              aria-hidden="true"
-            >
-              call
-            </span>
+            <Icon name="call" className="w-[18px] h-[18px] text-brand-gold" />
             <span>{hotelConfig.phone}</span>
           </a>
 
@@ -97,13 +92,7 @@ export default function Footer() {
             className="inline-flex items-center gap-3 text-white/85 hover:text-brand-gold-light transition-colors font-body-md text-sm w-fit"
             aria-label={`Message ${hotelConfig.name} on WhatsApp`}
           >
-            <span
-              className="material-symbols-outlined text-lg text-brand-gold shrink-0"
-              style={{ fontVariationSettings: "'FILL' 0" }}
-              aria-hidden="true"
-            >
-              chat
-            </span>
+            <Icon name="chat" className="w-[18px] h-[18px] text-brand-gold" />
             <span>WhatsApp Enquiry</span>
           </a>
 
@@ -112,13 +101,7 @@ export default function Footer() {
             className="inline-flex items-center gap-3 text-white/85 hover:text-brand-gold-light transition-colors font-body-md text-sm whitespace-nowrap w-fit"
             aria-label={`Email ${hotelConfig.name} at ${hotelConfig.email}`}
           >
-            <span
-              className="material-symbols-outlined text-lg text-brand-gold shrink-0"
-              style={{ fontVariationSettings: "'FILL' 0" }}
-              aria-hidden="true"
-            >
-              mail
-            </span>
+            <Icon name="mail" className="w-[18px] h-[18px] text-brand-gold" />
             <span>{hotelConfig.email}</span>
           </a>
 
@@ -128,13 +111,7 @@ export default function Footer() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-3 text-white/85 hover:text-brand-gold-light transition-colors font-body-md text-sm w-fit"
           >
-            <span
-              className="material-symbols-outlined text-lg text-brand-gold shrink-0"
-              style={{ fontVariationSettings: "'FILL' 0" }}
-              aria-hidden="true"
-            >
-              location_on
-            </span>
+            <Icon name="location_on" className="w-[18px] h-[18px] text-brand-gold" />
             <span>Directions on Google Maps</span>
           </a>
         </div>

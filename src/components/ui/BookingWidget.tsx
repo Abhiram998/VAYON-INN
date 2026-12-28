@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Icon from "@/components/ui/Icon";
 import { getPhoneHref } from "@/data/hotel";
 import { buildEmailEnquiryUrl, buildWhatsAppEnquiryUrl } from "@/lib/booking/booking-config";
 
@@ -27,39 +28,21 @@ export default function BookingWidget() {
               rel="noopener noreferrer"
               className="btn-primary px-6 py-3.5 text-center whitespace-nowrap inline-flex items-center justify-center gap-2"
             >
-              <span
-                className="material-symbols-outlined text-[16px]"
-                style={{ fontVariationSettings: "'FILL' 0" }}
-                aria-hidden="true"
-              >
-                chat
-              </span>
+              <Icon name="chat" className="w-4 h-4" />
               WhatsApp Enquiry
             </a>
             <a
               href={getPhoneHref()}
               className="btn-secondary px-6 py-3.5 text-center whitespace-nowrap inline-flex items-center justify-center gap-2"
             >
-              <span
-                className="material-symbols-outlined text-[16px]"
-                style={{ fontVariationSettings: "'FILL' 0" }}
-                aria-hidden="true"
-              >
-                call
-              </span>
+              <Icon name="call" className="w-4 h-4" />
               Call Hotel
             </a>
             <a
               href={buildEmailEnquiryUrl()}
               className="btn-secondary px-6 py-3.5 text-center whitespace-nowrap inline-flex items-center justify-center gap-2"
             >
-              <span
-                className="material-symbols-outlined text-[16px]"
-                style={{ fontVariationSettings: "'FILL' 0" }}
-                aria-hidden="true"
-              >
-                mail
-              </span>
+              <Icon name="mail" className="w-4 h-4" />
               Email
             </a>
             <Link

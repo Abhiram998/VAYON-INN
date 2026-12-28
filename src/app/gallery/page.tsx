@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getCanonicalUrl, hotelConfig } from "@/data/hotel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import Icon from "@/components/ui/Icon";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -52,13 +53,7 @@ export default function GalleryPage() {
               key={slot.id}
               className="aspect-[16/10] bg-gradient-to-br from-surface-container-low to-header-champagne/55 rounded-sm flex flex-col items-center justify-center p-6 text-center"
             >
-              <span
-                className="material-symbols-outlined text-2xl text-brand-gold mb-2.5"
-                style={{ fontVariationSettings: "'FILL' 0" }}
-                aria-hidden="true"
-              >
-                photo_camera
-              </span>
+              <Icon name="photo_camera" className="w-7 h-7 text-brand-gold mb-2.5" />
               <h2 className="font-headline-md text-xl text-charcoal mb-1">
                 {slot.label}
               </h2>

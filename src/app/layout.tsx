@@ -87,12 +87,6 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`scroll-smooth ${playfairDisplay.variable} ${montserrat.variable}`}>
-      <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body className="antialiased min-h-screen flex flex-col selection:bg-secondary-container selection:text-on-secondary-container">
         <script
           type="application/ld+json"

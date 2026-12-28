@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import Icon from "@/components/ui/Icon";
 import BookingWidget from "@/components/ui/BookingWidget";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import RoomCard from "@/components/ui/RoomCard";
@@ -110,13 +111,10 @@ export default function Home() {
               className="inline-flex items-center text-brand-gold-text font-label-caps text-label-caps uppercase hover:text-charcoal transition-colors w-fit group"
             >
               View All Rooms
-              <span
-                className="material-symbols-outlined ml-2 text-[18px] group-hover:translate-x-1 transition-transform"
-                style={{ fontVariationSettings: "'FILL' 0" }}
-                aria-hidden="true"
-              >
-                arrow_forward
-              </span>
+              <Icon
+                name="arrow_forward"
+                className="ml-2 w-[18px] h-[18px] group-hover:translate-x-1 transition-transform"
+              />
             </Link>
           </div>
 
@@ -155,13 +153,7 @@ export default function Home() {
               <ul className="space-y-3 font-body-md text-sm text-on-surface-variant">
                 {group.items.map((item) => (
                   <li key={item.label} className="flex items-start gap-2.5">
-                    <span
-                      className="material-symbols-outlined text-[18px] text-brand-gold shrink-0 mt-0.5"
-                      style={{ fontVariationSettings: "'FILL' 0" }}
-                      aria-hidden="true"
-                    >
-                      {item.icon}
-                    </span>
+                    <Icon name={item.icon} className="w-[18px] h-[18px] text-brand-gold mt-0.5" />
                     <span className="leading-snug">{item.label}</span>
                   </li>
                 ))}
@@ -228,13 +220,7 @@ export default function Home() {
       <ScrollReveal className="py-12 md:py-16 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 p-7 md:p-10 bg-surface-container-low rounded-sm min-w-0">
           <div className="flex items-start gap-4 min-w-0">
-            <span
-              className="material-symbols-outlined text-3xl text-brand-gold shrink-0 mt-0.5"
-              style={{ fontVariationSettings: "'FILL' 0" }}
-              aria-hidden="true"
-            >
-              photo_camera
-            </span>
+            <Icon name="photo_camera" className="w-8 h-8 text-brand-gold mt-0.5" />
             <div className="min-w-0">
               <p className="font-label-caps text-[10px] text-brand-gold-text uppercase mb-1.5">
                 Gallery
@@ -275,13 +261,10 @@ export default function Home() {
             className="inline-flex items-center text-brand-gold-text font-label-caps text-label-caps uppercase hover:text-charcoal transition-colors w-fit group shrink-0"
           >
             All {allDiscoverItems.length} Places
-            <span
-              className="material-symbols-outlined ml-2 text-[18px] group-hover:translate-x-1 transition-transform"
-              style={{ fontVariationSettings: "'FILL' 0" }}
-              aria-hidden="true"
-            >
-              arrow_forward
-            </span>
+            <Icon
+              name="arrow_forward"
+              className="ml-2 w-[18px] h-[18px] group-hover:translate-x-1 transition-transform"
+            />
           </Link>
         </div>
 
@@ -301,9 +284,7 @@ export default function Home() {
                       />
                     ) : (
                       <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="material-symbols-outlined text-4xl text-brand-gold" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">
-                          {dest.icon}
-                        </span>
+                        <Icon name={dest.icon} className="w-10 h-10 text-brand-gold" />
                       </div>
                     )}
                   </div>
@@ -387,13 +368,7 @@ export default function Home() {
                 className="inline-flex items-center gap-2 btn-primary px-7 py-3.5"
               >
                 Open in Google Maps
-                <span
-                  className="material-symbols-outlined text-[16px]"
-                  style={{ fontVariationSettings: "'FILL' 0" }}
-                  aria-hidden="true"
-                >
-                  open_in_new
-                </span>
+                <Icon name="open_in_new" className="w-4 h-4" />
               </a>
               <Link
                 href="/contact"
@@ -404,13 +379,7 @@ export default function Home() {
             </div>
           </div>
           <div className="w-full py-12 px-8 bg-surface shadow-[0_6px_24px_rgba(44,34,20,0.04)] flex flex-col items-center justify-center text-center rounded-sm">
-            <span
-              className="material-symbols-outlined text-4xl text-brand-gold mb-3"
-              style={{ fontVariationSettings: "'FILL' 0" }}
-              aria-hidden="true"
-            >
-              location_on
-            </span>
+            <Icon name="location_on" className="w-10 h-10 text-brand-gold mb-3" />
             <p className="font-headline-md text-2xl text-charcoal mb-1.5">
               {hotelConfig.location.locality}, {hotelConfig.location.city}
             </p>
@@ -427,13 +396,10 @@ export default function Home() {
               className="inline-flex items-center gap-1.5 text-brand-gold-text font-label-caps text-label-caps uppercase hover:text-charcoal transition-colors group"
             >
               View Map Pin
-              <span
-                className="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 transition-transform"
-                style={{ fontVariationSettings: "'FILL' 0" }}
-                aria-hidden="true"
-              >
-                open_in_new
-              </span>
+              <Icon
+                name="open_in_new"
+                className="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
+              />
             </a>
           </div>
         </div>

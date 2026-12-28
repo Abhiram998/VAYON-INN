@@ -5,6 +5,7 @@ import { buildWhatsAppEnquiryUrl } from "@/lib/booking/booking-config";
 import { isOnlineInquiryConfigured } from "@/lib/email/inquiry-email";
 import InquiryForm from "@/components/contact/InquiryForm";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import Icon from "@/components/ui/Icon";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -47,13 +48,7 @@ export default async function ContactPage({
           <div className="lg:col-span-6 bg-surface-container-lowest shadow-[0_6px_24px_rgba(44,34,20,0.04)] rounded-sm p-7 md:p-10 flex flex-col justify-between gap-8">
             <div className="space-y-6">
               <div className="flex items-start gap-4">
-                <span
-                  className="material-symbols-outlined text-brand-gold mt-0.5 shrink-0"
-                  style={{ fontVariationSettings: "'FILL' 0" }}
-                  aria-hidden="true"
-                >
-                  location_on
-                </span>
+                <Icon name="location_on" className="w-5 h-5 text-brand-gold mt-0.5" />
                 <div>
                   <h2 className="font-label-caps text-[11px] text-charcoal uppercase mb-1.5">
                     Location
@@ -71,25 +66,13 @@ export default async function ContactPage({
                     className="inline-flex items-center gap-1.5 text-brand-gold-text font-label-caps text-[11px] uppercase hover:text-charcoal transition-colors underline underline-offset-4"
                   >
                     Open in Google Maps
-                    <span
-                      className="material-symbols-outlined text-[16px]"
-                      style={{ fontVariationSettings: "'FILL' 0" }}
-                      aria-hidden="true"
-                    >
-                      open_in_new
-                    </span>
+                    <Icon name="open_in_new" className="w-4 h-4" />
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-4">
-                <span
-                  className="material-symbols-outlined text-brand-gold mt-0.5 shrink-0"
-                  style={{ fontVariationSettings: "'FILL' 0" }}
-                  aria-hidden="true"
-                >
-                  call
-                </span>
+                <Icon name="call" className="w-5 h-5 text-brand-gold mt-0.5" />
                 <div>
                   <h2 className="font-label-caps text-[11px] text-charcoal uppercase mb-1.5">
                     Telephone
@@ -104,13 +87,7 @@ export default async function ContactPage({
               </div>
 
               <div className="flex items-start gap-4">
-                <span
-                  className="material-symbols-outlined text-brand-gold mt-0.5 shrink-0"
-                  style={{ fontVariationSettings: "'FILL' 0" }}
-                  aria-hidden="true"
-                >
-                  chat
-                </span>
+                <Icon name="chat" className="w-5 h-5 text-brand-gold mt-0.5" />
                 <div>
                   <h2 className="font-label-caps text-[11px] text-charcoal uppercase mb-1.5">
                     WhatsApp
@@ -127,13 +104,7 @@ export default async function ContactPage({
               </div>
 
               <div className="flex items-start gap-4">
-                <span
-                  className="material-symbols-outlined text-brand-gold mt-0.5 shrink-0"
-                  style={{ fontVariationSettings: "'FILL' 0" }}
-                  aria-hidden="true"
-                >
-                  mail
-                </span>
+                <Icon name="mail" className="w-5 h-5 text-brand-gold mt-0.5" />
                 <div>
                   <h2 className="font-label-caps text-[11px] text-charcoal uppercase mb-1.5">
                     Email
@@ -148,13 +119,7 @@ export default async function ContactPage({
               </div>
 
               <div className="flex items-start gap-4">
-                <span
-                  className="material-symbols-outlined text-brand-gold mt-0.5 shrink-0"
-                  style={{ fontVariationSettings: "'FILL' 0" }}
-                  aria-hidden="true"
-                >
-                  schedule
-                </span>
+                <Icon name="schedule" className="w-5 h-5 text-brand-gold mt-0.5" />
                 <div>
                   <h2 className="font-label-caps text-[11px] text-charcoal uppercase mb-1.5">
                     Check-In &amp; Check-Out
@@ -174,26 +139,17 @@ export default async function ContactPage({
                 className="inline-flex items-center gap-2 btn-secondary px-6 py-3"
               >
                 Directions
-                <span
-                  className="material-symbols-outlined text-[16px]"
-                  style={{ fontVariationSettings: "'FILL' 0" }}
-                  aria-hidden="true"
-                >
-                  open_in_new
-                </span>
+                <Icon name="open_in_new" className="w-4 h-4" />
               </a>
               <Link
                 href="/discover"
                 className="inline-flex items-center gap-1.5 text-brand-gold-text font-label-caps text-label-caps uppercase hover:text-charcoal transition-colors group"
               >
                 Explore Destinations
-                <span
-                  className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform"
-                  style={{ fontVariationSettings: "'FILL' 0" }}
-                  aria-hidden="true"
-                >
-                  arrow_forward
-                </span>
+                <Icon
+                  name="arrow_forward"
+                  className="w-[18px] h-[18px] group-hover:translate-x-1 transition-transform"
+                />
               </Link>
             </div>
           </div>

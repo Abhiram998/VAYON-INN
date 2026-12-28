@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useEffect } from "react";
+import Icon from "@/components/ui/Icon";
 
 interface CarouselScrollWrapperProps {
   children: React.ReactNode;
@@ -22,7 +23,7 @@ export default function CarouselScrollWrapper({ children, className = "" }: Caro
 
   useEffect(() => {
     updateScrollButtons();
-    window.addEventListener("resize", updateScrollButtons);
+    window.addEventListener("resize", updateScrollButtons, { passive: true });
     return () => window.removeEventListener("resize", updateScrollButtons);
   }, []);
 
@@ -50,9 +51,7 @@ export default function CarouselScrollWrapper({ children, className = "" }: Caro
         }`}
         aria-label="Scroll left"
       >
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">
-          chevron_left
-        </span>
+        <Icon name="chevron_left" className="w-5 h-5" />
       </button>
 
       {/* Right Navigation Arrow (Hidden on mobile) */}
@@ -65,9 +64,7 @@ export default function CarouselScrollWrapper({ children, className = "" }: Caro
         }`}
         aria-label="Scroll right"
       >
-        <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">
-          chevron_right
-        </span>
+        <Icon name="chevron_right" className="w-5 h-5" />
       </button>
 
       {/* Scrollable Container */}

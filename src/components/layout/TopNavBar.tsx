@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { hotelConfig } from "@/data/hotel";
+import Icon from "@/components/ui/Icon";
 
 const NAV_LINKS = [
   { href: "/", label: "Home", match: (p: string) => p === "/" },
@@ -138,13 +139,7 @@ export default function TopNavBar() {
           aria-controls="mobile-navigation-menu"
           onClick={() => setIsOpen((prev) => !prev)}
         >
-          <span
-            className="material-symbols-outlined"
-            style={{ fontVariationSettings: "'FILL' 0" }}
-            aria-hidden="true"
-          >
-            {isOpen ? "close" : "menu"}
-          </span>
+          <Icon name={isOpen ? "close" : "menu"} className="w-6 h-6" />
         </button>
       </div>
 

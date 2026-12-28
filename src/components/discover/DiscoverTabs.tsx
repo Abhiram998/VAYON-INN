@@ -9,6 +9,7 @@ import {
   exploreKerala,
 } from "@/data/discover";
 import DiscoverEditorial from "./DiscoverEditorial";
+import Icon from "@/components/ui/Icon";
 
 const tabs = [
   {
@@ -88,13 +89,10 @@ export default function DiscoverTabs() {
               </option>
             ))}
           </select>
-          <span
-            className="material-symbols-outlined pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[22px] text-brand-gold-text"
-            style={{ fontVariationSettings: "'FILL' 0" }}
-            aria-hidden="true"
-          >
-            expand_more
-          </span>
+          <Icon
+            name="expand_more"
+            className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-[22px] h-[22px] text-brand-gold-text"
+          />
         </div>
       </div>
 
@@ -171,13 +169,7 @@ export default function DiscoverTabs() {
         aria-label="Travel distance information"
         className="mt-10 p-5 md:p-6 bg-surface-container-low rounded-sm flex items-start gap-3"
       >
-        <span
-          className="material-symbols-outlined text-[18px] text-brand-gold shrink-0 mt-0.5"
-          style={{ fontVariationSettings: "'FILL' 0" }}
-          aria-hidden="true"
-        >
-          info
-        </span>
+        <Icon name="info" className="w-[18px] h-[18px] text-brand-gold mt-0.5" />
         <p className="font-body-md text-xs text-on-surface-variant font-light leading-relaxed">
           Road distances are calculated via OpenStreetMap routing from our Vennala, Kochi location pin. Drive times are approximate estimates — hill roads, monsoons, and live city traffic can change actual journey durations. Please verify opening hours, ticket fees, and seasonal conditions directly before travelling.
         </p>

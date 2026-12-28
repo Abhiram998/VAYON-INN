@@ -6,6 +6,7 @@ import { rooms, getRoomBySlug } from "@/data/rooms";
 import { getCanonicalUrl, getPhoneHref, hotelConfig } from "@/data/hotel";
 import { buildEmailEnquiryUrl, buildWhatsAppEnquiryUrl } from "@/lib/booking/booking-config";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import Icon from "@/components/ui/Icon";
 import RoomCard from "@/components/ui/RoomCard";
 import { serializeJsonLd } from "@/lib/jsonld";
 
@@ -138,13 +139,10 @@ export default async function RoomDetailsPage({ params }: Props) {
               href="/rooms"
               className="inline-flex items-center text-brand-gold-light font-label-caps text-label-caps uppercase mb-6 hover:text-on-primary transition-colors group"
             >
-              <span
-                className="material-symbols-outlined mr-2 text-[18px] group-hover:-translate-x-1 transition-transform"
-                style={{ fontVariationSettings: "'FILL' 0" }}
-                aria-hidden="true"
-              >
-                arrow_back
-              </span>
+              <Icon
+                name="arrow_back"
+                className="mr-2 w-[18px] h-[18px] group-hover:-translate-x-1 transition-transform"
+              />
               All Rooms
             </Link>
             <div className="flex flex-wrap items-center gap-3 mb-3">
@@ -208,13 +206,7 @@ export default async function RoomDetailsPage({ params }: Props) {
                 {room.amenityGroups.map((group) => (
                   <div key={group.id} className="bg-surface-container-low p-5 md:p-6 rounded-sm">
                     <div className="flex items-center gap-2.5 mb-4">
-                      <span
-                        className="material-symbols-outlined text-[20px] text-brand-gold shrink-0"
-                        style={{ fontVariationSettings: "'FILL' 0" }}
-                        aria-hidden="true"
-                      >
-                        {group.icon}
-                      </span>
+                      <Icon name={group.icon} className="w-5 h-5 text-brand-gold" />
                       <h3 className="font-headline-md text-lg text-charcoal">
                         {group.title}
                       </h3>
@@ -256,13 +248,7 @@ export default async function RoomDetailsPage({ params }: Props) {
                 </div>
               ) : (
                 <div className="p-8 md:p-10 bg-surface-container-low rounded-sm flex items-center gap-5">
-                  <span
-                    className="material-symbols-outlined text-3xl text-brand-gold shrink-0"
-                    style={{ fontVariationSettings: "'FILL' 0" }}
-                    aria-hidden="true"
-                  >
-                    photo_camera
-                  </span>
+                  <Icon name="photo_camera" className="w-8 h-8 text-brand-gold" />
                   <p className="font-body-md text-sm text-on-surface-variant font-light">
                     Verified photography for the {room.name} is being prepared and will be published here once available.
                   </p>

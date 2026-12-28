@@ -9,6 +9,7 @@ import {
 } from "@/data/discover";
 import { getCanonicalUrl, hotelConfig } from "@/data/hotel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import Icon from "@/components/ui/Icon";
 import { serializeJsonLd } from "@/lib/jsonld";
 
 const CATEGORY_LABELS = {
@@ -118,13 +119,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
               className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(197,160,89,0.22)_0%,_rgba(26,26,26,0.97)_70%)] pointer-events-none"
               aria-hidden="true"
             />
-            <span
-              className="relative z-10 material-symbols-outlined text-5xl text-brand-gold"
-              style={{ fontVariationSettings: "'FILL' 0" }}
-              aria-hidden="true"
-            >
-              {destination.icon}
-            </span>
+            <Icon name={destination.icon} className="relative z-10 w-12 h-12 text-brand-gold" />
           </section>
         )}
 
@@ -139,13 +134,10 @@ export default async function DestinationDetailsPage({ params }: Props) {
               href="/discover"
               className="inline-flex items-center text-brand-gold-text font-label-caps text-label-caps uppercase mb-7 hover:text-charcoal transition-colors group"
             >
-              <span
-                className="material-symbols-outlined mr-2 text-[18px] group-hover:-translate-x-1 transition-transform"
-                style={{ fontVariationSettings: "'FILL' 0" }}
-                aria-hidden="true"
-              >
-                arrow_back
-              </span>
+              <Icon
+                name="arrow_back"
+                className="mr-2 w-[18px] h-[18px] group-hover:-translate-x-1 transition-transform"
+              />
               Back to Discover
             </Link>
 
@@ -198,13 +190,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
             {/* Practical Visitor Info Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-sm text-on-surface-variant font-body-md mb-10">
               <div className="flex items-start gap-3">
-                <span
-                  className="material-symbols-outlined text-xl text-brand-gold shrink-0 mt-0.5"
-                  style={{ fontVariationSettings: "'FILL' 0" }}
-                  aria-hidden="true"
-                >
-                  directions_car
-                </span>
+                <Icon name="directions_car" className="w-5 h-5 text-brand-gold mt-0.5" />
                 <div>
                   <p className="font-label-caps text-[10px] uppercase text-charcoal mb-0.5">
                     From {hotelConfig.location.locality}, Kochi
@@ -226,13 +212,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
               </div>
 
               <div className="flex items-start gap-3">
-                <span
-                  className="material-symbols-outlined text-xl text-brand-gold shrink-0 mt-0.5"
-                  style={{ fontVariationSettings: "'FILL' 0" }}
-                  aria-hidden="true"
-                >
-                  location_on
-                </span>
+                <Icon name="location_on" className="w-5 h-5 text-brand-gold mt-0.5" />
                 <div>
                   <p className="font-label-caps text-[10px] uppercase text-charcoal mb-0.5">
                     Location
@@ -243,13 +223,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
 
               {destination.hours && (
                 <div className="flex items-start gap-3">
-                  <span
-                    className="material-symbols-outlined text-xl text-brand-gold shrink-0 mt-0.5"
-                    style={{ fontVariationSettings: "'FILL' 0" }}
-                    aria-hidden="true"
-                  >
-                    schedule
-                  </span>
+                  <Icon name="schedule" className="w-5 h-5 text-brand-gold mt-0.5" />
                   <div>
                     <p className="font-label-caps text-[10px] uppercase text-charcoal mb-0.5">
                       Typical Hours / Season
@@ -261,13 +235,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
 
               {destination.entryFee && (
                 <div className="flex items-start gap-3">
-                  <span
-                    className="material-symbols-outlined text-xl text-brand-gold shrink-0 mt-0.5"
-                    style={{ fontVariationSettings: "'FILL' 0" }}
-                    aria-hidden="true"
-                  >
-                    confirmation_number
-                  </span>
+                  <Icon name="confirmation_number" className="w-5 h-5 text-brand-gold mt-0.5" />
                   <div>
                     <p className="font-label-caps text-[10px] uppercase text-charcoal mb-0.5">
                       Entry Information
@@ -318,13 +286,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
             {/* Verified Travel Guidance Note */}
             {destination.travelNote && (
               <div className="mt-8 p-5 bg-header-champagne/40 rounded-sm flex items-start gap-3">
-                <span
-                  className="material-symbols-outlined text-[20px] text-brand-gold-text shrink-0 mt-0.5"
-                  style={{ fontVariationSettings: "'FILL' 0" }}
-                  aria-hidden="true"
-                >
-                  info
-                </span>
+                <Icon name="info" className="w-5 h-5 text-brand-gold-text mt-0.5" />
                 <div>
                   <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">
                     Travel Guidance
@@ -393,13 +355,7 @@ export default async function DestinationDetailsPage({ params }: Props) {
                           />
                         ) : (
                           <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-surface-container-low to-header-champagne/60">
-                            <span
-                              className="material-symbols-outlined text-4xl text-brand-gold"
-                              style={{ fontVariationSettings: "'FILL' 0" }}
-                              aria-hidden="true"
-                            >
-                              {item.icon}
-                            </span>
+                            <Icon name={item.icon} className="w-10 h-10 text-brand-gold" />
                           </div>
                         )}
                       </div>

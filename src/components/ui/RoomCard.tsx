@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Icon from "@/components/ui/Icon";
 import type { Room } from "@/types/room";
 import { buildWhatsAppEnquiryUrl } from "@/lib/booking/booking-config";
 
@@ -35,13 +36,7 @@ export default function RoomCard({ room, className = "", variant = "full" }: Roo
           </>
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-surface-container-low to-header-champagne/60 px-6 text-center">
-            <span
-              className="material-symbols-outlined text-3xl text-brand-gold mb-2.5"
-              style={{ fontVariationSettings: "'FILL' 0" }}
-              aria-hidden="true"
-            >
-              bed
-            </span>
+            <Icon name="bed" className="w-8 h-8 text-brand-gold mb-2.5" />
             <span className="font-label-caps text-[10px] uppercase tracking-[0.2em] text-on-surface-variant">
               Photography Pending
             </span>
@@ -69,15 +64,15 @@ export default function RoomCard({ room, className = "", variant = "full" }: Roo
         {/* Confirmed Specs Row */}
         <div className="flex flex-wrap gap-x-5 gap-y-2 font-body-md text-sm text-on-surface-variant">
           <span className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[16px] text-brand-gold" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">square_foot</span>
+            <Icon name="square_foot" className="w-4 h-4 text-brand-gold" />
             {room.sizeSqFt} sq. ft.
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[16px] text-brand-gold" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">bed</span>
+            <Icon name="bed" className="w-4 h-4 text-brand-gold" />
             {room.bedType}
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[16px] text-brand-gold" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">group</span>
+            <Icon name="group" className="w-4 h-4 text-brand-gold" />
             {occupancyLabel}
           </span>
         </div>
@@ -142,13 +137,10 @@ export default function RoomCard({ room, className = "", variant = "full" }: Roo
               className="inline-flex items-center text-brand-gold-text font-label-caps text-label-caps uppercase hover:text-charcoal transition-colors group"
             >
               View Room
-              <span
-                className="material-symbols-outlined ml-2 text-[18px] group-hover:translate-x-1 transition-transform duration-300"
-                style={{ fontVariationSettings: "'FILL' 0" }}
-                aria-hidden="true"
-              >
-                arrow_forward
-              </span>
+              <Icon
+                name="arrow_forward"
+                className="ml-2 w-[18px] h-[18px] group-hover:translate-x-1 transition-transform duration-300"
+              />
             </Link>
             <span className="font-body-md text-xs text-on-surface-variant">
               Extra bed on request
