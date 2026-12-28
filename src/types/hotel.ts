@@ -7,6 +7,8 @@ export interface HotelLocation {
   /** Unverified full street address remains null until client confirms. */
   streetAddress: string | null;
   locality: string;
+  /** Client-preferred recognizable marketing area reference. */
+  marketingArea: string;
   city: string;
   region: string;
   country: string;
@@ -25,6 +27,29 @@ export interface HotelBookingConfig {
   isConfigured: boolean;
 }
 
+export interface HotelFacilityItem {
+  label: string;
+  icon: string;
+}
+
+export interface HotelFacilityGroup {
+  id: string;
+  title: string;
+  items: HotelFacilityItem[];
+}
+
+export interface HotelPolicies {
+  checkInTime: string;
+  checkOutTime: string;
+  guestIdentification: string;
+  pets: string;
+  earlyCheckInLateCheckOut: string;
+  /** Pending client approval — keep null until supplied and approved. */
+  cancellationPolicy: string | null;
+  privacyPolicy: string | null;
+  termsAndConditions: string | null;
+}
+
 export interface HotelConfig {
   name: string;
   brand: string;
@@ -32,17 +57,15 @@ export interface HotelConfig {
   domainRegistrar: string;
   logo: string | null;
   email: string;
-  phone: string | null;
-  whatsapp: string | null;
+  phone: string;
+  whatsapp: string;
   location: HotelLocation;
   roomSummary: {
     totalCategories: number;
     totalPhysicalRooms: number;
   };
-  policies: {
-    checkInTime: string | null;
-    checkOutTime: string | null;
-  };
+  policies: HotelPolicies;
+  facilities: HotelFacilityGroup[];
   socialLinks: {
     instagram: string | null;
     facebook: string | null;

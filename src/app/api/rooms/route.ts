@@ -34,8 +34,12 @@ export async function GET() {
 
     return NextResponse.json(
       {
-        status: "ok",
+        status: "catalog_only",
         bookingStatus: hotelConfig.booking.status,
+        pricingAvailable: false,
+        liveAvailabilityAvailable: false,
+        message:
+          "Confirmed room catalog specifications and physical inventory. Live rates and availability are not yet published online; contact the hotel directly for enquiries.",
         totalCategories: TOTAL_ROOM_CATEGORIES,
         totalPhysicalRooms: TOTAL_PHYSICAL_ROOMS,
         categories,

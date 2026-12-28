@@ -1,4 +1,4 @@
-export type DiscoverCategory = "place" | "experience" | "transit" | "essential";
+export type DiscoverCategory = "place" | "experience" | "transit" | "essential" | "kerala";
 
 export type DiscoverSchemaType =
   | "TouristAttraction"
@@ -8,7 +8,8 @@ export type DiscoverSchemaType =
   | "TrainStation"
   | "Airport"
   | "BusStation"
-  | "Hospital";
+  | "Hospital"
+  | "TouristDestination";
 
 export type LocationVerificationStatus = "requires_verification" | "verified";
 
@@ -46,6 +47,12 @@ export interface DiscoverItem {
   hours: string | null;
   entryFee: string | null;
   bestTime?: string;
+  /** Optional highlights/attractions for wider Kerala destinations. */
+  highlights?: string[];
+  /** Practical travel guidance note (e.g., mountain ghat roads, day-trip vs overnight). */
+  travelNote?: string;
+  /** True for wider Kerala destinations well outside Kochi city limits. */
+  isWiderKerala?: boolean;
   officialUrl: string | null;
   mapUrl: string;
   icon: string;

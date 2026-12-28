@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { rooms, getRoomBySlug } from "@/data/rooms";
-import { getCanonicalUrl, hotelConfig } from "@/data/hotel";
+import { getCanonicalUrl, getMailtoUrl, getPhoneHref, getWhatsAppUrl, hotelConfig } from "@/data/hotel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import RoomCard from "@/components/ui/RoomCard";
 import { serializeJsonLd } from "@/lib/jsonld";
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const description =
     room.description ??
-    `${room.name} at ${hotelConfig.name} ${hotelConfig.brand} in ${hotelConfig.location.locality}, ${hotelConfig.location.city}. ${room.inventoryCount} total rooms in this category.`;
+    `${room.name} at ${hotelConfig.name} ${hotelConfig.brand}, ${hotelConfig.location.marketingArea}. ${room.sizeSqFt} sq. ft., ${room.bedType}, ${room.inventoryCount} total rooms.`;
 
   return {
     title: room.name,
@@ -69,7 +69,6 @@ export default async function RoomDetailsPage({ params }: Props) {
 
   const otherRooms = rooms.filter((r) => r.id !== room.id);
   const inventoryLabel = `${room.inventoryCount} ${room.inventoryCount === 1 ? "room" : "rooms"} total`;
-  const hasSpecs = room.size !== null || room.bedType !== null || room.maxGuests !== null;
 
   // Schema.org JSON-LD: emit only confirmed/verified fields.
   const jsonLd: Record<string, unknown> = {
@@ -84,31 +83,24 @@ export default async function RoomDetailsPage({ params }: Props) {
     },
     ...(room.description ? { description: room.description } : {}),
     ...(room.images.main ? { image: room.images.main.url } : {}),
-    ...(room.maxGuests !== null
-      ? {
-          occupancy: {
-            "@type": "QuantitativeValue",
-            value: room.maxGuests,
-          },
-        }
-      : {}),
-    ...(room.bedType !== null
-      ? {
-          bed: {
-            "@type": "BedDetails",
-            typeOfBed: room.bedType,
-          },
-        }
-      : {}),
-    ...(room.size !== null
-      ? {
-          floorSize: {
-            "@type": "QuantitativeValue",
-            value: room.size,
-            unitCode: "SQM",
-          },
-        }
-      : {}),
+    floorSize: {
+      "@type": "QuantitativeValue",
+      value: room.sizeSqFt,
+      unitCode: "FTK",
+    },
+    bed: {
+      "@type": "BedDetails",
+      typeOfBed: room.bedType,
+    },
+    occupancy: {
+      "@type": "QuantitativeValue",
+      maxValue: room.maxAdults + room.maxChildren,
+    },
+    amenityFeature: room.amenities.map((amenity) => ({
+      "@type": "LocationFeatureSpecification",
+      name: amenity,
+      value: true,
+    })),
   };
 
   return (
@@ -121,7 +113,7 @@ export default async function RoomDetailsPage({ params }: Props) {
         {/* Hero Header */}
         <section
           className={`w-full relative overflow-hidden bg-charcoal flex items-end ${
-            room.images.main ? "min-h-[420px] md:min-h-[520px]" : "min-h-[300px] md:min-h-[360px]"
+            room.images.main ? "min-h-[420px] md:min-h-[520px]" : "min-h-[280px] md:min-h-[340px]"
           }`}
         >
           {room.images.main ? (
@@ -170,57 +162,76 @@ export default async function RoomDetailsPage({ params }: Props) {
         </section>
 
         {/* Main Content & Enquiry Sidebar */}
-        <div className="max-w-[var(--spacing-container-max)] mx-auto px-margin-mobile md:px-margin-desktop py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div className="max-w-[var(--spacing-container-max)] mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Left Column */}
           <div className="lg:col-span-8 space-y-12">
-            {/* Overview & Verified Specs */}
+            {/* Overview & Confirmed Specs */}
             <ScrollReveal>
-              <h2 className="font-headline-md text-headline-md text-charcoal mb-5">
+              <h2 className="font-headline-md text-headline-md text-charcoal mb-4">
                 Room Overview
               </h2>
-              <p className="font-body-lg text-base md:text-body-lg text-on-surface-variant font-light leading-relaxed mb-6">
-                {room.description ??
-                  `${hotelConfig.name} includes ${inventoryLabel} in the ${room.name} category. Full room dimensions, bed configuration, occupancy, and amenities will be published once confirmed.`}
+              <p className="font-body-lg text-base md:text-body-lg text-on-surface-variant font-light leading-relaxed mb-7">
+                {room.description}
               </p>
 
-              {hasSpecs && (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                  {room.size !== null && (
-                    <div className="p-4 bg-surface-container-low rounded-sm">
-                      <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">Area</p>
-                      <p className="font-body-md text-base text-charcoal">{room.size} sq m</p>
-                    </div>
-                  )}
-                  {room.bedType !== null && (
-                    <div className="p-4 bg-surface-container-low rounded-sm">
-                      <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">Bed Type</p>
-                      <p className="font-body-md text-base text-charcoal">{room.bedType}</p>
-                    </div>
-                  )}
-                  {room.maxGuests !== null && (
-                    <div className="p-4 bg-surface-container-low rounded-sm">
-                      <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">Capacity</p>
-                      <p className="font-body-md text-base text-charcoal">Up to {room.maxGuests} Guests</p>
-                    </div>
-                  )}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 md:gap-4">
+                <div className="p-4 bg-surface-container-low rounded-sm">
+                  <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">Room Size</p>
+                  <p className="font-body-md text-sm md:text-base text-charcoal font-medium">{room.sizeSqFt} sq. ft.</p>
                 </div>
-              )}
+                <div className="p-4 bg-surface-container-low rounded-sm">
+                  <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">Bed Type</p>
+                  <p className="font-body-md text-sm md:text-base text-charcoal font-medium">{room.bedType}</p>
+                </div>
+                <div className="p-4 bg-surface-container-low rounded-sm">
+                  <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">Occupancy</p>
+                  <p className="font-body-md text-sm md:text-base text-charcoal font-medium">
+                    Max {room.maxAdults} adults, {room.maxChildren} child
+                  </p>
+                </div>
+                <div className="p-4 bg-surface-container-low rounded-sm">
+                  <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-1">Extra Bed</p>
+                  <p className="font-body-md text-sm md:text-base text-charcoal font-medium">
+                    {room.extraBedAvailable ? "On request" : "Not available"}
+                  </p>
+                </div>
+              </div>
+            </ScrollReveal>
 
-              {room.amenities.length > 0 && (
-                <div className="mt-10">
-                  <h3 className="font-headline-md text-xl text-charcoal mb-4">Amenities</h3>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                    {room.amenities.map((amenity) => (
-                      <li
-                        key={amenity}
-                        className="px-4 py-3 bg-surface-container-low text-sm text-charcoal rounded-sm"
+            {/* Complete Confirmed Amenities (Readable Groups) */}
+            <ScrollReveal>
+              <h2 className="font-headline-md text-headline-md text-charcoal mb-6">
+                Confirmed Room Amenities
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-6">
+                {room.amenityGroups.map((group) => (
+                  <div key={group.id} className="bg-surface-container-low p-5 md:p-6 rounded-sm">
+                    <div className="flex items-center gap-2.5 mb-4">
+                      <span
+                        className="material-symbols-outlined text-[20px] text-brand-gold shrink-0"
+                        style={{ fontVariationSettings: "'FILL' 0" }}
+                        aria-hidden="true"
                       >
-                        {amenity}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+                        {group.icon}
+                      </span>
+                      <h3 className="font-headline-md text-lg text-charcoal">
+                        {group.title}
+                      </h3>
+                    </div>
+                    <ul className="space-y-2 font-body-md text-sm text-on-surface-variant">
+                      {group.items.map((amenity) => (
+                        <li key={amenity} className="flex items-center gap-2.5">
+                          <span className="w-1 h-1 rounded-full bg-brand-gold shrink-0" aria-hidden="true" />
+                          <span>{amenity}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 font-body-md text-xs text-on-surface-variant">
+                Note: Extra bed charges (if applicable) are confirmed at the time of enquiry.
+              </p>
             </ScrollReveal>
 
             {/* Photography Section */}
@@ -263,7 +274,7 @@ export default async function RoomDetailsPage({ params }: Props) {
           <div className="lg:col-span-4 relative">
             <div id="booking" className="lg:sticky top-32 bg-surface-container-lowest p-6 md:p-8 shadow-[0_10px_30px_rgba(44,34,20,0.06)] rounded-sm">
               <p className="font-label-caps text-[10px] uppercase text-brand-gold-text mb-2">
-                Stay Enquiries
+                Contact for Reservations
               </p>
               {room.price !== null ? (
                 <div className="flex items-end gap-2 mb-4">
@@ -277,30 +288,38 @@ export default async function RoomDetailsPage({ params }: Props) {
                   Rate on enquiry
                 </p>
               )}
-              <p className="font-body-md text-xs text-on-surface-variant font-light mb-7">
-                {inventoryLabel} in this category (physical inventory, not live availability). Online booking is not yet available.
+              <p className="font-body-md text-xs text-on-surface-variant font-light mb-5">
+                {inventoryLabel} in this category (physical inventory, not live availability). Check-in: {hotelConfig.policies.checkInTime} · Check-out: {hotelConfig.policies.checkOutTime}.
               </p>
               <div className="space-y-3">
                 <a
-                  href={`mailto:${hotelConfig.email}?subject=${encodeURIComponent(`Enquiry: ${room.name} — ${hotelConfig.name}`)}`}
+                  href={getWhatsAppUrl(`Hello ${hotelConfig.name}, I would like to enquire about the ${room.name}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="block w-full text-center btn-primary py-4"
+                >
+                  Enquire on WhatsApp
+                </a>
+                <a
+                  href={getPhoneHref()}
+                  className="block w-full text-center btn-secondary py-3.5"
+                >
+                  Call {hotelConfig.phone}
+                </a>
+                <a
+                  href={getMailtoUrl(`Enquiry: ${room.name} — ${hotelConfig.name}`)}
+                  className="block w-full text-center btn-secondary py-3.5"
                 >
                   Enquire by Email
                 </a>
+              </div>
+              <p className="mt-5 pt-4 text-center font-body-md text-xs text-on-surface-variant">
                 <Link
                   href="/contact"
-                  className="block w-full text-center btn-secondary py-3.5"
+                  className="underline underline-offset-4 hover:text-brand-gold-text transition-colors"
                 >
-                  Contact &amp; Directions
+                  View Location &amp; Directions
                 </Link>
-              </div>
-              <p className="mt-4 text-center font-body-md text-xs text-on-surface-variant">
-                <a
-                  href={`mailto:${hotelConfig.email}`}
-                  className="underline underline-offset-4 hover:text-brand-gold-text transition-colors whitespace-nowrap"
-                >
-                  {hotelConfig.email}
-                </a>
               </p>
             </div>
           </div>

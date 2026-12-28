@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 };
 
 const galleryCategories = [
-  { id: "executive-room", label: "Executive Room", note: "2 rooms total" },
-  { id: "signature-suite", label: "Signature Suite", note: "6 rooms total" },
-  { id: "exterior", label: "Property Exterior", note: "Vennala, Kochi" },
+  { id: "executive-room", label: "Executive Room", note: "2 rooms · 138 sq. ft. · Queen bed" },
+  { id: "signature-suite", label: "Signature Suite", note: "6 rooms · 152 sq. ft. · King bed" },
+  { id: "exterior", label: "Property Exterior", note: "Vennala, Kochi (Near Palarivattom)" },
   { id: "reception", label: "Reception & Lobby", note: "Photography pending" },
   { id: "interiors", label: "Interiors", note: "Photography pending" },
   { id: "spaces", label: "Guest Spaces", note: "Photography pending" },
@@ -33,7 +33,7 @@ export default function GalleryPage() {
       <section className="px-margin-mobile md:px-margin-desktop pt-10 md:pt-14 pb-10">
         <ScrollReveal className="max-w-2xl">
           <p className="font-label-caps text-label-caps text-brand-gold-text uppercase mb-4">
-            Gallery · {hotelConfig.location.locality}, {hotelConfig.location.city}
+            Gallery · {hotelConfig.location.marketingArea}
           </p>
           <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-charcoal mb-5">
             Property Gallery

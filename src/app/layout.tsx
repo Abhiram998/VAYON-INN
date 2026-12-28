@@ -18,7 +18,7 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
-const siteDescription = `${hotelConfig.name} ${hotelConfig.brand} in ${hotelConfig.location.locality}, ${hotelConfig.location.city}, ${hotelConfig.location.region}. Featuring ${hotelConfig.roomSummary.totalPhysicalRooms} rooms across Executive Room and Signature Suite categories.`;
+const siteDescription = `${hotelConfig.name} ${hotelConfig.brand} — ${hotelConfig.location.marketingArea} (${hotelConfig.location.displayLocation}). Featuring ${hotelConfig.roomSummary.totalPhysicalRooms} rooms across Executive Room and Signature Suite categories.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(hotelConfig.siteUrl),
@@ -59,10 +59,18 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Hotel",
     name: hotelConfig.name,
+    brand: {
+      "@type": "Brand",
+      name: "Nine9 Hotels",
+    },
     url: hotelConfig.siteUrl,
     email: hotelConfig.email,
+    telephone: hotelConfig.phone,
     hasMap: hotelConfig.location.googleMapsUrl,
     numberOfRooms: hotelConfig.roomSummary.totalPhysicalRooms,
+    checkinTime: "12:00",
+    checkoutTime: "11:00",
+    petsAllowed: false,
     address: {
       "@type": "PostalAddress",
       addressLocality: hotelConfig.location.locality,
@@ -75,7 +83,6 @@ export default function RootLayout({
       latitude: hotelConfig.location.coordinates.latitude,
       longitude: hotelConfig.location.coordinates.longitude,
     },
-    ...(hotelConfig.phone ? { telephone: hotelConfig.phone } : {}),
   };
 
   return (

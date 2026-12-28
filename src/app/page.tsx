@@ -6,12 +6,12 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import RoomCard from "@/components/ui/RoomCard";
 import CarouselScrollWrapper from "@/components/ui/CarouselScrollWrapper";
 import { rooms, TOTAL_PHYSICAL_ROOMS, TOTAL_ROOM_CATEGORIES } from "@/data/rooms";
-import { getCanonicalUrl, hotelConfig } from "@/data/hotel";
-import { featuredHomeDestinations } from "@/data/discover";
+import { getCanonicalUrl, getMailtoUrl, getPhoneHref, getWhatsAppUrl, hotelConfig } from "@/data/hotel";
+import { allDiscoverItems, featuredHomeDestinations } from "@/data/discover";
 
 export const metadata: Metadata = {
   title: `${hotelConfig.name} | ${hotelConfig.brand}`,
-  description: `${hotelConfig.name} ${hotelConfig.brand} in ${hotelConfig.location.locality}, ${hotelConfig.location.city}, ${hotelConfig.location.region}. Explore ${TOTAL_ROOM_CATEGORIES} room categories totaling ${TOTAL_PHYSICAL_ROOMS} rooms.`,
+  description: `${hotelConfig.name} ${hotelConfig.brand} — ${hotelConfig.location.marketingArea} (${hotelConfig.location.displayLocation}). Explore ${TOTAL_ROOM_CATEGORIES} room categories totaling ${TOTAL_PHYSICAL_ROOMS} rooms.`,
   alternates: {
     canonical: getCanonicalUrl("/"),
   },
@@ -31,15 +31,15 @@ export default function Home() {
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(197,160,89,0.2)_0%,_rgba(26,26,26,0.97)_60%,_#121212_100%)]" />
         </div>
 
-        <div className="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-3xl mx-auto flex flex-col items-center lg:mt-[-4vh]">
-          <span className="font-label-caps text-label-caps text-brand-gold-light uppercase tracking-[0.22em] mb-4">
-            {hotelConfig.brand} · {hotelConfig.location.locality}, {hotelConfig.location.city}
-          </span>
-          <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary mb-5 leading-tight">
+        <div className="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto flex flex-col items-center lg:mt-[-4vh]">
+          <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary mb-3 leading-tight">
             {hotelConfig.name}
           </h1>
+          <p className="font-label-caps text-[10.5px] sm:text-label-caps text-brand-gold-light uppercase tracking-[0.16em] sm:tracking-[0.2em] mb-6 sm:whitespace-nowrap text-balance">
+            {hotelConfig.brand} · {hotelConfig.location.marketingArea}
+          </p>
           <p className="font-body-lg text-base md:text-body-lg text-on-primary/85 mb-9 max-w-xl font-light tracking-wide">
-            An intimate {TOTAL_PHYSICAL_ROOMS}-room stay in {hotelConfig.location.locality}, {hotelConfig.location.city} — thoughtfully structured across Executive Room and Signature Suite categories.
+            An intimate {TOTAL_PHYSICAL_ROOMS}-room stay near Palarivattom in Kochi — thoughtfully appointed across Executive Room and Signature Suite categories.
           </p>
           <div className="flex flex-col sm:flex-row gap-3.5 w-full sm:w-auto">
             <Link
@@ -70,13 +70,13 @@ export default function Home() {
       <ScrollReveal className="py-14 md:py-20 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
         <div className="max-w-2xl mx-auto text-center">
           <p className="font-label-caps text-label-caps text-brand-gold-text uppercase mb-4">
-            {hotelConfig.location.locality}, {hotelConfig.location.city}
+            {hotelConfig.location.marketingArea}
           </p>
           <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-charcoal mb-5">
             Calm, Considered Hospitality
           </h2>
           <p className="font-body-lg text-body-lg text-on-surface-variant font-light leading-relaxed">
-            Situated in {hotelConfig.location.locality}, {hotelConfig.location.city}, {hotelConfig.name} offers convenient access to central Ernakulam, Kochi Metro, and heritage coastal Kochi.
+            Located in {hotelConfig.location.locality} near Palarivattom, Kochi, {hotelConfig.name} offers convenient access to central Ernakulam, Kochi Metro, shopping districts, and heritage coastal Kochi.
           </p>
         </div>
       </ScrollReveal>
@@ -120,22 +120,61 @@ export default function Home() {
         </div>
       </ScrollReveal>
 
-      {/* 5. Property Overview */}
+      {/* 5. Confirmed Hotel Facilities & Services */}
       <ScrollReveal className="py-14 md:py-20 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-          <div className="bg-surface-container-low p-7 md:p-8 rounded-sm">
+        <div className="max-w-2xl mb-10 md:mb-12">
+          <p className="font-label-caps text-label-caps text-brand-gold-text uppercase mb-3">
+            Amenities &amp; Services
+          </p>
+          <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-charcoal mb-4">
+            Thoughtful Essentials for Your Stay
+          </h2>
+          <p className="font-body-md text-sm md:text-base text-on-surface-variant font-light leading-relaxed">
+            Confirmed services, safety standards, and guest facilities across {hotelConfig.name}. Breakfast is available at an additional cost.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          {hotelConfig.facilities.map((group) => (
+            <div key={group.id} className="bg-surface-container-low p-6 md:p-7 rounded-sm flex flex-col">
+              <h3 className="font-headline-md text-xl text-charcoal mb-5">
+                {group.title}
+              </h3>
+              <ul className="space-y-3 font-body-md text-sm text-on-surface-variant">
+                {group.items.map((item) => (
+                  <li key={item.label} className="flex items-start gap-2.5">
+                    <span
+                      className="material-symbols-outlined text-[18px] text-brand-gold shrink-0 mt-0.5"
+                      style={{ fontVariationSettings: "'FILL' 0" }}
+                      aria-hidden="true"
+                    >
+                      {item.icon}
+                    </span>
+                    <span className="leading-snug">{item.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </ScrollReveal>
+
+      {/* 6. Property Overview & Policies Strip */}
+      <ScrollReveal className="py-12 md:py-16 bg-header-champagne/40">
+        <div className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <div className="bg-surface p-7 md:p-8 rounded-sm shadow-[0_6px_24px_rgba(44,34,20,0.04)]">
             <p className="font-label-caps text-[10px] text-brand-gold-text uppercase mb-3">
-              Location
+              Check-In &amp; Out
             </p>
             <h3 className="font-headline-md text-2xl text-charcoal mb-2">
-              {hotelConfig.location.locality}, {hotelConfig.location.city}
+              {hotelConfig.policies.checkInTime} / {hotelConfig.policies.checkOutTime}
             </h3>
             <p className="font-body-md text-sm text-on-surface-variant font-light">
-              {hotelConfig.location.region}, {hotelConfig.location.country} — PIN {hotelConfig.location.postalCode}.
+              Check-in from {hotelConfig.policies.checkInTime}; check-out by {hotelConfig.policies.checkOutTime}. Valid government-issued ID required. Pets are not allowed.
             </p>
           </div>
 
-          <div className="bg-surface-container-low p-7 md:p-8 rounded-sm">
+          <div className="bg-surface p-7 md:p-8 rounded-sm shadow-[0_6px_24px_rgba(44,34,20,0.04)]">
             <p className="font-label-caps text-[10px] text-brand-gold-text uppercase mb-3">
               Accommodation
             </p>
@@ -143,21 +182,26 @@ export default function Home() {
               {TOTAL_PHYSICAL_ROOMS} Rooms, {TOTAL_ROOM_CATEGORIES} Categories
             </h3>
             <p className="font-body-md text-sm text-on-surface-variant font-light">
-              2 Executive Rooms and 6 Signature Suites, designed for comfort and ease.
+              2 Executive Rooms (138 sq. ft., Queen bed) and 6 Signature Suites (152 sq. ft., King bed). Extra bed available on request.
             </p>
           </div>
 
-          <div className="bg-surface-container-low p-7 md:p-8 rounded-sm">
+          <div className="bg-surface p-7 md:p-8 rounded-sm shadow-[0_6px_24px_rgba(44,34,20,0.04)]">
             <p className="font-label-caps text-[10px] text-brand-gold-text uppercase mb-3">
-              Enquiries
+              Direct Enquiries
             </p>
             <h3 className="font-headline-md text-2xl text-charcoal mb-2">
-              Direct Email
+              <a
+                href={getPhoneHref()}
+                className="hover:text-brand-gold-text transition-colors whitespace-nowrap"
+              >
+                {hotelConfig.phone}
+              </a>
             </h3>
             <p className="font-body-md text-sm text-on-surface-variant font-light">
-              Reach our team at{" "}
+              Call, WhatsApp, or write to{" "}
               <a
-                href={`mailto:${hotelConfig.email}`}
+                href={getMailtoUrl(`Stay Enquiry — ${hotelConfig.name}`)}
                 className="text-brand-gold-text underline underline-offset-4 hover:text-charcoal transition-colors whitespace-nowrap"
               >
                 {hotelConfig.email}
@@ -168,41 +212,39 @@ export default function Home() {
         </div>
       </ScrollReveal>
 
-      {/* 6. Compact Property Photography Preview */}
-      <ScrollReveal className="py-12 md:py-16 bg-header-champagne/45">
-        <div className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 p-7 md:p-10 bg-surface shadow-[0_6px_24px_rgba(44,34,20,0.04)] rounded-sm min-w-0">
-            <div className="flex items-start gap-4 min-w-0">
-              <span
-                className="material-symbols-outlined text-3xl text-brand-gold shrink-0 mt-0.5"
-                style={{ fontVariationSettings: "'FILL' 0" }}
-                aria-hidden="true"
-              >
-                photo_camera
-              </span>
-              <div className="min-w-0">
-                <p className="font-label-caps text-[10px] text-brand-gold-text uppercase mb-1.5">
-                  Gallery
-                </p>
-                <h2 className="font-headline-md text-2xl text-charcoal mb-1.5">
-                  Property Photography
-                </h2>
-                <p className="font-body-md text-sm text-on-surface-variant font-light max-w-xl">
-                  Official photographs of our rooms and spaces are being prepared and will appear in the gallery soon.
-                </p>
-              </div>
-            </div>
-            <Link
-              href="/gallery"
-              className="btn-secondary px-7 py-3 text-center whitespace-nowrap shrink-0"
+      {/* 7. Compact Property Photography Preview */}
+      <ScrollReveal className="py-12 md:py-16 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 p-7 md:p-10 bg-surface-container-low rounded-sm min-w-0">
+          <div className="flex items-start gap-4 min-w-0">
+            <span
+              className="material-symbols-outlined text-3xl text-brand-gold shrink-0 mt-0.5"
+              style={{ fontVariationSettings: "'FILL' 0" }}
+              aria-hidden="true"
             >
-              View Gallery
-            </Link>
+              photo_camera
+            </span>
+            <div className="min-w-0">
+              <p className="font-label-caps text-[10px] text-brand-gold-text uppercase mb-1.5">
+                Gallery
+              </p>
+              <h2 className="font-headline-md text-2xl text-charcoal mb-1.5">
+                Property Photography
+              </h2>
+              <p className="font-body-md text-sm text-on-surface-variant font-light max-w-xl">
+                Official photographs of our rooms and spaces are being prepared and will appear in the gallery soon.
+              </p>
+            </div>
           </div>
+          <Link
+            href="/gallery"
+            className="btn-secondary px-7 py-3 text-center whitespace-nowrap shrink-0"
+          >
+            View Gallery
+          </Link>
         </div>
       </ScrollReveal>
 
-      {/* 7. Explore Kochi */}
+      {/* 8. Explore Kochi & Kerala */}
       <ScrollReveal className="w-full min-w-0 py-14 md:py-20 px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
           <div>
@@ -210,17 +252,17 @@ export default function Home() {
               Discover
             </p>
             <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-charcoal mb-2">
-              Explore Kochi
+              Explore Kochi &amp; Beyond
             </h2>
             <p className="font-body-md text-sm text-on-surface-variant font-light max-w-xl">
-              Selected heritage sights and shopping landmarks with approximate road distances from {hotelConfig.location.locality} (excluding live traffic).
+              Selected heritage sights, shopping landmarks, and wider Kerala getaways with approximate road distances from {hotelConfig.location.locality}.
             </p>
           </div>
           <Link
             href="/discover"
             className="inline-flex items-center text-brand-gold-text font-label-caps text-label-caps uppercase hover:text-charcoal transition-colors w-fit group shrink-0"
           >
-            All 22 Places
+            All {allDiscoverItems.length} Places
             <span
               className="material-symbols-outlined ml-2 text-[18px] group-hover:translate-x-1 transition-transform"
               style={{ fontVariationSettings: "'FILL' 0" }}
@@ -260,48 +302,72 @@ export default function Home() {
                     {dest.description}
                   </p>
                   <p className="font-label-caps text-[11px] text-brand-gold-text uppercase">
-                    {dest.roadDistanceKm !== null
-                      ? `~${dest.roadDistanceKm} km by road${dest.estimatedDriveMinutes !== null ? ` · ~${dest.estimatedDriveMinutes} min` : ""}`
-                      : `${dest.straightLineDistanceKm} km straight-line`}
+                    {dest.distance ?? `${dest.straightLineDistanceKm} km straight-line`}
+                    {dest.travelTime ? ` · ${dest.travelTime}` : ""}
                   </p>
                 </Link>
+                {dest.image && (
+                  <p className="mt-1.5 font-body-md text-[10px] text-on-surface-variant/80 leading-snug">
+                    Photo:{" "}
+                    <a
+                      href={dest.image.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-brand-gold-text transition-colors"
+                    >
+                      {dest.image.author}
+                    </a>{" "}
+                    ·{" "}
+                    {dest.image.licenseUrl ? (
+                      <a
+                        href={dest.image.licenseUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline hover:text-brand-gold-text transition-colors"
+                      >
+                        {dest.image.license}
+                      </a>
+                    ) : (
+                      dest.image.license
+                    )}
+                    {dest.image.license !== "Public domain" ? " (resized)" : ""}
+                  </p>
+                )}
               </div>
             ))}
           </CarouselScrollWrapper>
         </div>
       </ScrollReveal>
 
-      {/* 8. Location & Contact */}
+      {/* 9. Location & Contact */}
       <ScrollReveal className="py-14 md:py-20 bg-surface-container-low">
         <div className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div>
             <p className="font-label-caps text-label-caps text-brand-gold-text uppercase mb-3">
               Location
             </p>
-            <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-charcoal mb-5">
-              Find Us in {hotelConfig.location.locality}
+            <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-charcoal mb-4">
+              {hotelConfig.location.marketingArea}
             </h2>
             <p className="font-body-md text-base text-on-surface-variant mb-4 font-light">
               {hotelConfig.location.displayLocation}
             </p>
-            {hotelConfig.phone && (
-              <p className="font-body-md text-sm text-on-surface-variant mb-2">
-                <span className="font-medium text-charcoal">Phone:</span>{" "}
-                <a href={`tel:${hotelConfig.phone}`} className="hover:text-brand-gold-text transition-colors">
-                  {hotelConfig.phone}
-                </a>
-              </p>
-            )}
+            <p className="font-body-md text-sm text-on-surface-variant mb-2">
+              <span className="font-medium text-charcoal">Phone &amp; WhatsApp:</span>{" "}
+              <a href={getPhoneHref()} className="hover:text-brand-gold-text transition-colors whitespace-nowrap">
+                {hotelConfig.phone}
+              </a>
+            </p>
             <p className="font-body-md text-sm text-on-surface-variant mb-7">
               <span className="font-medium text-charcoal">Email:</span>{" "}
               <a
-                href={`mailto:${hotelConfig.email}`}
+                href={getMailtoUrl(`Stay Enquiry — ${hotelConfig.name}`)}
                 className="text-brand-gold-text underline underline-offset-4 hover:text-charcoal transition-colors whitespace-nowrap"
               >
                 {hotelConfig.email}
               </a>
             </p>
-            <div className="flex flex-wrap gap-4 items-center">
+            <div className="flex flex-wrap gap-3.5 items-center">
               <a
                 href={hotelConfig.location.googleMapsUrl}
                 target="_blank"
@@ -336,8 +402,11 @@ export default function Home() {
             <p className="font-headline-md text-2xl text-charcoal mb-1.5">
               {hotelConfig.location.locality}, {hotelConfig.location.city}
             </p>
-            <p className="font-body-md text-sm text-on-surface-variant font-light mb-6">
-              {hotelConfig.location.region}, {hotelConfig.location.country} — {hotelConfig.location.postalCode}
+            <p className="font-body-md text-sm text-on-surface-variant font-light mb-2">
+              {hotelConfig.location.marketingArea}
+            </p>
+            <p className="font-body-md text-xs text-on-surface-variant/80 font-light mb-6">
+              {hotelConfig.location.region}, {hotelConfig.location.country} — PIN {hotelConfig.location.postalCode}
             </p>
             <a
               href={hotelConfig.location.googleMapsUrl}
@@ -358,7 +427,7 @@ export default function Home() {
         </div>
       </ScrollReveal>
 
-      {/* 9. Final CTA */}
+      {/* 10. Final CTA */}
       <ScrollReveal className="relative py-20 md:py-24 flex items-center justify-center overflow-hidden bg-charcoal">
         <div
           className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(197,160,89,0.18)_0%,_rgba(26,26,26,0.97)_70%)] pointer-events-none"
@@ -366,24 +435,26 @@ export default function Home() {
         />
         <div className="relative z-10 text-center px-margin-mobile max-w-2xl">
           <p className="font-label-caps text-label-caps text-brand-gold-light uppercase mb-4">
-            {hotelConfig.location.locality}, {hotelConfig.location.city}
+            {hotelConfig.location.marketingArea}
           </p>
           <h2 className="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-primary mb-8">
             Plan Your Stay at {hotelConfig.name}
           </h2>
-          <div className="flex flex-col sm:flex-row gap-3.5 justify-center">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3.5 justify-center">
+            <a
+              href={getWhatsAppUrl(`Hello ${hotelConfig.name}, I would like to enquire about a stay.`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary px-9 py-4"
+            >
+              Enquire Now
+            </a>
             <Link
               href="/rooms"
-              className="btn-primary px-9 py-4"
+              className="btn-secondary-dark px-9 py-4"
             >
               Explore Rooms
             </Link>
-            <a
-              href={`mailto:${hotelConfig.email}?subject=${encodeURIComponent(`Stay Enquiry — ${hotelConfig.name}`)}`}
-              className="btn-secondary-dark px-9 py-4"
-            >
-              Email Enquiries
-            </a>
           </div>
         </div>
       </ScrollReveal>

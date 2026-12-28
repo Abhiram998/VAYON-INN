@@ -480,18 +480,18 @@ export const allDiscoverItems: DiscoverItem[] = [
     "icon": "shopping_bag",
     "image": {
       "src": "/images/discover/oberon-mall.webp",
-      "alt": "Front facade of Oberon Mall along the NH Bypass in Kochi",
-      "author": "Neon at ml.wikipedia",
+      "alt": "Daytime exterior view of Oberon Mall along the NH Bypass in Kochi",
+      "author": "Dileep Kumar",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oberon_Mall_Front.JPG"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oberon_Mall_Kochi.jpg"
     },
     "nearbySlugs": [
       "lulu-mall",
       "palarivattom-metro",
       "ernakulam-medical-centre"
     ],
-    "verifiedDate": "2026-12-27",
+    "verifiedDate": "2026-12-28",
     "locationVerificationStatus": "verified"
   },
   {
@@ -869,6 +869,293 @@ export const allDiscoverItems: DiscoverItem[] = [
     ],
     "verifiedDate": "2026-12-27",
     "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "k1",
+    "slug": "munnar",
+    "name": "Munnar",
+    "category": "kerala",
+    "schemaType": "TouristDestination",
+    "description": "High-altitude hill station in the Western Ghats famed for rolling tea estates, cool mountain air, shola forests, and mist-covered viewpoints. Best planned as an overnight or full-day excursion from Kochi.",
+    "area": "Idukki District · Hill Station",
+    "address": "Munnar, Idukki District, Kerala 685612",
+    "coordinates": {
+      "latitude": 10.0889,
+      "longitude": 77.0595
+    },
+    "straightLineDistanceKm": 81.6,
+    "roadDistanceKm": 122.5,
+    "estimatedDriveMinutes": null,
+    "distance": "~122.5 km by road",
+    "travelTime": "~4–4.5 hrs drive (hill roads)",
+    "hours": "Year-round destination (check individual park/estate timings)",
+    "entryFee": null,
+    "bestTime": "September to March",
+    "highlights": [
+      "Kannan Devan tea plantations and Tea Museum",
+      "Eravikulam National Park (home to the Nilgiri tahr)",
+      "Mattupetty Dam and Kundala Lake viewpoints",
+      "Top Station panoramic ridge across the Western Ghats"
+    ],
+    "travelNote": "Located well outside Kochi city limits. Reach via NH 85 through Kothamangalam and Adimali; allow extra time for winding mountain stretches, monsoon mist, and weekend traffic. VAYON INN does not operate tour packages or guaranteed transfers.",
+    "isWiderKerala": true,
+    "officialUrl": "https://www.keralatourism.org/destination/munnar/202/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=10.0889,77.0595&travelmode=driving",
+    "icon": "terrain",
+    "image": {
+      "src": "/images/discover/munnar.webp",
+      "alt": "Lush green rolling tea plantations in Munnar under soft mountain clouds",
+      "author": "Raj",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Munnar_Tea_Plantation.jpg"
+    },
+    "nearbySlugs": [
+      "thekkady",
+      "athirappilly",
+      "alleppey"
+    ],
+    "verifiedDate": "2026-12-28",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "k2",
+    "slug": "alleppey",
+    "name": "Alleppey (Alappuzha)",
+    "category": "kerala",
+    "schemaType": "TouristDestination",
+    "description": "Renowned backwater town south of Kochi, celebrated for palm-fringed canals, emerald Kuttanad paddy fields, traditional kettuvallam houseboats, and calm sunset boat cruises along Vembanad Lake.",
+    "area": "Alappuzha District · Backwaters",
+    "address": "Alappuzha, Kerala 688001",
+    "coordinates": {
+      "latitude": 9.4981,
+      "longitude": 76.3388
+    },
+    "straightLineDistanceKm": 55,
+    "roadDistanceKm": 58.7,
+    "estimatedDriveMinutes": null,
+    "distance": "~58.7 km by road",
+    "travelTime": "~1.5–2 hrs drive (excl. traffic)",
+    "hours": "Year-round destination (houseboat boarding typically midday)",
+    "entryFee": null,
+    "bestTime": "October to February",
+    "highlights": [
+      "Backwater cruises on traditional kettuvallam houseboats",
+      "Scenic village waterways of Kuttanad",
+      "Alappuzha Beach and historic pier",
+      "Shikara and canoe rides through narrower canals"
+    ],
+    "travelNote": "South of Kochi along the coastal NH 66 corridor and reachable as a comfortable day trip or overnight stay. Book houseboats directly with licensed operators. VAYON INN does not operate tour packages.",
+    "isWiderKerala": true,
+    "officialUrl": "https://www.keralatourism.org/destination/alappuzha-beach/60/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.4981,76.3388&travelmode=driving",
+    "icon": "sailing",
+    "image": {
+      "src": "/images/discover/alleppey.webp",
+      "alt": "Traditional kettuvallam houseboats gliding through the palm-lined backwaters of Alappuzha",
+      "author": "Kalyanigudimetla",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Voyage_Through_The_Backwaters_-_Alappuzha,_Kerala.jpg"
+    },
+    "nearbySlugs": [
+      "varkala",
+      "thekkady",
+      "munnar"
+    ],
+    "verifiedDate": "2026-12-28",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "k3",
+    "slug": "wayanad",
+    "name": "Wayanad",
+    "category": "kerala",
+    "schemaType": "TouristDestination",
+    "description": "Verdant northern highland district in the Western Ghats known for misty peaks, sprawling tea and spice estates, prehistoric caves, forest reserves, and tranquil hill retreats.",
+    "area": "Wayanad District · Highlands",
+    "address": "Kalpetta, Wayanad District, Kerala 673121",
+    "coordinates": {
+      "latitude": 11.6085,
+      "longitude": 76.0825
+    },
+    "straightLineDistanceKm": 181.6,
+    "roadDistanceKm": 246.2,
+    "estimatedDriveMinutes": null,
+    "distance": "~246.2 km by road",
+    "travelTime": "~6–7.5 hrs drive (incl. ghat road)",
+    "hours": "Year-round destination (forest sites follow morning/afternoon slots)",
+    "entryFee": null,
+    "bestTime": "October to May",
+    "highlights": [
+      "Chembra Peak views and lush Vythiri tea plantations",
+      "Edakkal Caves with ancient rock carvings",
+      "Banasura Sagar Dam and surrounding hill vistas",
+      "Wayanad Wildlife Sanctuary and spice plantations"
+    ],
+    "travelNote": "A distant northern Kerala destination suitable for a multi-day extension rather than a day trip from Kochi. Driving passes Kozhikode and the winding Thamarassery Ghat hairpin bends. VAYON INN does not operate tour packages or transfers.",
+    "isWiderKerala": true,
+    "officialUrl": "https://www.keralatourism.org/destination/wayanad-district/373/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=11.6085,76.0825&travelmode=driving",
+    "icon": "landscape",
+    "image": {
+      "src": "/images/discover/wayanad.webp",
+      "alt": "Tea gardens framed by misty mountain slopes in Wayanad, Kerala",
+      "author": "Sneha G Gupta",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:5_Tea_garden_at_Wayanad_Kerala.jpg"
+    },
+    "nearbySlugs": [
+      "athirappilly",
+      "munnar",
+      "thekkady"
+    ],
+    "verifiedDate": "2026-12-28",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "k4",
+    "slug": "athirappilly",
+    "name": "Athirappilly Waterfalls",
+    "category": "kerala",
+    "schemaType": "TouristDestination",
+    "description": "Kerala's largest waterfall, plunging roughly 80 feet down the Chalakudy River amid Sholayar forest landscapes. Easily reached as a scenic half-day or full-day drive northeast of Kochi.",
+    "area": "Thrissur District · Waterfalls",
+    "address": "Athirappilly, Chalakudy, Thrissur District, Kerala 680724",
+    "coordinates": {
+      "latitude": 10.2851,
+      "longitude": 76.5698
+    },
+    "straightLineDistanceKm": 42.5,
+    "roadDistanceKm": 60.8,
+    "estimatedDriveMinutes": null,
+    "distance": "~60.8 km by road",
+    "travelTime": "~1.5–2 hrs drive (excl. traffic)",
+    "hours": "Typically 8:00 AM – 6:00 PM (confirm forest entry timings locally)",
+    "entryFee": "Nominal Forest Department entry ticket (verify current counter rates)",
+    "bestTime": "June to January (strongest flow during/after monsoon)",
+    "highlights": [
+      "Main Athirappilly falls viewpoint and base trail",
+      "Nearby Vazhachal Waterfalls along the same forest corridor",
+      "Lush Sholayar rainforest drive and river landscapes"
+    ],
+    "travelNote": "Situated in Thrissur district outside Kochi city limits via NH 544 and Chalakudy. Check monsoon safety advisories and forest entry closure times before travelling. VAYON INN does not operate guided tours.",
+    "isWiderKerala": true,
+    "officialUrl": "https://www.keralatourism.org/destination/athirappilly-waterfalls/64/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=10.2851,76.5698&travelmode=driving",
+    "icon": "water",
+    "image": {
+      "src": "/images/discover/athirappilly.webp",
+      "alt": "Athirappilly Waterfalls cascading over mossy rock cliffs surrounded by lush forest",
+      "author": "Souradeep Ghosh",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Athirapally_Water_falls.jpg"
+    },
+    "nearbySlugs": [
+      "munnar",
+      "wayanad",
+      "alleppey"
+    ],
+    "verifiedDate": "2026-12-28",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "k5",
+    "slug": "thekkady",
+    "name": "Thekkady",
+    "category": "kerala",
+    "schemaType": "TouristDestination",
+    "description": "Forest gateway to Periyar Tiger Reserve and Periyar Lake, celebrated for serene lake boat cruises, evergreen wildlife habitats, cardamom and pepper spice plantations, and highland vistas.",
+    "area": "Idukki District · Wildlife & Spices",
+    "address": "Thekkady, Kumily, Idukki District, Kerala 685509",
+    "coordinates": {
+      "latitude": 9.6031,
+      "longitude": 77.1615
+    },
+    "straightLineDistanceKm": 101.8,
+    "roadDistanceKm": 152.4,
+    "estimatedDriveMinutes": null,
+    "distance": "~152.4 km by road",
+    "travelTime": "~4.5–5.5 hrs drive (hill roads)",
+    "hours": "Year-round destination (Periyar boat rides run on timed slots)",
+    "entryFee": "Park and boat tickets vary — book via official Periyar Tiger Reserve channels",
+    "bestTime": "October to March",
+    "highlights": [
+      "Periyar Lake wildlife boat cruises",
+      "Periyar Tiger Reserve nature walks and bamboo rafting",
+      "Cardamom, pepper, and spice plantation visits",
+      "Traditional Kalaripayattu and Kathakali cultural shows in Kumily"
+    ],
+    "travelNote": "Located in the Idukki hills well southeast of Kochi; plan an overnight stay or pair with Munnar. Pre-book Periyar boating slots online during peak season. VAYON INN does not operate tour packages.",
+    "isWiderKerala": true,
+    "officialUrl": "https://www.keralatourism.org/destination/thekkady/181/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=9.6031,77.1615&travelmode=driving",
+    "icon": "forest",
+    "image": {
+      "src": "/images/discover/thekkady.webp",
+      "alt": "Sightseeing boats cruising across Periyar Lake in Thekkady surrounded by forested hills",
+      "author": "Wouter Hagens",
+      "license": "Public domain",
+      "licenseUrl": null,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Periyar_National_Park_boat.JPG"
+    },
+    "nearbySlugs": [
+      "munnar",
+      "alleppey",
+      "varkala"
+    ],
+    "verifiedDate": "2026-12-28",
+    "locationVerificationStatus": "verified"
+  },
+  {
+    "id": "k6",
+    "slug": "varkala",
+    "name": "Varkala",
+    "category": "kerala",
+    "schemaType": "TouristDestination",
+    "description": "Distinctive coastal town in southern Kerala known for dramatic red laterite cliffs overlooking the Arabian Sea, relaxed cliffside cafés, golden sunset views, and the tranquil sweep of Papanasam Beach.",
+    "area": "Thiruvananthapuram District · Coastal Cliffs",
+    "address": "Varkala Cliff, Thiruvananthapuram District, Kerala 695141",
+    "coordinates": {
+      "latitude": 8.7379,
+      "longitude": 76.7163
+    },
+    "straightLineDistanceKm": 146.1,
+    "roadDistanceKm": 168.2,
+    "estimatedDriveMinutes": null,
+    "distance": "~168.2 km by road",
+    "travelTime": "~4.5–5.5 hrs drive (excl. traffic)",
+    "hours": "Open daily (year-round coastal town)",
+    "entryFee": null,
+    "bestTime": "October to March",
+    "highlights": [
+      "Varkala Cliff promenade and sunset panoramas",
+      "Papanasam Beach shoreline beneath the sedimentary cliffs",
+      "Historic Janardanaswamy Temple nearby",
+      "Calm backwater stretches at Kappil Lake north of town"
+    ],
+    "travelNote": "Located in southern Kerala well beyond Kochi city limits — best planned as a dedicated multi-day coastal stop after Alleppey. Trains also connect Ernakulam Junction to Varkala Sivagiri. VAYON INN does not operate tour packages.",
+    "isWiderKerala": true,
+    "officialUrl": "https://www.keralatourism.org/destination/varkala-beach/328/",
+    "mapUrl": "https://www.google.com/maps/dir/?api=1&origin=9.992394,76.320299&destination=8.7379,76.7163&travelmode=driving",
+    "icon": "beach_access",
+    "image": {
+      "src": "/images/discover/varkala.webp",
+      "alt": "Sunset view along Varkala Beach and coastal cliffside in southern Kerala",
+      "author": "Sushin s",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beach_and_cliff_of_varkala.jpg"
+    },
+    "nearbySlugs": [
+      "alleppey",
+      "thekkady",
+      "munnar"
+    ],
+    "verifiedDate": "2026-12-28",
+    "locationVerificationStatus": "verified"
   }
 ];
 
@@ -876,6 +1163,7 @@ export const topPlaces: DiscoverItem[] = allDiscoverItems.filter((item) => item.
 export const shoppingAndCulture: DiscoverItem[] = allDiscoverItems.filter((item) => item.category === "experience");
 export const gettingHere: DiscoverItem[] = allDiscoverItems.filter((item) => item.category === "transit");
 export const essentialServices: DiscoverItem[] = allDiscoverItems.filter((item) => item.category === "essential");
+export const exploreKerala: DiscoverItem[] = allDiscoverItems.filter((item) => item.category === "kerala");
 export const featuredHomeDestinations: DiscoverItem[] = allDiscoverItems.filter((item) => item.featuredOnHome);
 
 export function getDiscoverItemBySlug(slug: string): DiscoverItem | undefined {

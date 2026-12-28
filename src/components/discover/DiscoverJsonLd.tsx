@@ -22,8 +22,8 @@ export default function DiscoverJsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `Discover Kochi — Local Guide from ${hotelConfig.name}`,
-    description: `Verified heritage landmarks, shopping, transit hubs, and hospitals near ${hotelConfig.name}, ${hotelConfig.location.locality}, ${hotelConfig.location.city}.`,
+    name: `Discover Kochi & Kerala — Travel Guide from ${hotelConfig.name}`,
+    description: `Verified Kochi heritage landmarks, shopping, transit hubs, nearby hospitals, and wider Kerala destinations from ${hotelConfig.name} (${hotelConfig.location.marketingArea}).`,
     numberOfItems: allDiscoverItems.length,
     itemListElement: allDiscoverItems.map((item, index) => ({
       "@type": "ListItem",

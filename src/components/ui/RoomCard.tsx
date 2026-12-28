@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Room } from "@/types/room";
-import { hotelConfig } from "@/data/hotel";
+import { getWhatsAppUrl, hotelConfig } from "@/data/hotel";
 
 interface RoomCardProps {
   room: Room;
@@ -10,8 +10,8 @@ interface RoomCardProps {
 }
 
 export default function RoomCard({ room, className = "", variant = "full" }: RoomCardProps) {
-  const hasSpecs = room.size !== null || room.bedType !== null || room.maxGuests !== null;
   const inventoryLabel = `${room.inventoryCount} ${room.inventoryCount === 1 ? "room" : "rooms"} total`;
+  const occupancyLabel = `Max ${room.maxAdults} adults · ${room.maxChildren} child`;
 
   return (
     <article className={`group flex flex-col w-full h-full bg-surface-container-lowest rounded-sm overflow-hidden shadow-[0_6px_24px_rgba(44,34,20,0.04)] hover:shadow-[0_12px_32px_rgba(44,34,20,0.08)] transition-shadow duration-300 ${className}`}>
@@ -66,38 +66,38 @@ export default function RoomCard({ room, className = "", variant = "full" }: Roo
           </span>
         </div>
 
-        {/* Verified Specs Row (only display confirmed values) */}
-        {hasSpecs ? (
-          <div className="flex flex-wrap gap-x-5 gap-y-2 font-body-md text-sm text-on-surface-variant">
-            {room.size !== null && (
-              <span className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[16px] text-brand-gold" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">square_foot</span>
-                {room.size} sq m
-              </span>
-            )}
-            {room.bedType !== null && (
-              <span className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[16px] text-brand-gold" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">bed</span>
-                {room.bedType}
-              </span>
-            )}
-            {variant === "full" && room.maxGuests !== null && (
-              <span className="flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[16px] text-brand-gold" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">group</span>
-                Up to {room.maxGuests} Guests
-              </span>
-            )}
-          </div>
-        ) : (
-          <p className="font-body-md text-sm text-on-surface-variant font-light">
-            Detailed room specifications and rates are available on enquiry.
+        {/* Confirmed Specs Row */}
+        <div className="flex flex-wrap gap-x-5 gap-y-2 font-body-md text-sm text-on-surface-variant">
+          <span className="flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[16px] text-brand-gold" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">square_foot</span>
+            {room.sizeSqFt} sq. ft.
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[16px] text-brand-gold" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">bed</span>
+            {room.bedType}
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-[16px] text-brand-gold" style={{ fontVariationSettings: "'FILL' 0" }} aria-hidden="true">group</span>
+            {occupancyLabel}
+          </span>
+        </div>
+
+        {variant === "full" && room.description && (
+          <p className="font-body-md text-sm text-on-surface-variant font-light leading-relaxed">
+            {room.description}
           </p>
         )}
 
-        {variant === "full" && room.description && (
-          <p className="font-body-md text-sm text-on-surface-variant line-clamp-2">
-            {room.description}
-          </p>
+        {/* Concise Highlight Amenities (full card only) */}
+        {variant === "full" && room.highlightAmenities.length > 0 && (
+          <ul className="flex flex-wrap gap-x-4 gap-y-1.5 pt-1 font-body-md text-xs text-on-surface-variant">
+            {room.highlightAmenities.slice(0, 6).map((item) => (
+              <li key={item} className="inline-flex items-center gap-1.5">
+                <span className="w-1 h-1 rounded-full bg-brand-gold shrink-0" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
         )}
 
         {/* Footer Actions */}
@@ -123,15 +123,17 @@ export default function RoomCard({ room, className = "", variant = "full" }: Roo
                 View Details
               </Link>
               <a
-                href={`mailto:${hotelConfig.email}?subject=${encodeURIComponent(`Enquiry: ${room.name} — ${hotelConfig.name}`)}`}
+                href={getWhatsAppUrl(`Hello ${hotelConfig.name}, I would like to enquire about the ${room.name}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex-1 sm:flex-none text-center btn-secondary px-5 py-3 whitespace-nowrap"
               >
-                Enquire
+                Enquire Now
               </a>
             </div>
           </div>
         ) : (
-          <div className="mt-auto pt-2">
+          <div className="mt-auto pt-2 flex items-center justify-between gap-4">
             <Link
               href={`/rooms/${room.slug}`}
               className="inline-flex items-center text-brand-gold-text font-label-caps text-label-caps uppercase hover:text-charcoal transition-colors group"
@@ -145,6 +147,9 @@ export default function RoomCard({ room, className = "", variant = "full" }: Roo
                 arrow_forward
               </span>
             </Link>
+            <span className="font-body-md text-xs text-on-surface-variant">
+              Extra bed on request
+            </span>
           </div>
         )}
       </div>
