@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCanonicalUrl, hotelConfig } from "@/data/hotel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import Icon from "@/components/ui/Icon";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = {
   title: "Gallery",
@@ -30,6 +31,12 @@ const galleryCategories = [
 export default function GalleryPage() {
   return (
     <div className="w-full max-w-[var(--spacing-container-max)] mx-auto pb-section-gap">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Gallery", path: "/gallery" },
+        ]}
+      />
       {/* Gallery Header */}
       <section className="px-margin-mobile md:px-margin-desktop pt-10 md:pt-14 pb-10">
         <ScrollReveal className="max-w-2xl">

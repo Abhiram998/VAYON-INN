@@ -9,6 +9,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import Icon from "@/components/ui/Icon";
 import RoomCard from "@/components/ui/RoomCard";
 import { serializeJsonLd } from "@/lib/jsonld";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -110,6 +111,13 @@ export default async function RoomDetailsPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Rooms & Suites", path: "/rooms" },
+          { name: room.name, path: `/rooms/${room.slug}` },
+        ]}
       />
       <div className="w-full">
         {/* Hero Header */}

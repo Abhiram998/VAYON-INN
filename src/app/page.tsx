@@ -12,7 +12,7 @@ import { allDiscoverItems, featuredHomeDestinations } from "@/data/discover";
 
 export const metadata: Metadata = {
   title: `${hotelConfig.name} | ${hotelConfig.brand}`,
-  description: `${hotelConfig.name} ${hotelConfig.brand} — ${hotelConfig.location.marketingArea} (${hotelConfig.location.displayLocation}). Explore ${TOTAL_ROOM_CATEGORIES} room categories totaling ${TOTAL_PHYSICAL_ROOMS} rooms.`,
+  description: `Vayon Inn by Nine9 Hotels — calm accommodation near Palarivattom, Kochi, located in Vennala near Oberon Mall. Explore ${TOTAL_ROOM_CATEGORIES} room categories totaling ${TOTAL_PHYSICAL_ROOMS} rooms.`,
   alternates: {
     canonical: getCanonicalUrl("/"),
   },
@@ -89,7 +89,7 @@ export default function Home() {
             Calm, Considered Hospitality
           </h2>
           <p className="font-body-lg text-body-lg text-on-surface-variant font-light leading-relaxed">
-            Located in {hotelConfig.location.locality} near Palarivattom, Kochi, {hotelConfig.name} offers convenient access to central Ernakulam, Kochi Metro, shopping districts, and heritage coastal Kochi.
+            Located in {hotelConfig.location.locality}, {hotelConfig.location.city} — near Palarivattom and Oberon Mall Kochi — {hotelConfig.name} by Nine9 Hotels offers convenient access to central Ernakulam, Kochi Metro, and heritage coastal Kochi.
           </p>
         </div>
       </ScrollReveal>

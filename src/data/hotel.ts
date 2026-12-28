@@ -139,8 +139,11 @@ export function getCanonicalUrl(path = "/"): string {
  * Preview/development builds and any build without ALLOW_INDEXING=true remain non-indexable.
  */
 export function isIndexingAllowed(): boolean {
-  if (process.env.VERCEL_ENV === "preview" || process.env.VERCEL_ENV === "development") {
+  if (process.env.ALLOW_INDEXING !== "true") {
     return false;
   }
-  return process.env.ALLOW_INDEXING === "true";
+  if (process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production") {
+    return false;
+  }
+  return true;
 }

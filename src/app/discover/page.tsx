@@ -3,6 +3,7 @@ import { getCanonicalUrl, hotelConfig } from "@/data/hotel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import DiscoverTabs from "@/components/discover/DiscoverTabs";
 import DiscoverJsonLd from "@/components/discover/DiscoverJsonLd";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = {
   title: "Discover Kochi",
@@ -22,6 +23,12 @@ export default function DiscoverPage() {
   return (
     <div className="w-full pb-16 md:pb-20">
       <DiscoverJsonLd />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Discover Kochi", path: "/discover" },
+        ]}
+      />
 
       {/* Compact Editorial Page Header */}
       <section className="px-margin-mobile md:px-margin-desktop max-w-[var(--spacing-container-max)] mx-auto pt-8 md:pt-12 pb-6 md:pb-8">

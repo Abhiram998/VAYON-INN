@@ -6,6 +6,7 @@ import { isOnlineInquiryConfigured } from "@/lib/email/inquiry-email";
 import InquiryForm from "@/components/contact/InquiryForm";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import Icon from "@/components/ui/Icon";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -30,6 +31,12 @@ export default async function ContactPage({
   const onlineEnabled = isOnlineInquiryConfigured();
   return (
     <div className="w-full max-w-[var(--spacing-container-max)] mx-auto pb-section-gap">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ]}
+      />
       <section className="px-margin-mobile md:px-margin-desktop pt-10 md:pt-14">
         <ScrollReveal className="max-w-2xl mb-10 md:mb-12">
           <p className="font-label-caps text-label-caps text-brand-gold-text uppercase mb-4">

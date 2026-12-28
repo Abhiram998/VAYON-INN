@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import RoomCard from "@/components/ui/RoomCard";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { rooms, TOTAL_PHYSICAL_ROOMS, TOTAL_ROOM_CATEGORIES } from "@/data/rooms";
 import { getCanonicalUrl, getPhoneHref, hotelConfig } from "@/data/hotel";
 import { buildEmailEnquiryUrl, buildWhatsAppEnquiryUrl } from "@/lib/booking/booking-config";
@@ -22,6 +23,12 @@ export const metadata: Metadata = {
 export default function RoomsPage() {
   return (
     <div className="w-full flex-grow flex flex-col pt-10 md:pt-14 pb-section-gap">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Rooms & Suites", path: "/rooms" },
+        ]}
+      />
       {/* Page Header */}
       <section className="w-full max-w-[var(--spacing-container-max)] mx-auto px-margin-mobile md:px-margin-desktop mb-10 md:mb-12">
         <ScrollReveal className="max-w-3xl">

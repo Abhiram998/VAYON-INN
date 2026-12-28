@@ -11,6 +11,7 @@ import { getCanonicalUrl, hotelConfig } from "@/data/hotel";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import Icon from "@/components/ui/Icon";
 import { serializeJsonLd } from "@/lib/jsonld";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 
 const CATEGORY_LABELS = {
   place: "Sightseeing & Heritage",
@@ -98,6 +99,13 @@ export default async function DestinationDetailsPage({ params }: Props) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Discover Kochi", path: "/discover" },
+          { name: destination.name, path: `/discover/${destination.slug}` },
+        ]}
       />
       <div className="w-full">
         {/* Hero Header */}
