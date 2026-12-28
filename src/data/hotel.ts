@@ -136,22 +136,47 @@ export function getCanonicalUrl(path = "/"): string {
 
 export const OFFICIAL_PRODUCTION_HOST = "nine9hotels.com";
 
+export function normalizeHost(rawHost: string | null | undefined): string | null {
+  if (!rawHost) return null;
+  const first = rawHost.split(",")[0].trim().toLowerCase();
+  if (!first) return null;
+  // Reject whitespace or control characters inside a host value
+  if (/[\s/\\@]/.test(first)) return null;
+  const withoutPort = first.startsWith("[") ? first : first.split(":")[0];
+  const normalized = withoutPort.replace(/\.$/, "");
+  return normalized || null;
+}
+
 /**
- * Strips ports, whitespace, trailing dots, and takes the first forwarded host entry.
+ * Resolves the effective request hostname conservatively.
+ * If BOTH Host and X-Forwarded-Host are present and disagree, returns null
+ * (fail closed) so a spoofed forwarded-host header can never bypass protections.
+ */
+export function resolveVerifiedHost(
+  hostHeader: string | null | undefined,
+  forwardedHostHeader?: string | null | undefined
+): string | null {
+  const host = normalizeHost(hostHeader);
+  const forwarded = normalizeHost(forwardedHostHeader);
+
+  if (host && forwarded && host !== forwarded) {
+    return null;
+  }
+  return forwarded ?? host;
+}
+
+/**
  * Returns true strictly for the official production hostname (nine9hotels.com).
  */
 export function isOfficialProductionHost(rawHost: string | null | undefined): boolean {
-  if (!rawHost) return false;
-  const first = rawHost.split(",")[0].trim().toLowerCase();
-  const withoutPort = first.startsWith("[") ? first : first.split(":")[0];
-  const normalized = withoutPort.replace(/\.$/, "");
+  const normalized = normalizeHost(rawHost);
   return normalized === OFFICIAL_PRODUCTION_HOST;
 }
 
 /**
  * Explicit production environment indexing gate.
  * Preview/development builds and any build without ALLOW_INDEXING=true remain non-indexable.
- * Always combine with isOfficialProductionHost(host) at request time so Vercel deployment
+ * Always combine with host verification at request time so Vercel deployment
  * aliases sharing VERCEL_ENV=production never become indexable.
  */
 export function isIndexingAllowed(): boolean {
@@ -164,6 +189,11 @@ export function isIndexingAllowed(): boolean {
   return true;
 }
 
-export function isIndexingAllowedForHost(rawHost: string | null | undefined): boolean {
-  return isIndexingAllowed() && isOfficialProductionHost(rawHost);
+export function isIndexingAllowedForHost(
+  hostHeader: string | null | undefined,
+  forwardedHostHeader?: string | null | undefined
+): boolean {
+  if (!isIndexingAllowed()) return false;
+  const verifiedHost = resolveVerifiedHost(hostHeader, forwardedHostHeader);
+  return isOfficialProductionHost(verifiedHost);
 }

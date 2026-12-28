@@ -7,7 +7,8 @@ import {
   isEmailProviderConfigured,
   isOnlineInquiryConfigured,
 } from "@/lib/email/inquiry-email";
-import { getPhoneHref, getWhatsAppUrl, hotelConfig } from "@/data/hotel";
+import { getPhoneHref, getWhatsAppUrl, hotelConfig, normalizeHost } from "@/data/hotel";
+import { logSecurityEvent } from "@/lib/logging/security-log";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +19,23 @@ const NO_STORE_HEADERS = {
 const MAX_BODY_BYTES = 16 * 1024;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const RATE_LIMIT_WINDOW_SECONDS = 600; // 10 minutes
+
+function isAllowedOrigin(request: NextRequest): boolean {
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (fetchSite === "cross-site") return false;
+
+  const origin = request.headers.get("origin");
+  if (!origin) return true; // Non-browser clients / curl probes (still gated by validation + rate limit + Turnstile)
+
+  try {
+    const originHost = normalizeHost(new URL(origin).host);
+    const reqHost = normalizeHost(request.headers.get("host"));
+    if (!originHost || !reqHost) return false;
+    return originHost === reqHost || originHost === "nine9hotels.com";
+  } catch {
+    return false;
+  }
+}
 
 function getClientIp(request: NextRequest): string {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -112,6 +130,18 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  if (!isAllowedOrigin(request)) {
+    logSecurityEvent("inquiry.rejected.origin", "FORBIDDEN_ORIGIN");
+    return NextResponse.json(
+      {
+        status: "error",
+        code: "FORBIDDEN_ORIGIN",
+        message: "Cross-origin enquiry requests are not permitted.",
+      },
+      { status: 403, headers: NO_STORE_HEADERS }
+    );
+  }
+
   const contentType = request.headers.get("content-type") || "";
   if (!contentType.includes("application/json")) {
     return NextResponse.json(
@@ -153,6 +183,7 @@ export async function POST(request: NextRequest) {
 
   const parsed = inquirySchema.safeParse(jsonBody);
   if (!parsed.success) {
+    logSecurityEvent("inquiry.rejected.validation", "VALIDATION_FAILED");
     return NextResponse.json(
       {
         status: "error",
@@ -168,6 +199,7 @@ export async function POST(request: NextRequest) {
 
   const rateLimit = await checkUpstashRateLimit(ip);
   if (!rateLimit.allowed) {
+    logSecurityEvent("inquiry.rejected.rate_limit", "RATE_LIMITED");
     return NextResponse.json(
       {
         status: "error",
@@ -180,6 +212,7 @@ export async function POST(request: NextRequest) {
 
   const turnstile = await verifyTurnstile(parsed.data.turnstileToken, ip);
   if (!turnstile.ok) {
+    logSecurityEvent("inquiry.rejected.spam_check", "SPAM_CHECK_FAILED");
     return NextResponse.json(
       {
         status: "error",
@@ -193,6 +226,9 @@ export async function POST(request: NextRequest) {
   try {
     const result = await getInquiryEmailAdapter().send(parsed.data);
     if (!result.ok) {
+      logSecurityEvent("inquiry.delivery_failed", result.error || "DELIVERY_FAILED", {
+        provider: result.provider,
+      });
       return NextResponse.json(
         {
           status: "error",
@@ -204,6 +240,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    logSecurityEvent("inquiry.sent", "OK", {
+      provider: result.provider,
+      enquiryType: parsed.data.enquiryType,
+    });
     return NextResponse.json(
       {
         status: "sent",

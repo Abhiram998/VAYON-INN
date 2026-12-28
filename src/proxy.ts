@@ -4,15 +4,15 @@ import { isIndexingAllowedForHost } from "@/data/hotel";
 
 /**
  * Enforces hostname-aware X-Robots-Tag headers across every response.
- * Ensures Vercel deployment aliases (*.vercel.app) and preview hosts remain
- * strictly non-indexable even when ALLOW_INDEXING=true and VERCEL_ENV=production
- * are active for the official domain (nine9hotels.com).
+ * Fails closed when Host and X-Forwarded-Host disagree so spoofed headers
+ * can never remove noindex protection on Vercel deployment aliases (*.vercel.app).
  */
 export function proxy(request: NextRequest) {
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  const host = request.headers.get("host");
+  const forwardedHost = request.headers.get("x-forwarded-host");
   const response = NextResponse.next();
 
-  if (!isIndexingAllowedForHost(host)) {
+  if (!isIndexingAllowedForHost(host, forwardedHost)) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
   }
 

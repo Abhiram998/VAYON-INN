@@ -39,24 +39,31 @@ export function isOnlineInquiryConfigured(): boolean {
   return isEmailProviderConfigured() && isAbuseProtectionConfigured();
 }
 
-function formatInquiryText(inquiry: InquiryPayload): string {
+/**
+ * Strips CR, LF, and ASCII control characters to prevent email header injection.
+ */
+export function sanitizeHeaderLine(value: string): string {
+  return value.replace(/[\r\n\x00-\x1F\x7F]+/g, " ").trim();
+}
+
+export function formatInquiryText(inquiry: InquiryPayload): string {
   const typeLabel =
     ENQUIRY_TYPES.find((t) => t.value === inquiry.enquiryType)?.label ?? inquiry.enquiryType;
   const roomName = getRoomNameBySlug(inquiry.roomSlug);
   return [
     `New website enquiry for ${hotelConfig.name}`,
     `----------------------------------------`,
-    `Enquiry Type: ${typeLabel}`,
-    `Full Name: ${inquiry.fullName}`,
-    `Email: ${inquiry.email}`,
-    `Phone: ${inquiry.phone}`,
-    roomName ? `Room Category: ${roomName}` : null,
-    inquiry.checkIn ? `Check-in: ${inquiry.checkIn}` : null,
-    inquiry.checkOut ? `Check-out: ${inquiry.checkOut}` : null,
-    inquiry.guests ? `Guests: ${inquiry.guests}` : null,
+    `Enquiry Type: ${sanitizeHeaderLine(typeLabel)}`,
+    `Full Name: ${sanitizeHeaderLine(inquiry.fullName)}`,
+    `Email: ${sanitizeHeaderLine(inquiry.email)}`,
+    `Phone: ${sanitizeHeaderLine(inquiry.phone)}`,
+    roomName ? `Room Category: ${sanitizeHeaderLine(roomName)}` : null,
+    inquiry.checkIn ? `Check-in: ${sanitizeHeaderLine(inquiry.checkIn)}` : null,
+    inquiry.checkOut ? `Check-out: ${sanitizeHeaderLine(inquiry.checkOut)}` : null,
+    inquiry.guests ? `Guests: ${sanitizeHeaderLine(inquiry.guests)}` : null,
     ``,
     `Message:`,
-    inquiry.message,
+    inquiry.message.replace(/\x00/g, "").trim(),
   ]
     .filter((line): line is string => line !== null)
     .join("\n");
@@ -82,10 +89,10 @@ class ResendEmailAdapter implements InquiryEmailAdapter {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: inquiry.email,
-        subject: `[${hotelConfig.name}] ${typeLabel} — ${inquiry.fullName}`,
+        from: sanitizeHeaderLine(from),
+        to: [sanitizeHeaderLine(to)],
+        reply_to: sanitizeHeaderLine(inquiry.email),
+        subject: sanitizeHeaderLine(`[${hotelConfig.name}] ${typeLabel} — ${inquiry.fullName}`),
         text: formatInquiryText(inquiry),
       }),
     });

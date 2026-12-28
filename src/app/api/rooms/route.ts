@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { roomsService } from "@/services/rooms.service";
 import { hotelConfig } from "@/data/hotel";
 import { TOTAL_PHYSICAL_ROOMS, TOTAL_ROOM_CATEGORIES } from "@/data/rooms";
+import { logSecurityEvent } from "@/lib/logging/security-log";
 
 export async function GET() {
   try {
@@ -52,11 +53,8 @@ export async function GET() {
         },
       }
     );
-  } catch (error) {
-    console.error(
-      "Error fetching rooms:",
-      error instanceof Error ? error.message : "Unknown error"
-    );
+  } catch {
+    logSecurityEvent("rooms.error", "INTERNAL_SERVER_ERROR");
     return NextResponse.json(
       {
         status: "error",
