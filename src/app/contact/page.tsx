@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getCanonicalUrl, getMailtoUrl, getPhoneHref, getWhatsAppUrl, hotelConfig } from "@/data/hotel";
+import { getCanonicalUrl, getMailtoUrl, getPhoneHref, hotelConfig } from "@/data/hotel";
+import { buildWhatsAppEnquiryUrl } from "@/lib/booking/booking-config";
+import { isOnlineInquiryConfigured } from "@/lib/email/inquiry-email";
+import InquiryForm from "@/components/contact/InquiryForm";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
 export const metadata: Metadata = {
@@ -17,7 +20,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ room?: string }>;
+}) {
+  const params = await searchParams;
+  const onlineEnabled = isOnlineInquiryConfigured();
   return (
     <div className="w-full max-w-[var(--spacing-container-max)] mx-auto pb-section-gap">
       <section className="px-margin-mobile md:px-margin-desktop pt-10 md:pt-14">
@@ -107,7 +116,7 @@ export default function ContactPage() {
                     WhatsApp
                   </h2>
                   <a
-                    href={getWhatsAppUrl(`Hello ${hotelConfig.name}, I would like to enquire about a stay.`)}
+                    href={buildWhatsAppEnquiryUrl({ enquiryType: "Stay Enquiry" })}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-body-md text-base text-brand-gold-text hover:text-charcoal transition-colors underline underline-offset-4"
@@ -189,45 +198,9 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Direct Reservation Enquiries Card */}
-          <div className="lg:col-span-6 bg-charcoal text-on-primary rounded-sm p-7 md:p-10 flex flex-col justify-between gap-8">
-            <div>
-              <p className="font-label-caps text-[10px] text-brand-gold-light uppercase mb-3">
-                Contact for Reservations
-              </p>
-              <h2 className="font-headline-md text-2xl md:text-3xl text-on-primary mb-4">
-                Enquire Directly with Our Team
-              </h2>
-              <p className="font-body-md text-sm md:text-base text-white/80 font-light leading-relaxed mb-6">
-                Online reservation and booking confirmation forms are not yet active. Please call, message us on WhatsApp, or write to {hotelConfig.email} for current room rates and availability.
-              </p>
-              <p className="font-body-md text-xs text-white/65 font-light">
-                Include your preferred dates, number of adults and children, whether you need an extra bed, and your preferred room category (Executive Room or Signature Suite).
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <a
-                href={getWhatsAppUrl(`Hello ${hotelConfig.name}, I would like to enquire about a stay.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block w-full text-center btn-primary px-6 py-4 whitespace-nowrap"
-              >
-                Enquire on WhatsApp
-              </a>
-              <a
-                href={getMailtoUrl(`Stay Enquiry — ${hotelConfig.name}`)}
-                className="block w-full text-center btn-secondary-dark px-6 py-3.5 whitespace-nowrap"
-              >
-                Send Email Enquiry
-              </a>
-              <a
-                href={getPhoneHref()}
-                className="block w-full text-center btn-secondary-dark px-6 py-3.5 whitespace-nowrap"
-              >
-                Call {hotelConfig.phone}
-              </a>
-            </div>
+          {/* Functional Enquiry Form (with honest unconfigured fallback) */}
+          <div className="lg:col-span-6">
+            <InquiryForm onlineEnabled={onlineEnabled} initialRoomSlug={params?.room} />
           </div>
         </div>
 

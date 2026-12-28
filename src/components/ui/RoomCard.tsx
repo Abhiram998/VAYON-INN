@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Room } from "@/types/room";
-import { getWhatsAppUrl, hotelConfig } from "@/data/hotel";
+import { buildWhatsAppEnquiryUrl } from "@/lib/booking/booking-config";
 
 interface RoomCardProps {
   room: Room;
@@ -123,7 +123,10 @@ export default function RoomCard({ room, className = "", variant = "full" }: Roo
                 View Details
               </Link>
               <a
-                href={getWhatsAppUrl(`Hello ${hotelConfig.name}, I would like to enquire about the ${room.name}.`)}
+                href={buildWhatsAppEnquiryUrl({
+                  roomName: room.name,
+                  enquiryType: "Room Reservation Enquiry",
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 sm:flex-none text-center btn-secondary px-5 py-3 whitespace-nowrap"

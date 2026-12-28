@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import RoomCard from "@/components/ui/RoomCard";
 import { rooms, TOTAL_PHYSICAL_ROOMS, TOTAL_ROOM_CATEGORIES } from "@/data/rooms";
-import { getCanonicalUrl, getMailtoUrl, getPhoneHref, getWhatsAppUrl, hotelConfig } from "@/data/hotel";
+import { getCanonicalUrl, getPhoneHref, hotelConfig } from "@/data/hotel";
+import { buildEmailEnquiryUrl, buildWhatsAppEnquiryUrl } from "@/lib/booking/booking-config";
 
 export const metadata: Metadata = {
   title: "Rooms & Suites",
@@ -42,7 +43,7 @@ export default function RoomsPage() {
           </p>
           <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 shrink-0">
             <a
-              href={getWhatsAppUrl(`Hello ${hotelConfig.name}, I would like to enquire about room availability and rates.`)}
+              href={buildWhatsAppEnquiryUrl({ enquiryType: "Room Reservation Enquiry" })}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center btn-primary px-5 py-3 whitespace-nowrap"
@@ -56,7 +57,7 @@ export default function RoomsPage() {
               Call Hotel
             </a>
             <a
-              href={getMailtoUrl(`Room Enquiry — ${hotelConfig.name}`)}
+              href={buildEmailEnquiryUrl()}
               className="inline-flex items-center justify-center btn-secondary px-5 py-3 whitespace-nowrap"
             >
               Email

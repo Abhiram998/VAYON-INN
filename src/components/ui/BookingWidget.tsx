@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { getMailtoUrl, getPhoneHref, getWhatsAppUrl, hotelConfig } from "@/data/hotel";
+import { getPhoneHref } from "@/data/hotel";
+import { buildEmailEnquiryUrl, buildWhatsAppEnquiryUrl } from "@/lib/booking/booking-config";
 
 /**
  * Refined pre-integration stay enquiries bar positioned to accept the future
@@ -21,7 +22,7 @@ export default function BookingWidget() {
 
           <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-end gap-3 shrink-0">
             <a
-              href={getWhatsAppUrl(`Hello ${hotelConfig.name}, I would like to enquire about room availability and rates.`)}
+              href={buildWhatsAppEnquiryUrl({ enquiryType: "Room Reservation Enquiry" })}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary px-6 py-3.5 text-center whitespace-nowrap inline-flex items-center justify-center gap-2"
@@ -49,7 +50,7 @@ export default function BookingWidget() {
               Call Hotel
             </a>
             <a
-              href={getMailtoUrl(`Reservation Enquiry — ${hotelConfig.name}`)}
+              href={buildEmailEnquiryUrl()}
               className="btn-secondary px-6 py-3.5 text-center whitespace-nowrap inline-flex items-center justify-center gap-2"
             >
               <span

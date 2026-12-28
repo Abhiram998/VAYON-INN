@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { rooms, getRoomBySlug } from "@/data/rooms";
-import { getCanonicalUrl, getMailtoUrl, getPhoneHref, getWhatsAppUrl, hotelConfig } from "@/data/hotel";
+import { getCanonicalUrl, getPhoneHref, hotelConfig } from "@/data/hotel";
+import { buildEmailEnquiryUrl, buildWhatsAppEnquiryUrl } from "@/lib/booking/booking-config";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import RoomCard from "@/components/ui/RoomCard";
 import { serializeJsonLd } from "@/lib/jsonld";
@@ -293,7 +294,10 @@ export default async function RoomDetailsPage({ params }: Props) {
               </p>
               <div className="space-y-3">
                 <a
-                  href={getWhatsAppUrl(`Hello ${hotelConfig.name}, I would like to enquire about the ${room.name}.`)}
+                  href={buildWhatsAppEnquiryUrl({
+                    roomName: room.name,
+                    enquiryType: "Room Reservation Enquiry",
+                  })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block w-full text-center btn-primary py-4"
@@ -307,11 +311,17 @@ export default async function RoomDetailsPage({ params }: Props) {
                   Call {hotelConfig.phone}
                 </a>
                 <a
-                  href={getMailtoUrl(`Enquiry: ${room.name} — ${hotelConfig.name}`)}
+                  href={buildEmailEnquiryUrl({ roomName: room.name })}
                   className="block w-full text-center btn-secondary py-3.5"
                 >
                   Enquire by Email
                 </a>
+                <Link
+                  href={`/contact?room=${room.slug}`}
+                  className="block w-full text-center btn-secondary py-3.5"
+                >
+                  Prepare Detailed Enquiry
+                </Link>
               </div>
               <p className="mt-5 pt-4 text-center font-body-md text-xs text-on-surface-variant">
                 <Link
